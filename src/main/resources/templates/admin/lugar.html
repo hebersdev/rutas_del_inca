@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutas del Inca - Registro de Lugares Turísticos</title>
+    <!--Librerías css-->
+    <th:block th:insert="~{fragmentos :: Links-css}"/>
+</head>
+<body>
+<!--Cabecera-->
+<div th:replace="~{fragmentos :: Cabecera}"></div>
+
+<div class="main-container">
+    <div class="form-container">
+        <!-- FORMULARIO DE REGISTRO (ADMIN)-->
+        <div class="form-card" sec:authorize="hasRole('ADMIN')">
+            <div class="card-header">
+                <h4><i class="bi bi-plus-square"></i> Registrar Lugar</h4>
+            </div>
+            <div class="form-body">
+
+                <form method="post" th:action="@{/admin/lugar/guardar}" th:object="${lugar}">
+                    <input type="hidden" th:field="*{id_lugar}"/>
+
+                    <!-- Mensaje de éxito -->
+                    <div th:if="${exito}" class="alert-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span th:text="${exito}"></span>
+                        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+                    </div>
+
+                    <!-- Mensaje de error -->
+                    <div th:if="${error}" class="alert-error">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span th:text="${error}"></span>
+                        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre"><i class="fa-solid fa-laptop-code"></i> Nombre del Lugar</label>
+                            <input type="text" id="nombre" th:field="*{nombre}"/>
+                            <div class="text-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion"><i class="fa-regular fa-message"></i> Descripción</label>
+                            <textarea id="descripcion" th:field="*{descripcion}" rows="3" placeholder="Breve descripción del lugar"></textarea>
+                            <div class="text-error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guia"><i class="fa-regular fa-user"></i> Nombre del Guía</label>
+                            <input type="text" id="guia" th:field="*{guia}"/>
+                            <div class="text-error" th:if="${#fields.hasErrors('guia')}" th:errors="*{guia}"></div>
+                        </div>
+
+                        <!-- Campo Categoría (MULTIPLE SELECT) -->
+                        <div class="form-group">
+                            <label for="categoriaLugar"><i class="fa-solid fa-tag"></i> Categoría</label>
+                            <select id="categoriaLugar" th:field="*{categoriaLugar}" multiple="multiple" required>
+                                <option th:each="categoriaOption : ${T(rutasDelInca.lugares.model.CategoriaLugar).values()}"
+                                        th:value="${categoriaOption}"
+                                        th:text="${#strings.capitalizeWords(#strings.toLowerCase(categoriaOption.name().replace('_', ' ')))}">
+                                </option>
+                            </select>
+                            <div class="text-error" th:if="${#fields.hasErrors('categoriaLugar')}" th:errors="*{categoriaLugar}"></div>
+                        </div>
+
+                        <!-- Campo Nivel (MULTIPLE SELECT) -->
+                        <div class="form-group">
+                            <label for="nivelLugar"><i class="fa-solid fa-chart-line"></i> Nivel</label>
+                            <select id="nivelLugar" th:field="*{nivelLugar}" multiple="multiple" required>
+                                <option th:each="nivelOption : ${T(rutasDelInca.lugares.model.NivelLugar).values()}"
+                                        th:value="${nivelOption}"
+                                        th:text="${#strings.capitalizeWords(#strings.toLowerCase(nivelOption.name().replace('_', ' ')))}">
+                                </option>
+                            </select>
+                            <div class="text-error" th:if="${#fields.hasErrors('nivelLugar')}" th:errors="*{nivelLugar}"></div>
+                        </div>
+
+                        <!-- Campo Descuento -->
+                        <div class="form-group">
+                            <label for="descuento"><i class="fa-solid fa-percent"></i> Descuento (%)</label>
+                            <input type="number" id="descuento"
+                                   th:value="${lugar.descuento != 0.0 ? lugar.descuento : ''}"
+                                   th:field="*{descuento}"
+                                   step="0.01" min="0" max="100"
+                                   placeholder="Ej: 15.50 (opcional)"
+                                   class="no-spinner"/>
+                            <div class="text-error" th:if="${#fields.hasErrors('descuento')}" th:errors="*{descuento}"></div>
+                        </div>
+
+                        <!-- Campo Precio -->
+                        <div class="form-group">
+                            <label for="precio"><i class="fa-solid fa-dollar-sign"></i> Precio (S/.)</label>
+                            <input type="number" id="precio" th:field="*{precio}"
+                                   step="0.01" min="0"
+                                   placeholder="Ej: 99.99" required/>
+                            <div class="text-error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+                        </div>
+
+                        <!-- Campo Duración en Horas -->
+                        <div class="form-group">
+                            <label for="duracionTour"><i class="fa-solid fa-clock"></i> Duración del Tour (horas)</label>
+                            <input type="number" id="duracionTour" th:field="*{duracionTour}"
+                                   min="1"
+                                   placeholder="Ej: 40" required/>
+                            <div class="text-error" th:if="${#fields.hasErrors('duracionTour')}" th:errors="*{duracionTour}"></div>
+                        </div>
+
+                        <!-- Campo Idioma (MULTIPLE SELECT) -->
+                        <div class="form-group">
+                            <label for="idiomaTour"><i class="fa-solid fa-language"></i> Idioma</label>
+                            <select id="idiomaTour" th:field="*{idiomasTour}" multiple="multiple" required>
+                                <option th:each="idiomaOption : ${T(rutasDelInca.lugares.model.IdiomaTour).values()}"
+                                        th:value="${idiomaOption}"
+                                        th:text="${#strings.capitalizeWords(#strings.toLowerCase(idiomaOption.name().replace('_', ' ')))}">
+                                </option>
+                            </select>
+                            <div class="text-error" th:if="${#fields.hasErrors('idiomasTour')}" th:errors="*{idiomasTour}"></div>
+                        </div>
+
+                        <!-- Campo Imagen URL -->
+                        <div class="form-group">
+                            <label for="imagenUrl"><i class="fa-regular fa-image"></i> Imagen (URL)</label>
+                            <input type="url" id="imagenUrl" th:field="*{imagenUrl}" placeholder="Ej: https://www.misitio.com/imagen.jpg"/>
+                            <div class="text-error" th:if="${#fields.hasErrors('imagenUrl')}" th:errors="*{imagenUrl}"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="bi bi-check-circle"></i> Guardar
+                        </button>
+                        <a th:href="@{/admin/lugar/nuevo}" class="btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA DE LUGARES -->
+    <div th:class="${#authorization.expression('hasRole(''ADMIN'')')} ? 'table-container' : 'contenedor-full'">
+        <div class="table-card">
+            <div class="card-header">
+                <h4><i class="bi bi-book"></i> Lista de Lugares</h4>
+            </div>
+            <div class="table-wrapper">
+                <table class="tablaData">
+                    <thead>
+                    <tr class="text-center">
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Guía</th>
+                        <th>Categoría</th>
+                        <th>Nivel</th>
+                        <th>Precio</th>
+                        <th>Descuento</th>
+                        <th>Duración del Tour</th>
+                        <th>Idioma</th>
+                        <th>Imagen</th>
+                        <th sec:authorize="hasRole('ADMIN')">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="lugar : ${lugares}">
+                        <td th:text="${lugar.id_lugar}"></td>
+                        <td th:text="${lugar.nombre}"></td>
+                        <td th:text="${lugar.guia}"></td>
+                        <td>
+                            <span th:each="categoria, iterStat : ${lugar.categoriaLugar}">
+                                <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(categoria.name().replace('_', ' ')))}"></span>
+                                <span th:if="${!iterStat.last}">, </span>
+                            </span>
+                        </td>
+                        <td>
+                            <span th:each="nivel, iterStat : ${lugar.nivelLugar}">
+                                <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(nivel.name().replace('_', ' ')))}"></span>
+                                <span th:if="${!iterStat.last}">, </span>
+                            </span>
+                        </td>
+                        <td th:text="${'S/ ' + #numbers.formatDecimal(lugar.precio, 1, 2, 'COMMA')}"></td>
+                        <td th:text="${#numbers.formatInteger(lugar.descuento, 0)} + '%'"></td>
+                        <td th:text="${lugar.duracionTour} + ' horas'"></td>
+                        <td>
+                            <span th:each="idioma, iterStat : ${lugar.idiomasTour}">
+                                <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(idioma.name().replace('_', ' ')))}"></span>
+                                <span th:if="${!iterStat.last}">, </span>
+                            </span>
+                        </td>
+                        <td>
+                            <img th:if="${lugar.imagenUrl}" th:src="${lugar.imagenUrl}" alt="Imagen del lugar"
+                                 style="max-width: 100px; max-height: 80px; object-fit: cover;">
+                        </td>
+                        <td class="action-buttons" sec:authorize="hasRole('ADMIN')">
+                            <a th:href="@{/admin/lugar/editar(id=${lugar.id_lugar})}"
+                               class="btn-action btn-edit"
+                               title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a th:href="@{/admin/lugar/eliminar(id=${lugar.id_lugar})}"
+                               class="btn-action btn-delete"
+                               title="Eliminar"
+                               onclick="return confirm('¿Seguro que desea eliminar este lugar?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Footer-->
+<footer class="footer mt-auto mt-2 text-white" th:insert="~{fragmentos :: Pie}">
+</footer>
+
+<!-- Librerías de js-->
+<th:block th:insert="~{fragmentos :: Links-js}"/>
+</body>
+</html>

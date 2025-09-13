@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutas del Inca - Catálogo de Lugares Turísticos</title>
+    <!--Librerías css-->
+    <th:block th:insert="~{fragmentos :: Links-css}"/>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+<div th:replace="~{fragmentos :: Cabecera}"></div>
+
+<div class="lugares-container">
+    <div class="page-header">
+        <h1><i class="fas fa-map-marker-alt"></i> Nuestros Lugares Turísticos</h1>
+        <p>Descubre los destinos más increíbles para visitar</p>
+    </div>
+
+    <!-- Contenedor principal de lugares -->
+    <div class="lugares-grid">
+        <!-- Iteración sobre los lugares -->
+        <div th:each="lugar : ${lugares}" class="lugar-item">
+
+            <div class="lugar-imagen">
+                <img th:if="${lugar.imagenUrl}" th:src="${lugar.imagenUrl}" th:alt="${lugar.nombre}">
+                <div th:unless="${lugar.imagenUrl}" class="lugar-imagen-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+            </div>
+
+            <div class="lugar-contenido">
+                <h3 class="lugar-titulo" th:text="${lugar.nombre}">Nombre del Lugar</h3>
+                <p class="lugar-descripcion" th:text="${lugar.descripcion}">Descripción</p>
+
+                <div class="lugar-detalles">
+                    <div class="lugar-precio">
+                        <span class="descuento" th:if="${lugar.descuento > 0}"
+                              th:text="${#numbers.formatInteger(lugar.descuento, 0)} + '% DSCTO.'">91% DSCTO.</span>
+
+                        <span class="precio-anterior" th:if="${lugar.descuento > 0}"
+                              th:text="'S/ ' + ${#numbers.formatDecimal(lugar.precio, 1, 2)}">S/ 45,90</span>
+
+                        <div class="precio-actual">
+                            <a class="lugar-accion" th:onclick="'abrirModal(\'modalLugar__' + ${lugar.id_lugar} + '\')'">
+                                <i class="fas fa-info-circle"></i> Ver Detalles
+                                <span th:text="'S/ ' + ${#numbers.formatDecimal(lugar.precio * (100 - lugar.descuento) / 100, 1, 2)}">S/ 3,99</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES DINÁMICOS -->
+    <div th:each="lugar : ${lugares}">
+        <div class="modal" th:id="'modalLugar__' + ${lugar.id_lugar}">
+            <div class="modal-contenido">
+                <button class="modal-cerrar" th:onclick="'cerrarModal(\'modalLugar__' + ${lugar.id_lugar} + '\')'">
+                    &times;
+                </button>
+
+                <div class="modal-body">
+                    <!-- Imagen -->
+                    <div class="modal-imagen">
+                        <img th:if="${lugar.imagenUrl}" th:src="${lugar.imagenUrl}" th:alt="${lugar.nombre}">
+                        <div th:unless="${lugar.imagenUrl}" class="modal-imagen-placeholder">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    </div>
+
+                    <!-- Información -->
+                    <div class="modal-info">
+                        <h2 class="modal-titulo" th:text="${lugar.nombre}">Lugar Turístico</h2>
+
+                        <div class="modal-descripcion">
+                            <p><strong>Descripción:</strong> <span th:text="${lugar.descripcion}"></span></p>
+                        </div>
+
+                        <div class="modal-detalles">
+                            <div class="detalle-grupo">
+                                <h4><i class="fas fa-user-tie"></i> Guía</h4>
+                                <span class="badge" th:text="${lugar.guia}"></span>
+                            </div>
+
+                            <div class="detalle-grupo">
+                                <h4><i class="fas fa-tag"></i> Categoría</h4>
+                                <p>
+                                    <span th:each="categoria, iterStat : ${lugar.categoriaLugar}" class="badge">
+                                        <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(categoria.name().replace('_', ' ')))}"></span>
+                                        <span th:if="${!iterStat.last}">, </span>
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="detalle-grupo">
+                                <h4><i class="fas fa-chart-line"></i> Nivel</h4>
+                                <p>
+                                    <span th:each="nivel, iterStat : ${lugar.nivelLugar}" class="badge">
+                                        <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(nivel.name().replace('_', ' ')))}"></span>
+                                        <span th:if="${!iterStat.last}">, </span>
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="detalle-grupo">
+                                <h4><i class="fas fa-money-bill-wave"></i> Precio</h4>
+                                <span  class="precio-actual"th:text="'S/ ' + ${#numbers.formatDecimal(lugar.precio * (100 - lugar.descuento) / 100, 1, 2)}">S/ 3,99</span>
+                                <span class="precio-anterior" th:if="${lugar.descuento > 0}"
+                                      th:text="'S/ ' + ${#numbers.formatDecimal(lugar.precio, 1, 2)}">S/ 45,90</span>
+                                <span class="descuento" th:if="${lugar.descuento > 0}"
+                                      th:text="${#numbers.formatInteger(lugar.descuento, 0)} + '% DSCTO.'">91% DSCTO.</span>
+
+                            </div>
+
+                            <div class="detalle-grupo">
+                                <h4><i class="fas fa-clock"></i> Duración del Tour</h4>
+                                <span class="badge" th:text="${lugar.duracionTour} + ' horas'"></span>
+                            </div>
+
+                            <div class="detalle-grupo">
+                                <h4><i class="fas fa-language"></i> Idioma</h4>
+                                <p>
+                                    <span th:each="idioma, iterStat : ${lugar.idiomasTour}" class="badge">
+                                        <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(idioma.name().replace('_', ' ')))}"></span>
+                                        <span th:if="${!iterStat.last}">, </span>
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="modal-pie">
+                            <a th:href="@{/admin/lugar/editar(id=${lugar.id_lugar})}" class="boton boton-editar" sec:authorize="hasRole('ADMIN')">
+                                <i class="fas fa-edit"></i> Editar Lugar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Footer-->
+<footer class="footer mt-auto mt-2 text-white" th:insert="~{fragmentos :: Pie}">
+</footer>
+
+<!-- Librerías de js-->
+<th:block th:insert="~{fragmentos :: Links-js}"/>
+<script>
+    function abrirModal(id) {
+        document.getElementById(id).style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModal(id) {
+        document.getElementById(id).style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Cerrar modal al hacer clic fuera del contenido
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+</script>
+</body>
+</html>

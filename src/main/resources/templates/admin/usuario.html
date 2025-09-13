@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutas del Inca- Gestión de Usuario</title>
+    <!--Librerías css-->
+    <th:block th:insert="~{fragmentos :: Links-css}"/>
+</head>
+
+<body>
+<!--Cabecera-->
+<div th:replace="~{fragmentos :: Cabecera}"></div>
+
+<div class="main-container">
+    <!-- FORMULARIO DE REGISTRO -->
+    <div class="form-container">
+        <div class="form-card">
+            <div class="card-header">
+                <h4><i class="bi bi-person-plus"></i> Registrar Usuario</h4>
+            </div>
+            <div class="form-body">
+                <form method="post" th:action="@{/admin/usuario/guardar}" th:object="${usuario}">
+
+                    <!-- Mensaje de éxito -->
+                    <div th:if="${exito}" class="alert-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span th:text="${exito}"></span>
+                        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+                    </div>
+
+                    <!-- Mensaje de error -->
+                    <div th:if="${error}" class="alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span th:text="${error}"></span>
+                        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+                    </div>
+
+                    <input type="hidden" th:field="*{id_usuario}"/>
+
+                    <!-- Información básica -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username"><i class="bi bi-person"></i> Username</label>
+                            <input type="text" id="username" th:field="*{username}" required>
+                            <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password"><i class="bi bi-lock"></i> Contraseña</label>
+                            <input type="password" id="password" th:field="*{password}" required>
+                            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre"><i class="bi bi-person-badge"></i> Nombre Completo</label>
+                        <input type="text" id="nombre" th:field="*{nombre}">
+                        <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="bi bi-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="email" th:field="*{email}" required>
+                        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></div>
+                    </div>
+
+                    <!-- Selección de roles - CORREGIDO -->
+                    <div class="form-group">
+                        <label><i class="bi bi-person-gear"></i> Asignar Roles</label>
+
+                        <div class="roles-box">
+                            <div th:each="rol : ${listaRoles}" class="role-item">
+                                <input type="checkbox"
+                                       th:name="roles"
+                                       th:value="${rol.id}"
+                                       th:id="${'rol_' + rol.id}"
+                                       th:checked="${usuario?.roles != null && usuario.roles.contains(rol)}"/>
+
+                                <label th:for="${'rol_' + rol.id}">
+                                    <span th:if="${rol.name.name() == 'ROLE_ADMIN'}">
+                                        <i class="bi bi-shield-lock"></i> Administrador
+                                    </span>
+                                    <span th:if="${rol.name.name() == 'ROLE_USUARIO'}">
+                                        <i class="bi bi-person"></i> Usuario
+                                    </span>
+                                    <span th:if="${rol.name.name() != 'ROLE_ADMIN' and rol.name.name() != 'ROLE_USUARIO'}">
+                                        <i class="bi bi-person"></i> [[${rol.name}]]
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="error" th:if="${#fields.hasErrors('roles')}" th:errors="*{roles}"></div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="bi bi-check-circle"></i> Guardar Usuario
+                        </button>
+                        <a th:href="@{/admin/usuario/nuevo}" class="btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA DE USUARIOS -->
+    <div class="table-container">
+        <div class="table-card">
+            <div class="card-header">
+                <h4><i class="bi bi-people"></i> Lista de Usuarios Registrados</h4>
+            </div>
+            <div class="table-wrapper">
+                <table class="tablaData">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Roles</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${usuarios}" class="usuario-row">
+                        <td class="id-cell" th:text="${u.id_usuario}"></td>
+                        <td class="username-cell text-truncate" th:text="${u.username}"></td>
+                        <td class="nombre-cell text-truncate" th:text="${u.nombre}"></td>
+                        <td class="email-cell text-truncate" th:text="${u.email}"></td>
+                        <td class="roles-cell">
+                            <div class="roles-wrapper">
+                                <span th:each="r : ${u.roles}" class="role-badge"
+                                      th:classappend="${r.name.name() == 'ROLE_ADMIN'} ? 'badge-admin' : 'badge-usuario'">
+                                    [[${#strings.replace(r.name.name(), 'ROLE_', '')}]]
+                                </span>
+                            </div>
+                        </td>
+                        <td class="action-buttons">
+                            <a th:href="@{'/admin/usuario/editar?id=' + ${u.id_usuario}}"
+                               class="btn-action btn-edit"
+                               title="Editar usuario">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a th:href="@{'/admin/usuario/eliminar?id=' + ${u.id_usuario}}"
+                               class="btn-action btn-delete"
+                               title="Eliminar usuario"
+                               onclick="return confirm('¿Está seguro que desea eliminar este usuario?\n\nEsta acción no se puede deshacer.')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Footer-->
+<footer class="footer mt-auto mt-2 text-white" th:insert="~{fragmentos :: Pie}"></footer>
+
+<!-- Librerías de js-->
+<th:block th:insert="~{fragmentos :: Links-js}"/>
+</body>
+</html>
