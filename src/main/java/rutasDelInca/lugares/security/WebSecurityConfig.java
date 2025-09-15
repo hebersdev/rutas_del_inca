@@ -61,7 +61,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/usuario/**").hasAnyRole("ADMIN", "USUARIO")
 
                         // Cualquier otra petición requiere autenticación
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
                 .formLogin(form -> form
                         .loginPage("/auth/login")
