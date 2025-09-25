@@ -89,6 +89,7 @@ public class Lugar {
         this.id_lugar = id_lugar;
     }
 
+
     public String getNombre() {
         return nombre;
     }

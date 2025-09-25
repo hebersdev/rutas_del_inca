@@ -16,18 +16,19 @@ public class LugarService {
         this.lugarRepository = lugarRepository;
     }
 
-    public void guardarLugar(Lugar lugar) {
+    public Lugar guardarLugar(Lugar lugar) {
         Optional<Lugar> existente = lugarRepository.findByNombre(lugar.getNombre());
 
         if (existente.isPresent()) {
-            // Si estamos creando una nuevo destino o editando a otra diferente con ese nombre
-            if (lugar.getId_lugar() == null || !existente.get().getId_lugar().equals(lugar.getId_lugar())) {
+            if (lugar.getId_lugar() == null ||
+                    !existente.get().getId_lugar().equals(lugar.getId_lugar())) {
                 throw new IllegalArgumentException("Ya existe un lugar con ese nombre.");
             }
         }
 
-        lugarRepository.save(lugar);
+        return lugarRepository.save(lugar); // ✅ Retorna el objeto guardado
     }
+
 
 
     public List<Lugar> listarLugares() {

@@ -1,0 +1,101 @@
+/* ====== FOOTER BASE ====== */
+.footer {
+  background-color: #F5F5F5;
+  padding: 50px 20px 20px 20px;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 30px;
+}
+
+.footer-section {
+  flex: 1 1 250px;
+  text-align: left;
+}
+
+.footer-logo {
+  height: 130px;
+  width: 200px;
+  margin-bottom: 15px;
+}
+
+/* ====== SOCIAL ====== */
+.footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social i {
+  font-size: 22px;
+  color: #1E5421;
+  background-color: white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footer-social i:hover {
+  color: #FFB31A;
+}
+
+/* ====== LINKS ====== */
+.footer-links {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-item {
+  margin-bottom: 8px;
+}
+
+.footer-item a {
+  text-decoration: none;
+  color: #444444;
+  font-size: 0.9rem;
+  font-family: "DM Sans", sans-serif;
+  transition: color 0.2s ease;
+}
+
+.footer-item a:hover {
+  color: #FFB31A;
+}
+
+.footer-separator {
+  border-left: none;
+  border-right: none;
+  border-top: 2px solid #ababab;
+  margin: 20px auto;
+  max-width: 1200px;
+}
+
+/* ====== BOTTOM ====== */
+.footer-bottom {
+  display: flex;
+  max-width: 1200px;
+  margin: auto;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  color: #444444;
+  font-size: 0.9rem;
+  font-family: "DM Sans", sans-serif;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+  }
+}
