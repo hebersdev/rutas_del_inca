@@ -1,0 +1,153 @@
+.navbar {
+    background-color: #F5F5F5;
+    padding: 0.2rem 1.5rem;
+    color: #1E5421;
+
+    font-family: "Roboto", sans-serif;
+    font-weight: 800;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.navbar-brand img {
+    height: 80px;
+    width: 125px;
+}
+
+.navbar-toggle {
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    color: #1E5421;
+    cursor: pointer;
+    display: none;
+}
+
+.navbar-menu {
+    display: flex;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #1E5421;
+    font-weight: 800;
+    transition: color 0.2s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a:focus {
+    color: #FAB41B;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    cursor: pointer;
+    color: #1E5421;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 0.5rem 0;
+    list-style: none;
+    margin: 0;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    z-index: 100;
+}
+
+.dropdown-menu li a,
+.dropdown-item {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: #1E5421;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-item:hover {
+    background-color: #F5F5F5;
+    color: #FAB41B;
+}
+
+
+@media (min-width: 769px) {
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+}
+
+@media (max-width: 880px) {
+    .navbar-toggle {
+        display: block;
+    }
+
+    .navbar-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        margin-top: 1rem;
+        background-color: #F5F5F5;
+        overflow: hidden;
+    }
+
+    .navbar-menu.active {
+        display: flex;
+        position: absolute;
+        top: 80%;
+        right: 0px;
+        width:100%;
+        background: #F5F5F5;
+        z-index: 1;
+    }
+
+    .navbar-links {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+    }
+
+    .navbar-links li {
+        border-top: 1px solid #ddd;
+        width: 100%;
+    }
+
+    .navbar-links a {
+        display: block;
+        width: 100%;
+        padding: 0.8rem 1rem;
+    }
+
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+    }
+
+    .dropdown-menu li a {
+        padding-left: 2rem;
+    }
+}
