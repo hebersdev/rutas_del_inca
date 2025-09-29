@@ -26,7 +26,7 @@ public class LugarService {
             }
         }
 
-        return lugarRepository.save(lugar); // ✅ Retorna el objeto guardado
+        return lugarRepository.save(lugar); // ✅ 
     }
 
 
