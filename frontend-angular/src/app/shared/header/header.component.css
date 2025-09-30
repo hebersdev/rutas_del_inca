@@ -6,6 +6,12 @@
     font-family: "Roboto", sans-serif;
     font-weight: 800;
 }
+#navbar-menu {
+  display: flex;
+  transition: all 0.3s ease;
+}
+
+
 
 .navbar-container {
     display: flex;
@@ -113,16 +119,16 @@
         overflow: hidden;
     }
 
-    .navbar-menu.active {
+    #navbar-menu.active {
         display: flex;
         position: absolute;
-        top: 80%;
+        top: 7%;
+        height: 100vh;
         right: 0px;
         width:100%;
         background: #F5F5F5;
         z-index: 1;
     }
-
     .navbar-links {
         flex-direction: column;
         gap: 0;

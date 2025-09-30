@@ -1,12 +1,12 @@
-<header class="navbar">
+<header  class="navbar">
   <div class="navbar-container">
     <a routerLink="/" class="navbar-brand">
       <img src="assets/logoRutasDelInca.png" alt="Logo">
     </a>
 
-    <button class="navbar-toggle" id="navbar-toggle">☰</button>
+    <button class="navbar-toggle" id="navbar-toggle" (click)="toggleMenu()">☰</button>
 
-    <nav class="navbar-menu" id="navbar-menu">
+    <nav class="navbar-menu" id="navbar-menu"[ngClass]="{ 'active': isMenuActive }">
       <ul class="navbar-links">
         <li><a routerLink="/">Inicio</a></li>
         <li><a routerLink="/lugares">Lugares</a></li>
