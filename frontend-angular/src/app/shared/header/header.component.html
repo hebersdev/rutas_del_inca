@@ -1,56 +1,114 @@
-<header  class="navbar">
+<header class="navbar">
   <div class="navbar-container">
     <a routerLink="/" class="navbar-brand">
       <img src="assets/logoRutasDelInca.png" alt="Logo">
     </a>
 
-    <button class="navbar-toggle" id="navbar-toggle" (click)="toggleMenu()">☰</button>
-
-    <nav class="navbar-menu" id="navbar-menu"[ngClass]="{ 'active': isMenuActive }">
+    <nav class="navbar-menu" id="navbar-menu">
       <ul class="navbar-links">
-        <li><a routerLink="/">Inicio</a></li>
-        <li><a routerLink="/lugares">Lugares</a></li>
+        <li>
+          <a routerLink="/home">Inicio</a>
+        </li>
 
         <li class="dropdown">
-          <a href="#" class="dropdown-btn">
-            Gestión <i class="fa-solid fa-caret-down"></i>
-          </a>
+          <button class="dropdown-toggle">
+            <i class="fa-solid fa-caret-down"></i>
+            <span>Servicios</span>
+          </button>
           <ul class="dropdown-menu">
             <li>
-              <a routerLink="/admin/usuario/nuevo">
-                <i class="bi bi-person"></i> Usuario
+              <a>
+                <i class="bi bi-person"></i>
+                <span>Usuario</span>
               </a>
             </li>
             <li>
-              <a routerLink="/admin/lugar/nuevo">
-                <i class="fa-solid fa-laptop-code"></i> Lugar
+              <a>
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Lugares</span>
               </a>
             </li>
           </ul>
         </li>
 
-        <li><a routerLink="/contacto">Contáctanos</a></li>
+        <li class="profile" 
+            [class.open]="isProfileMenuOpen"
+            (focusin)="onFocusInProfile()" 
+            (focusout)="onFocusOutProfile()"
+            tabindex="0">
+          <button class="profile-toggle">
+            <i class="fa-regular fa-user"></i>
+            <span>Perfil</span>
+          </button>
 
-        <!--<li class="dropdown" *ngIf="usuarioAutenticado">
-          <a href="#" class="dropdown-btn">
-            <i class="bi bi-person-circle me-1"></i>
-            <span>{{ usuarioNombre }}</span>
-            <i class="fa-solid fa-caret-down"></i>
-          </a>
-          <ul class="dropdown-menu">
+          <ul class="profile-menu" *ngIf="isProfileMenuOpen">
+            <span class="title-profile-menu">Perfil</span>
+            <hr class="separator">
+
             <li>
-              <button type="button" class="dropdown-item" (click)="logout()">
-                <i class="bi bi-box-arrow-right me-2"></i> Cerrar sesión
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span class="menu-item-label">Iniciar sesión o registrate</span>
+            </li>
+
+            <li class="submenu-parent">
+              <button class="submenu-toggle" 
+                      (focus)="toggleAppearanceMenu(true)" 
+                      (blur)="toggleAppearanceMenu(true)">
+                <i class="fa-regular fa-sun"></i>
+                <span class="menu-item-label">Apariencia</span>
               </button>
+
+              <div *ngIf="isAppearanceMenuOpen" class="appearance-overlay"></div>
+              <ul class="submenu appearance-menu" (click)="toggleAppearanceMenu(false)" *ngIf="isAppearanceMenuOpen">
+                <span class="close-appearance-submenu">
+                  <i class="fa-solid fa-x"></i>
+                </span>
+                <span class="title-submenu">Apariencia</span>
+               <li class="label-appearance">
+  <label>
+    <input type="radio"
+           name="theme"
+           [checked]="useSystemTheme"
+           (change)="detectSystemTheme()">
+    Configuración predeterminada del sistema
+  </label>
+</li>
+
+<li class="label-appearance">
+  <label>
+    <input type="radio"
+           name="theme"
+           [checked]="!useSystemTheme && currentTheme === 'light-theme'"
+           (change)="setLightTheme()">
+    Siempre modo claro
+  </label>
+</li>
+
+<li class="label-appearance">
+  <label>
+    <input type="radio"
+           name="theme"
+           [checked]="!useSystemTheme && currentTheme === 'dark-theme'"
+           (change)="setDarkTheme()">
+    Siempre modo oscuro
+  </label>
+</li>
+              </ul>
+            </li>
+
+            <hr class="separator">
+
+            <li>
+              <i class="fa-regular fa-circle-question"></i>
+              <span class="menu-item-label">Ayuda</span>
+            </li>
+
+            <li>
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span class="menu-item-label">Descarga la app</span>
             </li>
           </ul>
-        </li>-->
-
-        <!--<li *ngIf="!usuarioAutenticado">
-          <a routerLink="/auth/login" class="login-btn">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar Sesión
-          </a>
-        </li>-->
+        </li>
       </ul>
     </nav>
   </div>

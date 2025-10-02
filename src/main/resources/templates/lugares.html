@@ -39,7 +39,7 @@
                     <div class="lugar-precio">
                         <span class="descuento" th:if="${lugar.descuento > 0}"
                               th:text="${#numbers.formatInteger(lugar.descuento, 0)} + '% DSCTO.'">91% DSCTO.</span>
-
+                              
                         <span class="precio-anterior" th:if="${lugar.descuento > 0}"
                               th:text="'S/ ' + ${#numbers.formatDecimal(lugar.precio, 1, 2)}">S/ 45,90</span>
 

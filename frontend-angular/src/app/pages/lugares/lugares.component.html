@@ -1,10 +1,130 @@
-<h2>Lista de Lugares</h2>
-<ul>
-  <li *ngFor="let lugar of lugares">
-    <h3>{{ lugar.nombre }}</h3>
-    <p>{{ lugar.descripcion }}</p>
-    <small>Precio: {{ lugar.precio }} | Duración: {{ lugar.duracionTour }} horas</small>
-  </li>
-</ul>
+<div class="lugares-container">
+  <div class="title-culture light-theme">
+    <h1>Experiencias culturales inolvidables</h1>
+  </div>
+
+  <!-- Contenedor principal de lugares -->
+  <div class="lugares-grid">
+    <div *ngFor="let lugar of lugares" class="lugar-item">
+
+      <div class="lugar-imagen">
+        <img *ngIf="lugar.imagenUrl; else placeholder" [src]="lugar.imagenUrl" [alt]="lugar.nombre">
+        <ng-template #placeholder>
+          <div class="lugar-imagen-placeholder">
+            <i class="fas fa-image"></i>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="lugar-contenido">
+        <h3 class="lugar-titulo">{{ lugar.nombre }}</h3>
+        <p class="lugar-descripcion">{{ lugar.descripcion }}</p>
+
+        <div class="lugar-detalles">
+          <div class="lugar-precio">
+            <span class="precio-actual">
+    S/ {{ lugar.precio * (100 - (lugar.descuento ?? 0)) / 100 | number:'1.2-2' }}
+  </span>
+            <span class="descuento" *ngIf="(lugar.descuento || 0) > 0">
+  {{ lugar.descuento }}% DSCTO.
+</span>
+
+
+            <div class="box-accions">
+              <a class="lugar-accion" (click)="abrirModal(lugar.id_lugar)">
+                <i class="fas fa-info-circle"></i> Ver Detalles
+                
+              </a>
+              <a class="accion-comprar" (click)="abrirModal(lugar.id_lugar)">
+                <i class="fa-solid fa-cart-shopping"></i> Reservar
+                
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALES DINÁMICOS -->
+  <div *ngFor="let lugar of lugares">
+    <div class="modal" [id]="'modalLugar__' + lugar.id_lugar">
+      <div class="modal-contenido">
+        <button class="modal-cerrar" (click)="cerrarModal(lugar.id_lugar)">&times;</button>
+
+        <div class="modal-body">
+          <div class="modal-imagen">
+            <img *ngIf="lugar.imagenUrl; else modalPlaceholder" [src]="lugar.imagenUrl" [alt]="lugar.nombre">
+            <ng-template #modalPlaceholder>
+              <div class="modal-imagen-placeholder"><i class="fas fa-image"></i></div>
+            </ng-template>
+          </div>
+
+          <div class="modal-info">
+            <h2 class="modal-titulo">{{ lugar.nombre }}</h2>
+
+            <div class="modal-descripcion">
+              <p><strong>Descripción:</strong> {{ lugar.descripcion }}</p>
+            </div>
+
+            <div class="modal-detalles">
+              <div class="detalle-grupo" *ngIf="lugar.guia">
+                <h4><i class="fas fa-user-tie"></i> Guía</h4>
+                <span class="badge">{{ lugar.guia }}</span>
+              </div>
+
+              <div class="detalle-grupo" *ngIf="lugar.categoriaLugar?.length">
+                <h4><i class="fas fa-tag"></i> Categoría</h4>
+                <span *ngFor="let cat of lugar.categoriaLugar; let last = last" class="badge">
+                  {{ cat | titlecase }}<span *ngIf="!last">, </span>
+                </span>
+              </div>
+
+              <div class="detalle-grupo" *ngIf="lugar.nivelLugar">
+                <h4><i class="fas fa-chart-line"></i> Nivel</h4>
+                <span class="badge">{{ lugar.nivelLugar | titlecase }}</span>
+              </div>
+
+              <div class="detalle-grupo">
+                <h4><i class="fas fa-money-bill-wave"></i> Precio</h4>
+                <span class="precio-actual">
+                  S/ {{ lugar.precio * (100 - (lugar.descuento || 0)) / 100 | number:'1.2-2' }}
+                </span>
+                 <span class="precio-anterior" *ngIf="(lugar.descuento ?? 0) > 0">
+    S/ {{ lugar.precio | number:'1.2-2' }}
+  </span>
+<span class="descuento" *ngIf="(lugar.descuento ?? 0) > 0">
+    {{ lugar.descuento }}% DSCTO.
+  </span>
+              </div>
+
+              <div class="detalle-grupo">
+                <h4><i class="fas fa-clock"></i> Duración del Tour</h4>
+                <span class="badge">{{ lugar.duracionTour }} horas</span>
+              </div>
+
+              <div class="detalle-grupo" *ngIf="lugar.idiomasTour?.length">
+                <h4><i class="fas fa-language"></i> Idioma</h4>
+                <span *ngFor="let idioma of lugar.idiomasTour; let last = last" class="badge">
+                  {{ idioma | titlecase }}<span *ngIf="!last">, </span>
+                </span>
+              </div>
+            </div>
+
+            <div class="modal-pie">
+              <!-- Para edición, puedes manejarlo con rutas Angular -->
+              <a class="boton boton-editar">
+                <i class="fas fa-edit"></i> Editar Lugar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>
+
 <app-footer></app-footer>
+
 
