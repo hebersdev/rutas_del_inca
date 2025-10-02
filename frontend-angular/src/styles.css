@@ -15,21 +15,23 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    
 }
+
 .light-theme {
   --bg-color: #ffffff;
-  --text-color: rgb(39, 39, 39);
+  --text-color: #191b20;
   --primay-color: #F5701F;
   --hover-bg: #E0E0E5;
   --border-color: #E0E0E5;
 }
 
 .dark-theme {
-  --bg-color: rgb(39, 39, 39);
+  --bg-color: #191b20;
   --text-color: #ffffff;
   --primary-color: #f1f1f1;
   --hover-bg: #444; 
-  --border-color: #8c8c8c;
+  --border-color: #444444;
 
 
 }

@@ -7,7 +7,7 @@ import { Lugares } from '../../models/lugares';
 })
 export class LugaresService {
     
-    private apiLugaresUrl = 'http://localhost:8080/lugares';
+  private apiLugaresUrl = 'http://localhost:8080/lugares';
 
 
   constructor(private http: HttpClient) { }

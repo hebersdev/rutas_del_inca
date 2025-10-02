@@ -13,12 +13,12 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/auth")
-public class UsuarioAuthController {
+public class UsuarioRestAuthController {
     private final UsuarioService usuarioService;
     private final RoleService roleService;
 
     @Autowired
-    public UsuarioAuthController(UsuarioService usuarioService, RoleService roleService) {
+    public UsuarioRestAuthController(UsuarioService usuarioService, RoleService roleService) {
         this.usuarioService = usuarioService;
         this.roleService = roleService;
     }

@@ -1,0 +1,72 @@
+<div class="container-general">
+
+  <div class="container-imagen">
+    <img src="assets/images/login-rutasDelInca.png" class="imagen-edunova">
+  </div>
+
+  <div class="container-form">
+    <div class="logo-form">
+      <img src="assets/logoRutasDelInca.png" class="logo">
+    </div>
+
+    <div class="tabs">
+      <div class="indicator" [style.transform]="modo === 'login' ? 'translateX(0%)' : 'translateX(100%)'"></div>
+      <button class="tab" [class.active]="modo === 'login'" (click)="toggleModo('login')">Iniciar Sesión</button>
+      <button class="tab" [class.active]="modo === 'register'" (click)="toggleModo('register')">Registrarse</button>
+    </div>
+
+
+    <div *ngIf="mensaje" class="alerta" [ngClass]="{'error': modo==='login', 'exito': modo==='register'}">
+      {{ mensaje }}
+    </div>
+
+    <form *ngIf="modo === 'login'" (ngSubmit)="submit()" class="formulario">
+      <div class="form-group">
+        <label for="username"><i class="fa-solid fa-user"></i> Usuario</label>
+        <input type="text" id="username" [(ngModel)]="usuario.username" name="username" placeholder="Ingresa tu usuario" required autofocus/>
+      </div>
+
+      <div class="form-group">
+        <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
+        <div class="password-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" id="password" [(ngModel)]="usuario.password" name="password" placeholder="Ingresa tu contraseña" required />
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="remember">
+        <input type="checkbox" id="remember-me" name="remember-me"/>
+        <label for="remember-me">Recordar mi sesión</label>
+      </div>
+
+      <button type="submit" class="btn">Ingresar</button>
+    </form>
+
+    <form *ngIf="modo === 'register'" (ngSubmit)="submit()" class="formulario">
+      <div class="form-group">
+        <label for="usernameRegister">Usuario</label>
+        <input type="text" id="usernameRegister" [(ngModel)]="usuario.username" name="usernameRegister" placeholder="Crea tu usuario" required/>
+      </div>
+
+      <div class="form-group">
+        <label for="passwordRegister">Contraseña</label>
+        <input type="password" id="passwordRegister" [(ngModel)]="usuario.password" name="passwordRegister" placeholder="Crea una contraseña" required />
+        <span>mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" [(ngModel)]="usuario.nombre" name="nombre" required />
+      </div>
+
+      <div class="form-group">
+        <label for="emailRegister">Correo</label>
+        <input type="email" id="emailRegister" [(ngModel)]="usuario.email" name="emailRegister" placeholder="Ingresa tu correo" required/>
+      </div>
+
+      <button type="submit" class="btn">Registrarse</button>
+    </form>
+  </div>
+</div>

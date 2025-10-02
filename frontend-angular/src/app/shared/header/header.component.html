@@ -7,28 +7,11 @@
     <nav class="navbar-menu" id="navbar-menu">
       <ul class="navbar-links">
         <li>
-          <a routerLink="/home">Inicio</a>
+          <a routerLink="/login">Inicio</a>
         </li>
 
-        <li class="dropdown">
-          <button class="dropdown-toggle">
-            <i class="fa-solid fa-caret-down"></i>
+        <li>
             <span>Servicios</span>
-          </button>
-          <ul class="dropdown-menu">
-            <li>
-              <a>
-                <i class="bi bi-person"></i>
-                <span>Usuario</span>
-              </a>
-            </li>
-            <li>
-              <a>
-                <i class="fa-solid fa-laptop-code"></i>
-                <span>Lugares</span>
-              </a>
-            </li>
-          </ul>
         </li>
 
         <li class="profile" 
@@ -43,12 +26,13 @@
 
           <ul class="profile-menu" *ngIf="isProfileMenuOpen">
             <span class="title-profile-menu">Perfil</span>
-            <hr class="separator">
 
             <li>
               <i class="fa-solid fa-arrow-right-to-bracket"></i>
-              <span class="menu-item-label">Iniciar sesión o registrate</span>
+              <a routerLink="/login" target="_blank"><span class="menu-item-label">Iniciar sesión o registrate</span></a>
             </li>
+            
+            <hr class="separator">
 
             <li class="submenu-parent">
               <button class="submenu-toggle" 
@@ -96,7 +80,6 @@
               </ul>
             </li>
 
-            <hr class="separator">
 
             <li>
               <i class="fa-regular fa-circle-question"></i>

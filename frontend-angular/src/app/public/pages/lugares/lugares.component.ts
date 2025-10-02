@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { Lugares } from '../../models/lugares';
-import { LugaresService } from '../../core/services/lugares.service';
 import { CommonModule } from '@angular/common';
-import { FooterComponent } from '../../shared/footer/footer.component';
 import { RouterOutlet } from '@angular/router';
+import { Lugares } from '../../../models/lugares';
+import { LugaresService } from '../../../core/services/lugares.service';
+import { FooterComponent } from '../../../shared/footer/footer.component';
+import { HeaderComponent } from '../../../shared/header/header.component';
 
 @Component({
   selector: 'app-lugares',
-  imports: [CommonModule, FooterComponent, RouterOutlet],
+  imports: [CommonModule, FooterComponent, RouterOutlet, HeaderComponent],
   templateUrl: './lugares.component.html',
-  styleUrls: ['./lugares.component.css', '../../../styles.css']
+  styleUrls: ['./lugares.component.css', '../../../../styles.css']
 })
 export class LugaresComponent implements OnInit {
 

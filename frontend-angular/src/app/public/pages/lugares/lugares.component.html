@@ -1,0 +1,46 @@
+<app-header></app-header>
+<div class="section-lugares">
+<div class="lugares-container">
+  <div class="title-culture">
+    <h1>Experiencias culturales inolvidables</h1>
+  </div>
+
+  <div class="lugares-grid">
+    <div *ngFor="let lugar of lugares" >
+
+      <div class="lugar-item">
+  <div class="lugar-imagen">
+    <img *ngIf="lugar.imagenUrl; else placeholder" 
+         [src]="lugar.imagenUrl" 
+         [alt]="lugar.nombre">
+    <ng-template #placeholder>
+      <div class="lugar-imagen-placeholder"></div>
+    </ng-template>
+  </div>
+
+  <div class="lugar-contenido">
+    <h3 class="lugar-titulo">{{ lugar.nombre }}</h3>
+    <div class="lugar-detalles">
+      <div class="lugar-precio">
+        <span class="precio-actual">
+          S/ {{ lugar.precio * (100 - (lugar.descuento ?? 0)) / 100 | number:'1.2-2' }}
+        </span>
+        <span class="descuento" *ngIf="(lugar.descuento || 0) > 0">
+          {{ lugar.descuento }}% DSCTO.
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+
+</div>
+</div>
+<router-outlet></router-outlet>
+
+<app-footer></app-footer>
+
+
