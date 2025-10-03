@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -42,40 +43,7 @@ toggleAppearanceMenu(isOpen: boolean) {
 
   
 
-currentTheme: 'light-theme' | 'dark-theme' = 'light-theme';
-useSystemTheme = false;
-
-ngOnInit(): void {
-  if (this.useSystemTheme) {
-    this.detectSystemTheme();
-  } else {
-    this.applyTheme();
-  }
-}
-
-detectSystemTheme(): void {
-  this.useSystemTheme = true;
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  this.currentTheme = prefersDark ? 'dark-theme' : 'light-theme';
-  this.applyTheme();
-}
-
-setLightTheme(): void {
-  this.useSystemTheme = false;
-  this.currentTheme = 'light-theme';
-  this.applyTheme();
-}
-
-setDarkTheme(): void {
-  this.useSystemTheme = false;
-  this.currentTheme = 'dark-theme';
-  this.applyTheme();
-}
-
-applyTheme(): void {
-  document.body.classList.remove('light-theme', 'dark-theme');
-  document.body.classList.add(this.currentTheme);
-}
+   constructor(public themeService: ThemeService) {}
 
 
 }

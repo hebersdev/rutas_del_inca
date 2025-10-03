@@ -7,16 +7,16 @@
     <nav class="navbar-menu" id="navbar-menu">
       <ul class="navbar-links">
         <li>
-          <a routerLink="/login">Inicio</a>
+          <a routerLink="/">Inicio</a>
         </li>
 
         <li>
-            <span>Servicios</span>
+          <a routerLink="/administracion" target="_blank"><span>Servicios</span></a>
         </li>
 
-        <li class="profile" 
+        <li class="profile"
             [class.open]="isProfileMenuOpen"
-            (focusin)="onFocusInProfile()" 
+            (focusin)="onFocusInProfile()"
             (focusout)="onFocusOutProfile()"
             tabindex="0">
           <button class="profile-toggle">
@@ -29,57 +29,60 @@
 
             <li>
               <i class="fa-solid fa-arrow-right-to-bracket"></i>
-              <a routerLink="/login" target="_blank"><span class="menu-item-label">Iniciar sesión o registrate</span></a>
+              <a routerLink="/login">
+                <span class="menu-item-label">Iniciar sesión o registrate</span>
+              </a>
             </li>
-            
+
             <hr class="separator">
 
             <li class="submenu-parent">
-              <button class="submenu-toggle" 
-                      (focus)="toggleAppearanceMenu(true)" 
+              <button class="submenu-toggle"
+                      (focus)="toggleAppearanceMenu(true)"
                       (blur)="toggleAppearanceMenu(true)">
                 <i class="fa-regular fa-sun"></i>
                 <span class="menu-item-label">Apariencia</span>
               </button>
 
               <div *ngIf="isAppearanceMenuOpen" class="appearance-overlay"></div>
-              <ul class="submenu appearance-menu" (click)="toggleAppearanceMenu(false)" *ngIf="isAppearanceMenuOpen">
-                <span class="close-appearance-submenu">
+              <ul class="submenu appearance-menu"
+                  *ngIf="isAppearanceMenuOpen">
+                <span class="close-appearance-submenu" (click)="toggleAppearanceMenu(false)">
                   <i class="fa-solid fa-x"></i>
                 </span>
                 <span class="title-submenu">Apariencia</span>
-               <li class="label-appearance">
-  <label>
-    <input type="radio"
-           name="theme"
-           [checked]="useSystemTheme"
-           (change)="detectSystemTheme()">
-    Configuración predeterminada del sistema
-  </label>
-</li>
 
-<li class="label-appearance">
-  <label>
-    <input type="radio"
-           name="theme"
-           [checked]="!useSystemTheme && currentTheme === 'light-theme'"
-           (change)="setLightTheme()">
-    Siempre modo claro
-  </label>
-</li>
+                <li class="label-appearance">
+                  <label>
+                    <input type="radio"
+                           name="theme"
+                           [checked]="themeService.useSystemTheme"
+                           (change)="themeService.detectSystemTheme()">
+                    Configuración predeterminada del sistema
+                  </label>
+                </li>
 
-<li class="label-appearance">
-  <label>
-    <input type="radio"
-           name="theme"
-           [checked]="!useSystemTheme && currentTheme === 'dark-theme'"
-           (change)="setDarkTheme()">
-    Siempre modo oscuro
-  </label>
-</li>
+                <li class="label-appearance">
+                  <label>
+                    <input type="radio"
+                           name="theme"
+                           [checked]="themeService.currentTheme === 'light-theme'"
+                           (change)="themeService.setTheme('light-theme')">
+                    Siempre modo claro
+                  </label>
+                </li>
+
+                <li class="label-appearance">
+                  <label>
+                    <input type="radio"
+                           name="theme"
+                           [checked]="themeService.currentTheme === 'dark-theme'"
+                           (change)="themeService.setTheme('dark-theme')">
+                    Siempre modo oscuro
+                  </label>
+                </li>
               </ul>
             </li>
-
 
             <li>
               <i class="fa-regular fa-circle-question"></i>

@@ -50,7 +50,6 @@
 .navbar-links a {
   text-decoration: none;
   color: var(--text-color);
-  font-weight: 800;
   transition: color 0.2s ease;
 }
 
@@ -108,7 +107,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 800;
   color: var(--text-color);
   display: flex;
   align-items: center;
@@ -132,6 +131,9 @@
   margin: 0;
   min-width: 420px;
   z-index: 200;
+}
+.profile-menu a {
+  text-decoration: none;
 }
 
 .menu-item-label {
@@ -172,8 +174,6 @@
 .profile-menu li:hover {
   background-color: var(--hover-bg);
 }
-
-
 
 .appearance-overlay {
   position: fixed;
