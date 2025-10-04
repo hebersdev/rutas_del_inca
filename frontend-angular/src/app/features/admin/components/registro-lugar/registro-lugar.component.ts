@@ -1,21 +1,27 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, FormArray, FormControl, ReactiveFormsModule, AbstractControl } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormArray, FormControl, ReactiveFormsModule, AbstractControl, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CategoriaLugar } from '../../../../models/categoriaLugar';
 import { IdiomaTour } from '../../../../models/idiomaTour';
+import { ActividadLugar } from '../../../../models/actividadLugar'; // ✅ Asegúrate de importar
 import { LugaresService } from '../../../../core/services/lugares.service';
 import { CreateLugarRequest, Lugar } from '../../../../models/lugar';
 
 @Component({
   selector: 'app-registro-lugar',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './registro-lugar.component.html',
   styleUrls: ['./registro-lugar.component.css']
 })
 export class RegistroLugarComponent implements OnInit {
+
+
+  
   lugarForm: FormGroup;
   categorias = Object.values(CategoriaLugar);
+  actividades = Object.keys(ActividadLugar).filter(key => 
+  isNaN(Number(key))); 
   idiomas = Object.values(IdiomaTour);
   submitted = false;
   loading = false;
@@ -23,6 +29,7 @@ export class RegistroLugarComponent implements OnInit {
   errorMessage = '';
   isEditMode = false;
   lugarId: number | null = null;
+  
 
   constructor(
     private fb: FormBuilder,
@@ -50,10 +57,15 @@ export class RegistroLugarComponent implements OnInit {
       descripcion: ['', [Validators.maxLength(2000)]],
       guia: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(50)]],
       categoriaLugar: this.fb.array([], [Validators.required]),
+      actividadesLugar: this.fb.array([], [Validators.required]), // ✅ NUEVO
       precio: [0, [Validators.required, Validators.min(0)]],
       duracionTour: [1, [Validators.required, Validators.min(1)]],
       idiomasTour: this.fb.array([], [Validators.required]),
-      imagenUrl: ['', [Validators.pattern('https?://.+')]]
+      imagenUrl: ['', [Validators.pattern('https?://.+')]],
+      informacionImportante: ['', [Validators.required, Validators.maxLength(1000)]],
+      noAptoPara: ['', [Validators.maxLength(500)]],
+      puntoEncuentro: ['', [Validators.required, Validators.maxLength(300)]],
+      linkDireccion: ['', [Validators.required, Validators.pattern('https?://.+'), Validators.maxLength(500)]]
     });
   }
 
@@ -79,17 +91,25 @@ export class RegistroLugarComponent implements OnInit {
       guia: lugar.guia,
       precio: lugar.precio,
       duracionTour: lugar.duracionTour,
-      imagenUrl: lugar.imagenUrl || ''
+      imagenUrl: lugar.imagenUrl || '',
+      informacionImportante: lugar.informacionImportante || '',
+      noAptoPara: lugar.noAptoPara || '',
+      puntoEncuentro: lugar.puntoEncuentro || '',
+      linkDireccion: lugar.linkDireccion || ''
     });
 
-    // Cargar categorías
     const categoriasArray = this.lugarForm.get('categoriaLugar') as FormArray;
     categoriasArray.clear();
     lugar.categoriaLugar?.forEach(cat => {
       categoriasArray.push(new FormControl(cat));
     });
 
-    // Cargar idiomas
+    const actividadesArray = this.lugarForm.get('actividadesLugar') as FormArray;
+    actividadesArray.clear();
+    lugar.actividadLugar?.forEach(act => {
+      actividadesArray.push(new FormControl(act));
+    });
+
     const idiomasArray = this.lugarForm.get('idiomasTour') as FormArray;
     idiomasArray.clear();
     lugar.idiomasTour?.forEach(idioma => {
@@ -133,17 +153,17 @@ export class RegistroLugarComponent implements OnInit {
     const lugarData: CreateLugarRequest = {
       ...formValue,
       categoriaLugar: formValue.categoriaLugar || [],
+      actividadesLugar: formValue.actividadesLugar || [], 
       idiomasTour: formValue.idiomasTour || []
     };
 
     if (this.isEditMode && this.lugarId) {
-      // Modo edición
       this.lugaresService.actualizarLugar(this.lugarId, lugarData as Lugar).subscribe({
         next: (lugar) => {
           this.loading = false;
           this.successMessage = `Lugar "${lugar.nombre}" actualizado exitosamente!`;
           setTimeout(() => {
-            this.router.navigate(['/administracion/lugaresRegistrados']); // ✅ CORREGIDO
+            this.router.navigate(['/administracion/lugaresRegistrados']);
           }, 2000);
         },
         error: (error) => {
@@ -154,7 +174,6 @@ export class RegistroLugarComponent implements OnInit {
         }
       });
     } else {
-      // Modo creación
       this.lugaresService.guardarLugar(lugarData).subscribe({
         next: (lugar) => {
           this.loading = false;
@@ -176,6 +195,7 @@ export class RegistroLugarComponent implements OnInit {
   resetForm(): void {
     this.lugarForm.reset();
     (this.lugarForm.get('categoriaLugar') as FormArray).clear();
+    (this.lugarForm.get('actividadesLugar') as FormArray).clear(); // ✅ NUEVO
     (this.lugarForm.get('idiomasTour') as FormArray).clear();
     this.lugarForm.patchValue({
       precio: 0,
@@ -185,10 +205,9 @@ export class RegistroLugarComponent implements OnInit {
   }
 
   cancelar(): void {
-    this.router.navigate(['/administracion/lugaresRegistrados']); // ✅ CORREGIDO
+    this.router.navigate(['/administracion/lugaresRegistrados']);
   }
 
-  // ✅ MÉTODOS CORREGIDOS - Sin error TypeScript
   hasError(controlName: string, errorName: string): boolean {
     const control = this.lugarForm.get(controlName);
     return control ? control.hasError(errorName) && (control.dirty || control.touched || this.submitted) : false;
@@ -206,13 +225,43 @@ export class RegistroLugarComponent implements OnInit {
     return '';
   }
 
-  // Getters para fácil acceso
-  get nombre() { return this.lugarForm.get('nombre'); }
-  get descripcion() { return this.lugarForm.get('descripcion'); }
-  get guia() { return this.lugarForm.get('guia'); }
-  get categoriaLugarArray() { return this.lugarForm.get('categoriaLugar') as FormArray; }
-  get precio() { return this.lugarForm.get('precio'); }
-  get duracionTour() { return this.lugarForm.get('duracionTour'); }
-  get idiomasTourArray() { return this.lugarForm.get('idiomasTour') as FormArray; }
-  get imagenUrl() { return this.lugarForm.get('imagenUrl'); }
+  get nombre() { 
+    return this.lugarForm.get('nombre'); 
+  }
+  get descripcion() { 
+    return this.lugarForm.get('descripcion'); 
+  }
+  get guia() { 
+    return this.lugarForm.get('guia'); 
+  }
+  get categoriaLugarArray() { 
+    return this.lugarForm.get('categoriaLugar') as FormArray; 
+  }
+  get actividadesLugarArray() { 
+    return this.lugarForm.get('actividadesLugar') as FormArray; 
+  } 
+  get precio() { return this.lugarForm.get('precio'); 
+
+  }
+  get duracionTour() { 
+    return this.lugarForm.get('duracionTour'); 
+  }
+  get idiomasTourArray() {
+    return this.lugarForm.get('idiomasTour') as FormArray; 
+  }
+  get imagenUrl() { 
+    return this.lugarForm.get('imagenUrl'); 
+  }
+  get informacionImportante() { 
+    return this.lugarForm.get('informacionImportante'); 
+  }
+  get noAptoPara() { 
+    return this.lugarForm.get('noAptoPara'); 
+  }
+  get puntoEncuentro() { 
+    return this.lugarForm.get('puntoEncuentro'); 
+  }
+  get linkDireccion() { 
+    return this.lugarForm.get('linkDireccion'); 
+  }
 }
