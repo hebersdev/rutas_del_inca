@@ -3,10 +3,11 @@ import { LugaresService } from '../../../../core/services/lugares.service';
 import { Router } from '@angular/router';
 import { Lugar } from '../../../../models/lugar';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-consulta-lugar',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './consulta-lugar.component.html',
   styleUrl: './consulta-lugar.component.css'
 })
@@ -14,6 +15,8 @@ export class ConsultaLugarComponent {
  lugares: Lugar[] = [];
   loading = false;
   errorMessage = '';
+  searchTerm: string = '';
+  lugaresFiltrados: any[] = [];
 
   constructor(
     private lugaresService: LugaresService,
@@ -22,8 +25,34 @@ export class ConsultaLugarComponent {
 
   ngOnInit(): void {
     this.cargarLugares();
+
+  }
+  onSearchInput(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    this.searchTerm = inputElement.value.trim();
+    
+    if (this.searchTerm === '') {
+      return;
+    }
+    
+    this.filtrarLugares();
   }
 
+  filtrarLugares() {
+    if (!this.searchTerm.trim()) {
+      this.lugaresFiltrados = [...this.lugares];
+    } else {
+      const term = this.searchTerm.toLowerCase().trim();
+      this.lugaresFiltrados = this.lugares.filter(lugar => 
+        lugar.nombre.toLowerCase().includes(term)
+      );
+    }
+  }
+  actualizarLugaresFiltrados() {
+    if(this.searchTerm){
+    this.filtrarLugares();
+  }
+  }  
   cargarLugares(): void {
     this.loading = true;
     this.lugaresService.listarLugares().subscribe({
@@ -67,4 +96,5 @@ export class ConsultaLugarComponent {
   getIdiomasString(idiomas: any[]): string {
     return idiomas?.join(', ') || '';
   }
+  
 }

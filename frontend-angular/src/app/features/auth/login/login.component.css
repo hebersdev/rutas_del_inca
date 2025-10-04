@@ -154,7 +154,6 @@ body {
     margin: 4px 0;
 }
 
-/* Botón */
 .btn {
     width: 100%;
     padding: 12px;
@@ -167,7 +166,6 @@ body {
     margin-top: 10px;
 }
 
-/* Socials */
 .socials {
     display: flex;
     justify-content: space-around;

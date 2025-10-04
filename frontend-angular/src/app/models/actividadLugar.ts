@@ -1,4 +1,7 @@
-export interface ActividadLugar {
-    id_activdad : number;
-    nombre: string;
+export enum ActividadLugar {
+  TOUR_GUIADO = 'TOUR_GUIADO',
+  EXCURSION = 'EXCURSION', 
+  ACTIVIDAD_ACUATICA = 'ACTIVIDAD_ACUATICA',
+  TICKET_ENTRADA = 'TICKET_ENTRADA',
+  TALLER = 'TALLER'
 }

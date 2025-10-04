@@ -1,7 +1,16 @@
 <div class="container">
   <div class="header">
     <h2 class="title">Lugares Turísticos Registrados</h2>
-
+    
+    <!-- Filtro de búsqueda -->
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Escribe para buscar por nombre..." 
+        (input)="onSearchInput($event)">
+      <span class="search-icon">🔍</span>
+    </div>
   </div>
 
   <div *ngIf="errorMessage" class="alert error">
@@ -13,39 +22,70 @@
     <p>Cargando lugares...</p>
   </div>
 
+  <!-- Mostrar todos los lugares cuando no hay búsqueda -->
+  <div *ngIf="!loading && !searchTerm && lugares.length === 0" class="no-data">
+    <p>No hay lugares turísticos registrados</p>
+  </div>
 
+  <!-- Mostrar mensaje cuando no hay resultados de búsqueda -->
+  <div *ngIf="!loading && searchTerm && lugaresFiltrados.length === 0" class="no-results">
+    <p>No se encontraron lugares con el nombre "{{searchTerm}}"</p>
+  </div>
 
-  <div *ngIf="!loading && lugares.length > 0" class="table-container">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>Guía</th>
-          <th>Categorías</th>
-          <th>Precio</th>
-          <th>Duración</th>
-          <th>Idiomas</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let lugar of lugares" class="table-row">
-          <td class="nombre">{{ lugar.nombre }}</td>
-          <td>{{ lugar.guia }}</td>
-          <td>{{ getCategoriasString(lugar.categoriaLugar) }}</td>
-          <td class="precio">${{ lugar.precio }}</td>
-          <td>{{ lugar.duracionTour }} horas</td>
-          <td>{{ getIdiomasString(lugar.idiomasTour) }}</td>
-          <td class="actions">
-            <button class="btn btn-edit" (click)="editarLugar(lugar)">
-              Editar
-            </button>
-            <button class="btn btn-delete" (click)="eliminarLugar(lugar.id_lugar!)">
-              Eliminar
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- Tabla de lugares (muestra todos cuando no hay búsqueda, o los filtrados cuando hay búsqueda) -->
+  <div *ngIf="!loading && (searchTerm ? lugaresFiltrados.length > 0 : lugares.length > 0)" class="table-wrapper">
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+    <th>Descripción</th>
+            <th>Guía</th>
+            <th>Categorías</th>
+            <th>Precio</th>
+            <th>Duración</th>
+            <th>Idiomas</th>
+            <th>Imagen</th>
+            <th>Información Importante</th>
+            <th>Restricciones</th>
+            <th>Punto de encuentro</th>
+            <th>Link de dirección</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let lugar of (searchTerm ? lugaresFiltrados : lugares)" class="table-row">
+            <td class="nombre">{{ lugar.nombre }}</td>
+            <td class="descripcion">{{lugar.descripcion}}</td>
+            <td>{{ lugar.guia }}</td>
+            <td>{{ getCategoriasString(lugar.categoriaLugar) }}</td>
+            <td class="precio">${{ lugar.precio }}</td>
+            <td>{{ lugar.duracionTour }} horas</td>
+            <td>{{ getIdiomasString(lugar.idiomasTour) }}</td>
+            <td class="imagen">
+              <img *ngIf="lugar.imagenUrl" [src]="lugar.imagenUrl" alt="{{ lugar.nombre }}" class="thumbnail">
+              <span *ngIf="!lugar.imagenUrl">Imagen no disponible</span>
+            </td>
+            <td>{{lugar.informacionImportante}}</td>
+            <td>{{lugar.noAptoPara}}</td>
+            <td>{{lugar.puntoEncuentro}}</td>
+            <td>
+              <a *ngIf="lugar.linkDireccion" [href]="lugar.linkDireccion" target="_blank" class="link-externo">
+                Ver ubicación
+              </a>
+              <span *ngIf="!lugar.linkDireccion">No disponible</span>
+            </td>
+            <td class="actions">
+              <button class="btn btn-edit" (click)="editarLugar(lugar)">
+                Editar
+              </button>
+              <button class="btn btn-delete" (click)="eliminarLugar(lugar.id_lugar!)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>

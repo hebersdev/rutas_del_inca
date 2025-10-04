@@ -24,7 +24,7 @@
 .lugar-item {
     background: var(--bg-color);
     border-radius: 12px;
-    overflow: hidden; /* 👈 recorta lo que sobresalga */
+    overflow: hidden; 
     border: 1px solid var(--border-color);
     transition: transform 0.2s ease;
     height: 100%;
@@ -67,6 +67,7 @@
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -106,7 +107,6 @@
     font-size: 14px;
     font-weight: 600;
 }
-/* Botón de acción */
 .lugar-accion {
     width:100%;
     background: linear-gradient(135deg, #2a890a, #1498aa);

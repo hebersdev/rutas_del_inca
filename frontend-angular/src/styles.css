@@ -24,6 +24,8 @@
   --primay-color: #F5701F;
   --hover-bg: #E0E0E5;
   --border-color: #E0E0E5;
+  --input-bg: #FAFAFA;
+
 }
 
 .dark-theme {
@@ -32,6 +34,7 @@
   --primary-color: #f1f1f1;
   --hover-bg: #444; 
   --border-color: #444444;
+  --input-bg: #252525;
 
 
 }

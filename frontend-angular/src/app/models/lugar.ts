@@ -11,6 +11,11 @@ export interface Lugar {
   duracionTour: number;
   idiomasTour: IdiomaTour[];
   imagenUrl?: string;
+  actividadLugar: string[];
+  informacionImportante?: string;
+  noAptoPara?: string;
+  puntoEncuentro: string;
+  linkDireccion : string;
 }
 
 export interface CreateLugarRequest {
@@ -22,4 +27,10 @@ export interface CreateLugarRequest {
   duracionTour: number;
   idiomasTour: IdiomaTour[];
   imagenUrl?: string;
+  actividadLugar: string[];
+  informacionImportante?: string;
+  noAptoPara?: string;
+  puntoEncuentro: string;
+  linkDireccion : string;
+
 }

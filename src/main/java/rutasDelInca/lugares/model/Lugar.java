@@ -37,6 +37,17 @@ public class Lugar {
     @NotEmpty(message = "Debes seleccionar la categoria del lugar")
     private Set<CategoriaLugar> categoriaLugar = new HashSet<>();
 
+    // ✅ NUEVO: Actividades del lugar
+    @ElementCollection
+    @CollectionTable(
+            name = "rutas_del_inca_actividades_lugares",
+            joinColumns = @JoinColumn(name = "lugar_id")
+    )
+    @Enumerated(EnumType.STRING)
+    @Column(name = "actividad_lugar", nullable = false)
+    @NotEmpty(message = "Debes seleccionar al menos una actividad")
+    private Set<ActividadLugar> actividadesLugar = new HashSet<>();
+
     @NotNull(message = "El precio es obligatorio")
     @Min(value = 0, message = "El precio no puede ser negativo")
     @Column(nullable = false)
@@ -61,9 +72,32 @@ public class Lugar {
     @Column(length = 500)
     private String imagenUrl;
 
+    // ✅ NUEVAS COLUMNAS DE TEXTO
+    @NotBlank(message = "La información importante es obligatoria")
+    @Size(max = 1000, message = "La información importante no puede exceder 1000 caracteres")
+    @Column(name = "informacion_importante", nullable = false, length = 1000)
+    private String informacionImportante;
+
+    @NotBlank(message = "La información de no apto para es obligatoria")
+    @Size(max = 500, message = "La información de no apto para no puede exceder 500 caracteres")
+    @Column(name = "no_apto_para", nullable = false, length = 500)
+    private String noAptoPara;
+
+    @NotBlank(message = "El punto de encuentro es obligatorio")
+    @Size(max = 300, message = "El punto de encuentro no puede exceder 300 caracteres")
+    @Column(name = "punto_de_encuentro", nullable = false, length = 300)
+    private String puntoEncuentro;
+
+    @NotBlank(message = "El link de dirección es obligatorio")
+    @URL(message = "Debe ser una URL válida")
+    @Size(max = 500, message = "El link de dirección no puede exceder 500 caracteres")
+    @Column(name = "link_direccion", nullable = false, length = 500)
+    private String linkDireccion;
+
     public Lugar() {
     }
 
+    // Getters y Setters existentes...
     public Long getId_lugar() {
         return id_lugar;
     }
@@ -104,6 +138,15 @@ public class Lugar {
         this.categoriaLugar = categoriaLugar;
     }
 
+    // ✅ NUEVO: Getter y Setter para actividades
+    public Set<ActividadLugar> getActividadesLugar() {
+        return actividadesLugar;
+    }
+
+    public void setActividadesLugar(Set<ActividadLugar> actividadesLugar) {
+        this.actividadesLugar = actividadesLugar;
+    }
+
     public Double getPrecio() {
         return precio;
     }
@@ -134,5 +177,38 @@ public class Lugar {
 
     public void setImagenUrl(String imagenUrl) {
         this.imagenUrl = imagenUrl;
+    }
+
+    // ✅ NUEVOS: Getters y Setters para las nuevas columnas
+    public String getInformacionImportante() {
+        return informacionImportante;
+    }
+
+    public void setInformacionImportante(String informacionImportante) {
+        this.informacionImportante = informacionImportante;
+    }
+
+    public String getNoAptoPara() {
+        return noAptoPara;
+    }
+
+    public void setNoAptoPara(String noAptoPara) {
+        this.noAptoPara = noAptoPara;
+    }
+
+    public String getPuntoEncuentro() {
+        return puntoEncuentro;
+    }
+
+    public void setPuntoEncuentro(String puntoEncuentro) {
+        this.puntoEncuentro = puntoEncuentro;
+    }
+
+    public String getLinkDireccion() {
+        return linkDireccion;
+    }
+
+    public void setLinkDireccion(String linkDireccion) {
+        this.linkDireccion = linkDireccion;
     }
 }
