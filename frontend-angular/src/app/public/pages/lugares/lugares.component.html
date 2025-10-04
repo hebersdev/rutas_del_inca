@@ -23,11 +23,9 @@
     <div class="lugar-detalles">
       <div class="lugar-precio">
         <span class="precio-actual">
-          S/ {{ lugar.precio * (100 - (lugar.descuento ?? 0)) / 100 | number:'1.2-2' }}
+          S/ {{ lugar.precio}}
         </span>
-        <span class="descuento" *ngIf="(lugar.descuento || 0) > 0">
-          {{ lugar.descuento }}% DSCTO.
-        </span>
+
       </div>
     </div>
   </div>

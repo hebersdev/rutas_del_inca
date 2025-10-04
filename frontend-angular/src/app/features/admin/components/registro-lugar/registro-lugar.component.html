@@ -1,0 +1,136 @@
+<div class="container">
+  <h2 class="title">
+    {{ isEditMode ? 'Editar Lugar Turístico' : 'Registro de Nuevo Lugar Turístico' }}
+  </h2>
+
+  <div *ngIf="successMessage" class="alert success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert error">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="lugarForm" (ngSubmit)="onSubmit()" class="form">
+    
+    <div class="form-group">
+      <label for="nombre" class="label">Nombre del Lugar *</label>
+      <input type="text" class="input" id="nombre" formControlName="nombre"
+             [class.input-error]="hasError('nombre', 'required') || hasError('nombre', 'minlength') || hasError('nombre', 'maxlength')">
+      <div *ngIf="hasError('nombre', 'required')" class="error-message">
+        {{ getErrorMessage('nombre') }}
+      </div>
+      <div *ngIf="hasError('nombre', 'minlength')" class="error-message">
+        {{ getErrorMessage('nombre') }}
+      </div>
+      <div *ngIf="hasError('nombre', 'maxlength')" class="error-message">
+        {{ getErrorMessage('nombre') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion" class="label">Descripción</label>
+      <textarea class="input textarea" id="descripcion" formControlName="descripcion" rows="3"
+                [class.input-error]="hasError('descripcion', 'maxlength')"></textarea>
+      <div *ngIf="hasError('descripcion', 'maxlength')" class="error-message">
+        {{ getErrorMessage('descripcion') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="guia" class="label">Nombre del Guía *</label>
+      <input type="text" class="input" id="guia" formControlName="guia"
+             [class.input-error]="hasError('guia', 'required') || hasError('guia', 'minlength') || hasError('guia', 'maxlength')">
+      <div *ngIf="hasError('guia', 'required')" class="error-message">
+        {{ getErrorMessage('guia') }}
+      </div>
+      <div *ngIf="hasError('guia', 'minlength')" class="error-message">
+        {{ getErrorMessage('guia') }}
+      </div>
+      <div *ngIf="hasError('guia', 'maxlength')" class="error-message">
+        {{ getErrorMessage('guia') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="label">Categorías *</label>
+      <div class="checkbox-group">
+        <div *ngFor="let categoria of categorias" class="checkbox-item">
+          <input type="checkbox" [value]="categoria" 
+                 [id]="'cat_' + categoria" 
+                 [checked]="isChecked(categoria, 'categoriaLugar')"
+                 (change)="onCheckboxChange($event, 'categoriaLugar')" 
+                 class="checkbox">
+          <label [for]="'cat_' + categoria" class="checkbox-label">
+            {{ categoria }}
+          </label>
+        </div>
+      </div>
+      <div *ngIf="hasError('categoriaLugar', 'required')" class="error-message">
+        {{ getErrorMessage('categoriaLugar') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="precio" class="label">Precio (USD) *</label>
+      <input type="number" class="input" id="precio" formControlName="precio" min="0" step="0.01"
+             [class.input-error]="hasError('precio', 'required') || hasError('precio', 'min')">
+      <div *ngIf="hasError('precio', 'required')" class="error-message">
+        {{ getErrorMessage('precio') }}
+      </div>
+      <div *ngIf="hasError('precio', 'min')" class="error-message">
+        {{ getErrorMessage('precio') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="duracionTour" class="label">Duración del Tour (horas) *</label>
+      <input type="number" class="input" id="duracionTour" formControlName="duracionTour" min="1"
+             [class.input-error]="hasError('duracionTour', 'required') || hasError('duracionTour', 'min')">
+      <div *ngIf="hasError('duracionTour', 'required')" class="error-message">
+        {{ getErrorMessage('duracionTour') }}
+      </div>
+      <div *ngIf="hasError('duracionTour', 'min')" class="error-message">
+        {{ getErrorMessage('duracionTour') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="label">Idiomas del Tour *</label>
+      <div class="checkbox-group">
+        <div *ngFor="let idioma of idiomas" class="checkbox-item">
+          <input type="checkbox" [value]="idioma" 
+                 [id]="'idioma_' + idioma" 
+                 [checked]="isChecked(idioma, 'idiomasTour')"
+                 (change)="onCheckboxChange($event, 'idiomasTour')" 
+                 class="checkbox">
+          <label [for]="'idioma_' + idioma" class="checkbox-label">
+            {{ idioma }}
+          </label>
+        </div>
+      </div>
+      <div *ngIf="hasError('idiomasTour', 'required')" class="error-message">
+        {{ getErrorMessage('idiomasTour') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="imagenUrl" class="label">URL de la Imagen</label>
+      <input type="url" class="input" id="imagenUrl" formControlName="imagenUrl"
+             [class.input-error]="hasError('imagenUrl', 'pattern')">
+      <div *ngIf="hasError('imagenUrl', 'pattern')" class="error-message">
+        {{ getErrorMessage('imagenUrl') }}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" 
+              (click)="isEditMode ? cancelar() : resetForm()">
+        {{ isEditMode ? 'Cancelar' : 'Limpiar' }}
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        {{ loading ? (isEditMode ? 'Actualizando...' : 'Registrando...') : (isEditMode ? 'Actualizar Lugar' : 'Registrar Lugar') }}
+      </button>
+    </div>
+  </form>
+</div>

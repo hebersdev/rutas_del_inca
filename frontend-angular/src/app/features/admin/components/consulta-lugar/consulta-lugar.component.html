@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="header">
+    <h2 class="title">Lugares Turísticos Registrados</h2>
+
+  </div>
+
+  <div *ngIf="errorMessage" class="alert error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando lugares...</p>
+  </div>
+
+
+
+  <div *ngIf="!loading && lugares.length > 0" class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Guía</th>
+          <th>Categorías</th>
+          <th>Precio</th>
+          <th>Duración</th>
+          <th>Idiomas</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lugar of lugares" class="table-row">
+          <td class="nombre">{{ lugar.nombre }}</td>
+          <td>{{ lugar.guia }}</td>
+          <td>{{ getCategoriasString(lugar.categoriaLugar) }}</td>
+          <td class="precio">${{ lugar.precio }}</td>
+          <td>{{ lugar.duracionTour }} horas</td>
+          <td>{{ getIdiomasString(lugar.idiomasTour) }}</td>
+          <td class="actions">
+            <button class="btn btn-edit" (click)="editarLugar(lugar)">
+              Editar
+            </button>
+            <button class="btn btn-delete" (click)="eliminarLugar(lugar.id_lugar!)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

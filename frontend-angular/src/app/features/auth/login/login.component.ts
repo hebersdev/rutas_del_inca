@@ -1,9 +1,8 @@
 import { Component, NgModule } from '@angular/core';
-import { Usuario } from '../../models/usuario';
 import { AuthService } from '../auth.service';
-import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Usuario } from '../../../models/usuario';
 ;
 @Component({
   selector: 'app-auth',

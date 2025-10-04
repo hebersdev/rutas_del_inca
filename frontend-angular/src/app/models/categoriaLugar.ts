@@ -1,4 +1,7 @@
-export interface categoriaLugar {
-    id_categoria: number;
-    nombre: string;
+export enum CategoriaLugar {
+  HISTORICO = 'HISTORICO',
+  CULTURAL = 'CULTURAL',
+  NATURALEZA = 'NATURALEZA',
+  AVENTURA = 'AVENTURA',
+  GASTRONOMIA = 'GASTRONOMIA'
 }

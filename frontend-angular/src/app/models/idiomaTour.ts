@@ -1,4 +1,7 @@
-export interface idiomaTour {
-    id_idioma: number;
-    nombre: string;
+export enum IdiomaTour {
+  ESPAÑOL = 'ESPAÑOL',
+  INGLES = 'INGLES',
+  FRANCES = 'FRANCES',
+  JAPONES = 'JAPONES',
+  PORTUGUES = 'PORTUGUES'
 }

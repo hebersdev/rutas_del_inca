@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { Lugares } from '../../../models/lugares';
+import { Lugar } from '../../../models/lugar';
 import { LugaresService } from '../../../core/services/lugares.service';
 import { FooterComponent } from '../../../shared/footer/footer.component';
 import { HeaderComponent } from '../../../shared/header/header.component';
@@ -14,7 +14,7 @@ import { HeaderComponent } from '../../../shared/header/header.component';
 })
 export class LugaresComponent implements OnInit {
 
-  lugares : Lugares[]=[];
+  lugares : Lugar[]=[];
   modalesAbiertos: { [key: number]: boolean } = {};
   constructor(private lugaresService : LugaresService) {}
   ngOnInit(): void {
@@ -24,7 +24,6 @@ export class LugaresComponent implements OnInit {
     this.lugaresService.listarLugares().subscribe({
       next: (data) => {
         this.lugares = data;
-        this.lugares.forEach(lugar => this.modalesAbiertos[lugar.id_lugar] = false);
       
       },
       error(err) {
@@ -41,10 +40,5 @@ export class LugaresComponent implements OnInit {
     this.modalesAbiertos[id] = false;
   }
 
-  // Calcular precio con descuento
-  precioConDescuento(lugar: Lugares): number {
-    if (!lugar.descuento || lugar.descuento <= 0) return lugar.precio;
-    return lugar.precio * (100 - lugar.descuento) / 100;
-  }
 }
 

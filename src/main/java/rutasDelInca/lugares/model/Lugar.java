@@ -1,6 +1,5 @@
 package rutasDelInca.lugares.model;
 
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
@@ -28,30 +27,15 @@ public class Lugar {
     @Column(nullable = false, length = 150)
     private String guia;
 
-    @ElementCollection(targetClass = CategoriaLugar.class)
+    @ElementCollection
     @CollectionTable(
-            name = "rutasDelInca_categorias_lugares",
-            joinColumns = @JoinColumn(name = "categoria_id")
-    )
-    @Enumerated(EnumType.STRING)
-    @Column(name = "categoria_lugar")
-    @NotEmpty(message = "Debes seleccionar la categoria del lugar")
-    private Set<CategoriaLugar> categoriaLugar = new HashSet<>();
-
-
-    @ElementCollection(targetClass = NivelLugar.class)
-    @CollectionTable(
-            name = "rutasDelInca_niveles_lugares",
+            name = "rutas_del_inca_categorias_lugares",
             joinColumns = @JoinColumn(name = "lugar_id")
     )
     @Enumerated(EnumType.STRING)
-    @Column(name = "nivel_lugar")
-    @NotEmpty(message = "Debe seleccionar el nivel del lugar")
-    private Set<NivelLugar> nivelLugar = new HashSet<>();
-
-    @Min(value = 0, message = "El descuento no puede ser negativo")
-    @Column
-    private double descuento;
+    @Column(name = "categoria_lugar", nullable = false)
+    @NotEmpty(message = "Debes seleccionar la categoria del lugar")
+    private Set<CategoriaLugar> categoriaLugar = new HashSet<>();
 
     @NotNull(message = "El precio es obligatorio")
     @Min(value = 0, message = "El precio no puede ser negativo")
@@ -63,13 +47,13 @@ public class Lugar {
     @Column(nullable = false)
     private Integer duracionTour;
 
-    @ElementCollection(targetClass = IdiomaTour.class)
+    @ElementCollection
     @CollectionTable(
-            name = "rutasDelInca_idiomas_tours",
+            name = "rutas_del_inca_idiomas_tours",
             joinColumns = @JoinColumn(name = "lugar_id")
     )
     @Enumerated(EnumType.STRING)
-    @Column(name = "idioma_tour")
+    @Column(name = "idioma_tour", nullable = false)
     @NotEmpty(message = "Debe seleccionar al menos un idioma para el tour")
     private Set<IdiomaTour> idiomasTour = new HashSet<>();
 
@@ -77,8 +61,7 @@ public class Lugar {
     @Column(length = 500)
     private String imagenUrl;
 
-    public Lugar(){
-
+    public Lugar() {
     }
 
     public Long getId_lugar() {
@@ -88,7 +71,6 @@ public class Lugar {
     public void setId_lugar(Long id_lugar) {
         this.id_lugar = id_lugar;
     }
-
 
     public String getNombre() {
         return nombre;
@@ -120,22 +102,6 @@ public class Lugar {
 
     public void setCategoriaLugar(Set<CategoriaLugar> categoriaLugar) {
         this.categoriaLugar = categoriaLugar;
-    }
-
-    public Set<NivelLugar> getNivelLugar() {
-        return nivelLugar;
-    }
-
-    public void setNivelLugar(Set<NivelLugar> nivelLugar) {
-        this.nivelLugar = nivelLugar;
-    }
-
-    public double getDescuento() {
-        return descuento;
-    }
-
-    public void setDescuento(double descuento) {
-        this.descuento = descuento;
     }
 
     public Double getPrecio() {
