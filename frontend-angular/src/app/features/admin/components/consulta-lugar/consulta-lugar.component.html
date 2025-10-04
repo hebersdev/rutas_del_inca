@@ -2,7 +2,6 @@
   <div class="header">
     <h2 class="title">Lugares Turísticos Registrados</h2>
     
-    <!-- Filtro de búsqueda -->
     <div class="search-container">
       <input 
         type="text" 
@@ -22,17 +21,14 @@
     <p>Cargando lugares...</p>
   </div>
 
-  <!-- Mostrar todos los lugares cuando no hay búsqueda -->
   <div *ngIf="!loading && !searchTerm && lugares.length === 0" class="no-data">
     <p>No hay lugares turísticos registrados</p>
   </div>
 
-  <!-- Mostrar mensaje cuando no hay resultados de búsqueda -->
   <div *ngIf="!loading && searchTerm && lugaresFiltrados.length === 0" class="no-results">
     <p>No se encontraron lugares con el nombre "{{searchTerm}}"</p>
   </div>
 
-  <!-- Tabla de lugares (muestra todos cuando no hay búsqueda, o los filtrados cuando hay búsqueda) -->
   <div *ngIf="!loading && (searchTerm ? lugaresFiltrados.length > 0 : lugares.length > 0)" class="table-wrapper">
     <div class="table-container">
       <table class="data-table">
