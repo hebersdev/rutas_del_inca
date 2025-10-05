@@ -8,7 +8,6 @@
         class="search-input" 
         placeholder="Escribe para buscar por nombre..." 
         (input)="onSearchInput($event)">
-      <span class="search-icon">🔍</span>
     </div>
   </div>
 
@@ -67,17 +66,17 @@
             <td>{{lugar.puntoEncuentro}}</td>
             <td>
               <a *ngIf="lugar.linkDireccion" [href]="lugar.linkDireccion" target="_blank" class="link-externo">
-                Ver ubicación
+                <i class="fa-solid fa-location-dot"></i> Ver ubicación
               </a>
               <span *ngIf="!lugar.linkDireccion">No disponible</span>
             </td>
             <td class="actions">
-              <button class="btn btn-edit" (click)="editarLugar(lugar)">
-                Editar
+              <button class="btn btn-edit" >
+                <i class="fa-solid fa-pencil" (click)="editarLugar(lugar)"></i> 
               </button>
               <button class="btn btn-delete" (click)="eliminarLugar(lugar.id_lugar!)">
-                Eliminar
-              </button>
+              <i class="fa-solid fa-trash"></i>            
+            </button>
             </td>
           </tr>
         </tbody>

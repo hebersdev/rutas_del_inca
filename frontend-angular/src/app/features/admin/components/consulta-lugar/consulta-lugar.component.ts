@@ -69,7 +69,6 @@ export class ConsultaLugarComponent {
   }
 
   editarLugar(lugar: Lugar): void {
-    // Navegar al componente de registro con el ID del lugar usando la ruta correcta
     this.router.navigate(['/administracion/registroLugar', lugar.id_lugar]);
   }
 
@@ -88,7 +87,6 @@ export class ConsultaLugarComponent {
   }
 
 
-  // Métodos auxiliares para mostrar los arrays
   getCategoriasString(categorias: any[]): string {
     return categorias?.join(', ') || '';
   }
