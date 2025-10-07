@@ -1,0 +1,98 @@
+<div class="container">
+  <div class="usuario-card">
+    <div class="usuario-header">
+      <h2 class="usuario-title">Consulta de Usuarios</h2>
+    </div>
+
+    <div class="usuario-body">
+      <div class="usuario-filtros">
+        <div class="filtro-item">
+          <label class="filtro-label">Buscar usuario</label>
+          <input type="text" class="filtro-input" [(ngModel)]="filtroBusqueda"
+                 (input)="onFiltroChange()" placeholder="Buscar por nombre, username o email...">
+        </div>
+
+        <div class="filtro-item">
+          <label class="filtro-label">Filtrar por rol</label>
+          <select class="filtro-input" [(ngModel)]="filtroRol" (change)="onFiltroChange()">
+            <option value="">Todos los roles</option>
+            <option value="ROLE_ADMIN">Administrador</option>
+            <option value="ROLE_USUARIO">Usuario</option>
+          </select>
+        </div>
+
+        <div class="filtro-item filtro-boton">
+          <button class="btn btn-limpiar" (click)="limpiarFiltros()">
+            <i class="bi bi-arrow-clockwise"></i> Limpiar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="usuario-estadisticas">
+    <div class="stat-card stat-total">
+      <h4 class="stat-number">{{ usuariosFiltrados.length }}</h4>
+      <p class="stat-label">Total Usuarios</p>
+    </div>
+    <div class="stat-card stat-admin">
+      <h4 class="stat-number">{{ contarAdministradores() }}</h4>
+      <p class="stat-label">Administradores</p>
+    </div>
+    <div class="stat-card stat-user">
+      <h4 class="stat-number">{{ contarUsuarios() }}</h4>
+      <p class="stat-label">Usuarios Normales</p>
+    </div>
+  </div>
+
+  <div class="usuario-tabla-wrapper">
+    <div *ngIf="cargando" class="loading">
+      <div class="spinner"></div>
+      <p>Cargando usuarios...</p>
+    </div>
+
+    <div *ngIf="!cargando" class="tabla-container">
+      <table class="tabla-usuarios">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Nombre</th>
+            <th>Roles</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let usuario of usuariosFiltrados">
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>{{ usuario.nombre }}</td>
+            <td>
+              <span *ngFor="let role of usuario.roles"
+                    class="rol-badge"
+                    [class]="getBadgeClass(role.name)">
+                {{ getRolDisplayName(role.name) }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button class="btn btn-edit" (click)="editarUsuario(usuario.id_usuario!)">
+                <i class="fa solid fa-pencil"></i>
+              </button>
+              <button class="btn btn-delete" (click)="eliminarUsuario(usuario.id_usuario!)">
+                <i class="fa solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="usuariosFiltrados.length === 0 && !cargando" class="no-resultados">
+        <i class="bi bi-people icono-no-resultados"></i>
+        <h5>No se encontraron usuarios</h5>
+        <button class="btn btn-limpiar" (click)="limpiarFiltros()">
+          <i class="bi bi-arrow-clockwise"></i> Mostrar todos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
