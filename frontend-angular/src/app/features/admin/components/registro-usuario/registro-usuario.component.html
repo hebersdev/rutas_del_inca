@@ -1,1 +1,145 @@
-<p>registro-usuario works!</p>
+<div class="container">
+  <div class="title">
+    <h2>Registro de Usuarios</h2>
+  </div>
+
+  <div *ngIf="mensajeExito" class="alert success">
+    {{ mensajeExito }}
+    <button type="button" class="btn-close" (click)="mensajeExito = ''"></button>
+  </div>
+
+  <div *ngIf="mensajeError" class="alert error">
+    {{ mensajeError }}
+    <button type="button" class="btn-close" (click)="mensajeError = ''"></button>
+  </div>
+
+  <div *ngIf="cargando" class="cargando">
+    <div class="spinner"></div>
+    <p>Procesando registro...</p>
+  </div>
+
+  <div class="form">
+    <form [formGroup]="usuarioForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="label">Username <span class="text-danger">*</span></label>
+        <input type="text" class="input"
+               formControlName="username"
+               [class.input-error]="f['username'].invalid && (f['username'].dirty || f['username'].touched) || errores['username']"
+               placeholder="Ingrese el nombre de usuario" />
+        <div class="error-message" *ngIf="f['username'].errors?.['required']">
+          Username es requerido
+        </div>
+        <div class="error-message" *ngIf="f['username'].errors?.['minlength']">
+          Username debe tener al menos 4 caracteres
+        </div>
+        <div class="error-message" *ngIf="errores['username']">
+          {{ errores['username'] }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Email <span class="text-danger">*</span></label>
+        <input type="email" class="input"
+               formControlName="email"
+               [class.input-error]="f['email'].invalid && (f['email'].dirty || f['email'].touched) || errores['email']"
+               placeholder="usuario@ejemplo.com" />
+        <div class="error-message" *ngIf="f['email'].errors?.['required']">
+          Email es requerido
+        </div>
+        <div class="error-message" *ngIf="f['email'].errors?.['email']">
+          Email debe ser válido
+        </div>
+        <div class="error-message" *ngIf="errores['email']">
+          {{ errores['email'] }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Nombre Completo <span class="text-danger">*</span></label>
+        <input type="text" class="input"
+               formControlName="nombre"
+               [class.input-error]="f['nombre'].invalid && (f['nombre'].dirty || f['nombre'].touched)"
+               placeholder="Ingrese el nombre completo" />
+        <div class="error-message" *ngIf="f['nombre'].errors?.['required']">
+          Nombre es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+  <label class="label">Contraseña <span class="text-danger">*</span></label>
+  <input type="password" class="input"
+         formControlName="password"
+         (keyup)="verificarFuerzaPassword()"
+         [class.input-error]="f['password'].invalid && (f['password'].dirty || f['password'].touched) || errores['password']"
+         placeholder="Mínimo 6 caracteres" />
+
+  <div class="password-strength">
+    <div class="progress">
+      <div class="progress-bar"
+           [class.weak]="fuerzaPassword === 'weak'"
+           [class.medium]="fuerzaPassword === 'medium'"
+           [class.strong]="fuerzaPassword === 'strong'"
+           [style.width]="fuerzaPassword === 'weak' ? '33%' : fuerzaPassword === 'medium' ? '66%' : '100%'">
+      </div>
+    </div>
+  </div>
+
+  <div class="password-requirements">
+    <ul class="requirements-list">
+      <li [class.requirement-met]="requirements.passwordMinLength">
+        Mínimo 6 caracteres
+      </li>
+      <li [class.requirement-met]="requirements.passwordMayuscula">
+        Al menos una letra mayúscula
+      </li>
+      <li [class.requirement-met]="requirements.passwordNumero">
+        Al menos un número
+      </li>
+      <li [class.requirement-met]="requirements.passwordEspecial">
+        Al menos un carácter especial
+      </li>
+    </ul>
+  </div>
+
+  <div class="error-message" *ngIf="f['password'].errors?.['required']">
+    La contraseña es requerida
+  </div>
+  <div class="error-message" *ngIf="f['password'].errors?.['minlength']">
+    La contraseña debe tener al menos 6 caracteres
+  </div>
+</div>
+
+
+      <div class="form-group">
+        <label class="label">Roles <span class="text-danger">*</span></label>
+        <div class="checkbox-group">
+          <div class="checkbox-item" *ngFor="let role of rolesDisponibles">
+            <input type="checkbox"
+                   class="checkbox"
+                   [id]="'role_' + role.id"
+                   (change)="onRoleChange($event, role)"
+                   [checked]="isRoleSelected(role)">
+            <label class="checkbox-label" [for]="'role_' + role.id">
+              {{ getRolDisplayName(role.name) }}
+            </label>
+          </div>
+        </div>
+        <div class="error-message" *ngIf="f['roles'].errors?.['required']">
+          Debe seleccionar al menos un rol
+        </div>
+        <div class="error-message" *ngIf="errores['roles']">
+          {{ errores['roles'] }}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-enviar" [disabled]="cargando">
+          Registrar Usuario
+        </button>
+        <button type="button" class="btn btn-limpiar" (click)="resetForm()" [disabled]="cargando">
+          Limpiar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
