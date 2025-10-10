@@ -53,6 +53,7 @@ public class WebSecurityConfig {
                         // Rutas para administradores
                         .requestMatchers("/admin/curso/nuevo", "/admin/curso/guardar", "/admin/curso/editar/**", "/admin/curso/eliminar/**").hasRole("ADMIN")
                         .requestMatchers("/admin/curso/listar").hasAnyRole("ADMIN")
+                        .requestMatchers("/admin/usuarios/**").permitAll() // ← Permitir temporalmente
 
                         // Rutas para administrador
                         .requestMatchers("/admin/**").hasRole("ADMIN")

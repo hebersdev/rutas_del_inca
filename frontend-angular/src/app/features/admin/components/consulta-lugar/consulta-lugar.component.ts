@@ -90,6 +90,9 @@ export class ConsultaLugarComponent {
   getCategoriasString(categorias: any[]): string {
     return categorias?.join(', ') || '';
   }
+  getActividadesString(actividades :any[]) : string {
+    return actividades?.join(', ')|| '';
+  }
 
   getIdiomasString(idiomas: any[]): string {
     return idiomas?.join(', ') || '';

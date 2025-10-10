@@ -121,21 +121,13 @@ export class RegistroUsuarioComponent {
 };
 
   verificarFuerzaPassword(): void {
-    const password = this.usuarioForm.get('password')?.value || '';
-    let fuerza = 0;
+  const password = this.usuarioForm.get('password')?.value || '';
+  let fuerza = 0;
 
-    if (password.length >= 6) fuerza++;
-    if (/[A-Z]/.test(password)) fuerza++;
-    if (/[a-z]/.test(password)) fuerza++;
-    if (/[0-9]/.test(password)) fuerza++;
-
-    if (fuerza <= 2) {
-      this.fuerzaPassword = 'weak';
-    } else if (fuerza <= 3) {
-      this.fuerzaPassword = 'medium';
-    } else {
-      this.fuerzaPassword = 'strong';
-    }
+  this.requirements.passwordMinLength = password.length >= 6;
+  this.requirements.passwordMayuscula = /[A-Z]/.test(password);
+  this.requirements.passwordNumero = /[0-9]/.test(password);
+  this.requirements.passwordEspecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
   }
 
   resetForm(): void {
@@ -144,9 +136,6 @@ export class RegistroUsuarioComponent {
     this.errores = {};
   }
 
-  irAConsultas(): void {
-    this.router.navigate(['/usuarios/consultas']);
-  }
 
   private mostrarExito(mensaje: string): void {
     this.mensajeExito = mensaje;

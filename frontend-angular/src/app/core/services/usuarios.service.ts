@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+
+import { UsuarioResponse } from '../../models/usuarioResponse';
+import { Usuario } from '../../models/usuario';
+import { ErrorResponse } from '../../models/errorResponse';
+import { Role } from '../../models/role';
+import { environment } from '../../../environments/environment';
+@Injectable({
+  providedIn: 'root'
+})
+
+export class UsuariosService {
+
+
+  private apiUrl = `${environment.apiUrl}/admin/usuarios`
+
+  constructor(private http : HttpClient) { }
+    listarUsuarios(): Observable<UsuarioResponse> {
+    return this.http.get<UsuarioResponse>(this.apiUrl);
+  }
+
+
+  obtenerUsuario(id: number): Observable<any> {
+    return this.http.get(`${this.apiUrl}/${id}`);
+  }
+
+  crearUsuario(usuario: Usuario): Observable<Usuario | ErrorResponse> {
+    return this.http.post<Usuario | ErrorResponse>(this.apiUrl, usuario);
+  }
+
+  actualizarUsuario(id: number, usuario: Usuario): Observable<Usuario | ErrorResponse> {
+    return this.http.put<Usuario | ErrorResponse>(`${this.apiUrl}/${id}`, usuario);
+  }
+
+  eliminarUsuario(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
+
+  listarRoles(): Observable<Role[]> {
+    return this.http.get<Role[]>(`${this.apiUrl}/roles`);
+  }
+}

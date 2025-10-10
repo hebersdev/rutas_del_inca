@@ -76,8 +76,8 @@ export class ConsultaUsuarioComponent {
     this.aplicarFiltros();
   }
 
-  editarUsuario(id: number): void {
-    this.router.navigate(['/usuarios/editar', id]);
+  editarUsuario(usuario: Usuario): void {
+    this.router.navigate(['/administracion/registroUsuario', usuario.id_usuario]);
   }
 
   eliminarUsuario(id: number): void {

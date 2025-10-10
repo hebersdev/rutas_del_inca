@@ -2,8 +2,8 @@
   background-color: var(--bg-color);
   padding: 0.2rem 1.5rem;
   color: var(--text-color);
-  font-family: "Outfit", sans-serif;
-  font-weight: 800;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -137,16 +137,16 @@
 }
 
 .menu-item-label {
-    font-family: "Outfit",sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: -1px;
+  font-family: "Manrope",sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
 
 }
 .title-profile-menu {
   display: block;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.2rem;
-  font-family: "Outfit", sans-serif;
+  font-family: "Manrope", sans-serif;
   padding: 0.6rem 1rem;
   color: var(--text-color);
 }

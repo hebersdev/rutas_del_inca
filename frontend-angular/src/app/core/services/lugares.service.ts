@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { CreateLugarRequest, Lugar } from '../../models/lugar';
 import { CategoriaLugar } from '../../models/categoriaLugar';
 import { IdiomaTour } from '../../models/idiomaTour';
+import { ActividadLugar } from '../../models/actividadLugar';
 
 @Injectable({
   providedIn: 'root'
@@ -42,18 +43,21 @@ export class LugaresService {
   existsByNombre(nombre: string): Observable<boolean> {
     return this.http.get<boolean>(`${this.apiLugaresUrl}/exists/${nombre}`);
   }
+  
 
-  // ENUMS
+
   getEnums(): Observable<any> {
     return this.http.get<any>(this.apiEnumsUrl);
   }
 
-  // Métodos auxiliares para los enums
   getCategorias(): CategoriaLugar[] {
     return Object.values(CategoriaLugar);
   }
 
   getIdiomas(): IdiomaTour[] {
     return Object.values(IdiomaTour);
+  }
+    getActividades(): ActividadLugar[]{
+    return Object.values(ActividadLugar)
   }
 }

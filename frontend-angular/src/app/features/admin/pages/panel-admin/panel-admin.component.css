@@ -1,9 +1,11 @@
 .contenido-principal {
   background-color: var(--bg-color);
-  padding: 1rem;
   overflow-x: hidden;
+  padding: 1rem;
+  font-family: 'Manrope', sans-serif;
 
-}.layout-container {
+}
+.layout-container {
   display: grid;
   grid-template-columns: 240px 1fr;
   min-height: 100vh;
@@ -52,7 +54,9 @@
 
 .menu li {
   margin: 0.5rem 0;
-  font-family: "Outfit", sans-serif;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+
 }
 
 .menu a {
@@ -81,7 +85,7 @@
     grid-template-columns: 70px 1fr;
   }
 
-  .logo-image {
+  .logo-image img {
     display: none;
   }
 
@@ -91,7 +95,8 @@
 
   .menu ul li {
     display: flex;
-    justify-content: center;
+    padding-left: 0.6rem;
+    justify-content: left;
   }
 
   .toggle-btn {
@@ -99,7 +104,16 @@
   }
 
   .layout-container.collapsed {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 100vw;
+    .menu ul li {
+      justify-content: left;
+
+    }
+    .logo {
+      justify-content: left;
+      padding-left: 1.5rem;
+
+    }
   }
 
   .sidebar.collapsed .logo-image {

@@ -8,7 +8,7 @@ export class ThemeService {
   useSystemTheme = false;
 
   constructor() {
-    this.loadTheme(); // Al iniciar, carga el tema guardado
+    this.loadTheme();
   }
 
   loadTheme(): void {

@@ -6,20 +6,26 @@ import { RegistroLugarComponent } from './features/admin/components/registro-lug
 import { DashboardComponent } from './features/admin/components/dashboard/dashboard.component';
 import { RegistroUsuarioComponent } from './features/admin/components/registro-usuario/registro-usuario.component';
 import { ConsultaLugarComponent } from './features/admin/components/consulta-lugar/consulta-lugar.component';
+import { ConsultaUsuarioComponent } from './features/admin/components/consulta-usuario/consulta-usuario.component';
+import { DetalleLugarComponent } from './public/pages/detalle-lugar/detalle-lugar.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: loginComponent },
+  { path: 'lugares/:id', component: DetalleLugarComponent },
+
   { 
     path: 'administracion', 
     component: PanelAdminComponent,
     children: [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'registroLugar', component: RegistroLugarComponent },
-      { path: 'registroLugar/:id', component: RegistroLugarComponent }, // ✅ Ruta para edición
-      { path: 'lugaresRegistrados', component: ConsultaLugarComponent }, // ✅ Cambiado a ListaLugaresComponent
+      { path: 'registroLugar/:id', component: RegistroLugarComponent },
+      { path:'registroUsuario/:id', component: RegistroUsuarioComponent},
+      { path: 'lugaresRegistrados', component: ConsultaLugarComponent },
       { path: 'registroUsuario', component: RegistroUsuarioComponent },
-      { path: 'usuariosRegistrados', component: ConsultaLugarComponent }
+      { path: 'usuariosRegistrados', component: ConsultaUsuarioComponent },
+
     ]
   }
 ];

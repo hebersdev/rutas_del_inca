@@ -1,0 +1,258 @@
+
+.container-general-detalle {
+  background-color: var(--bg-color);
+
+}
+.detalle-container {
+  padding: 20px;
+  color: var(--text-color);
+  margin: auto;
+  width: 80%;
+}
+
+
+.detalle-img {
+  width: 100%;
+  border-radius: 16px;
+  height: auto;
+}
+
+.detalle-info {
+  text-align: left;
+  color: var(--text-color);
+}
+
+.detalle-info h1 {
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: var(--text-color);
+
+}
+
+.detalle-content {
+  width: 60%;
+  margin-top: 1.2rem;
+  font-weight: 650;
+  font-size: 0.9rem;
+
+}
+
+.informacion-general {
+  margin: 1rem 0;
+}
+
+.informacion-general h2 {
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  font-weight: 800;
+}
+
+.informacion-general dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.informacion-general .fila-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.informacion-general .icono {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.informacion-general .contenido-texto {
+  flex: 1;
+  color: var(--label-secondary);
+  font-weight: 650;
+}
+
+.informacion-general .contenido-texto dt {
+  font-weight: bold;
+  color: var(--text-color);
+  margin: 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+}
+
+.informacion-general .contenido-texto dd {
+  color: var(--label-primary);
+  font-size: 0.8rem;
+}
+
+/* ESTRUCTURA DE DOS COLUMNAS */
+.secciones-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 2rem;
+}
+
+.seccion-dos-columnas {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: flex-start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.seccion-dos-columnas:last-child {
+  border-bottom: none;
+}
+
+
+
+.seccion-titulo h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.seccion-contenido {
+  flex: 1;
+}
+
+.seccion-contenido ul {
+  padding: 0;
+  margin: 0;
+}
+
+.seccion-contenido li {
+  align-items: flex-start;
+  line-height: 1.5;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+
+
+.seccion-contenido p {
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.seccion-disc ul {
+  list-style-type: disc;
+  padding-left: 20px;
+
+}
+
+
+.seccion-contenido ul:not(.seccion-disc ul) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.seccion-contenido li i {
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.detalle-content-wrapper {
+  position: relative;
+}
+
+.texto-recortado {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 4.5em;
+  line-height: 1.5;
+}
+
+.ver-mas-link,
+.ver-menos-link {
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  font-weight: 800;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+
+.ver-mas-link:hover,
+.ver-menos-link:hover {
+  color: var(--label-secondary);
+}
+.google-maps-link {
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.google-maps-link:hover {
+  text-decoration-color: var(--label-secondary); 
+}
+
+
+@media (max-width: 768px) {
+
+  .detalle-content {
+    width: 100%;
+  }
+  
+  .seccion-dos-columnas {
+    grid-template-columns: 1fr;
+  }
+  
+  .seccion-titulo {
+    padding-right: 0;
+  }
+  
+  .seccion-titulo h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .informacion-general .fila-item {
+    gap: 0.75rem;
+  }
+  
+  .informacion-general .icono {
+    width: 25px;
+    height: 25px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .detalle-container {
+    width: 100%;
+  }
+  
+  .seccion-dos-columnas {
+    padding: 1rem 0;
+  }
+  
+  .informacion-general .fila-item {
+    gap: 0.5rem;
+  }
+  
+  .seccion-contenido li {
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+}

@@ -1,13 +1,14 @@
 <div class="container">
   <div class="header">
     <h2 class="title">Lugares Turísticos Registrados</h2>
-    
+
     <div class="search-container">
-      <input 
-        type="text" 
-        class="search-input" 
-        placeholder="Escribe para buscar por nombre..." 
-        (input)="onSearchInput($event)">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Escribe para buscar por nombre..."
+        (input)="onSearchInput($event)"
+      />
     </div>
   </div>
 
@@ -25,7 +26,7 @@
   </div>
 
   <div *ngIf="!loading && searchTerm && lugaresFiltrados.length === 0" class="no-results">
-    <p>No se encontraron lugares con el nombre "{{searchTerm}}"</p>
+    <p>No se encontraron lugares con el nombre "{{ searchTerm }}"</p>
   </div>
 
   <div *ngIf="!loading && (searchTerm ? lugaresFiltrados.length > 0 : lugares.length > 0)" class="table-wrapper">
@@ -34,49 +35,67 @@
         <thead>
           <tr>
             <th>Nombre</th>
-    <th>Descripción</th>
-            <th>Guía</th>
+            <th>Descripción</th>
+            <th>Detalle</th>
             <th>Categorías</th>
-            <th>Precio</th>
+            <th>Actividades</th>
+            <th>Precio (S/)</th>
             <th>Duración</th>
             <th>Idiomas</th>
+            <th>No Apto para</th>
+            <th>Incluye</th>
+            <th>Permitido</th>
+            <th>No Permitido</th>
+            <th>Link de Dirección</th>
             <th>Imagen</th>
-            <th>Información Importante</th>
-            <th>Restricciones</th>
-            <th>Punto de encuentro</th>
-            <th>Link de dirección</th>
             <th>Acciones</th>
           </tr>
         </thead>
+
         <tbody>
           <tr *ngFor="let lugar of (searchTerm ? lugaresFiltrados : lugares)" class="table-row">
             <td class="nombre">{{ lugar.nombre }}</td>
-            <td class="descripcion">{{lugar.descripcion}}</td>
-            <td>{{ lugar.guia }}</td>
+            <td class="descripcion">{{ lugar.descripcion }}</td>
+            <td class="detalle">{{ lugar.detalle }}</td>
             <td>{{ getCategoriasString(lugar.categoriaLugar) }}</td>
-            <td class="precio">${{ lugar.precio }}</td>
-            <td>{{ lugar.duracionTour }} horas</td>
+            <td>{{ getActividadesString(lugar.actividadesLugar) }}</td>
+            <td class="precio">S/. {{ lugar.precio }}</td>
+            <td>{{ lugar.duracionTour }} h</td>
             <td>{{ getIdiomasString(lugar.idiomasTour) }}</td>
-            <td class="imagen">
-              <img *ngIf="lugar.imagenUrl" [src]="lugar.imagenUrl" alt="{{ lugar.nombre }}" class="thumbnail">
-              <span *ngIf="!lugar.imagenUrl">Imagen no disponible</span>
-            </td>
-            <td>{{lugar.informacionImportante}}</td>
             <td>{{lugar.noAptoPara}}</td>
-            <td>{{lugar.puntoEncuentro}}</td>
+            <td>{{ lugar.incluye }}</td>
+            <td>{{ lugar.permitido }}</td>
+            <td>{{ lugar.noPermitido }}</td>
+
             <td>
-              <a *ngIf="lugar.linkDireccion" [href]="lugar.linkDireccion" target="_blank" class="link-externo">
+              <a
+                *ngIf="lugar.linkDireccion"
+                [href]="lugar.linkDireccion"
+                target="_blank"
+                class="link-externo"
+              >
                 <i class="fa-solid fa-location-dot"></i> Ver ubicación
               </a>
               <span *ngIf="!lugar.linkDireccion">No disponible</span>
             </td>
+
+            <td class="imagen">
+              <img
+                *ngIf="lugar.imagenUrl"
+                [src]="lugar.imagenUrl"
+                alt="{{ lugar.nombre }}"
+                class="thumbnail"
+              />
+              <span *ngIf="!lugar.imagenUrl">Sin imagen</span>
+            </td>
+
             <td class="actions">
-              <button class="btn btn-edit" >
-                <i class="fa-solid fa-pencil" (click)="editarLugar(lugar)"></i> 
+              <button class="btn btn-edit" (click)="editarLugar(lugar)">
+                <i class="fa-solid fa-pencil"></i>
               </button>
               <button class="btn btn-delete" (click)="eliminarLugar(lugar.id_lugar!)">
-              <i class="fa-solid fa-trash"></i>            
-            </button>
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </td>
           </tr>
         </tbody>

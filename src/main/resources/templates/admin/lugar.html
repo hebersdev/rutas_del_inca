@@ -50,11 +50,6 @@
                             <div class="text-error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="guia"><i class="fa-regular fa-user"></i> Nombre del Guía</label>
-                            <input type="text" id="guia" th:field="*{guia}"/>
-                            <div class="text-error" th:if="${#fields.hasErrors('guia')}" th:errors="*{guia}"></div>
-                        </div>
 
                         <!-- Campo Categoría (MULTIPLE SELECT) -->
                         <div class="form-group">
@@ -170,7 +165,6 @@
                     <tr th:each="lugar : ${lugares}">
                         <td th:text="${lugar.id_lugar}"></td>
                         <td th:text="${lugar.nombre}"></td>
-                        <td th:text="${lugar.guia}"></td>
                         <td>
                             <span th:each="categoria, iterStat : ${lugar.categoriaLugar}">
                                 <span th:text="${#strings.capitalizeWords(#strings.toLowerCase(categoria.name().replace('_', ' ')))}"></span>

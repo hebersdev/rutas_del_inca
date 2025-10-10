@@ -1,36 +1,40 @@
+import { ActividadLugar } from "./actividadLugar";
 import { CategoriaLugar } from "./categoriaLugar";
 import { IdiomaTour } from "./idiomaTour";
 
 export interface Lugar {
-  id_lugar?: number;
+  id_lugar: number;
   nombre: string;
   descripcion: string;
-  guia: string;
   categoriaLugar: CategoriaLugar[];
   precio: number;
   duracionTour: number;
   idiomasTour: IdiomaTour[];
+  actividadesProgramadas: string[];
   imagenUrl?: string;
-  actividadLugar: string[];
-  informacionImportante?: string;
-  noAptoPara?: string;
-  puntoEncuentro: string;
+  detalle: string;
+  actividadLugar: ActividadLugar[];
+  permitido?: string[];
+  noPermitido? : string[];
+  noAptoPara?: string[];
+  incluye: string[];
   linkDireccion : string;
 }
 
 export interface CreateLugarRequest {
   nombre: string;
   descripcion: string;
-  guia: string;
   categoriaLugar: CategoriaLugar[];
   precio: number;
   duracionTour: number;
   idiomasTour: IdiomaTour[];
+  detalle: string;
+  actividadesProgramadas: string[];
   imagenUrl?: string;
-  actividadLugar: string[];
-  informacionImportante?: string;
-  noAptoPara?: string;
-  puntoEncuentro: string;
+  actividadLugar: ActividadLugar[];
+  permitido?: string[];
+  noAptoPara?: string[];
+  incluye: string[];
   linkDireccion : string;
 
 }

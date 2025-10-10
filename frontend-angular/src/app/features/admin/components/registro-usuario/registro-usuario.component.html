@@ -69,21 +69,9 @@
   <label class="label">Contraseña <span class="text-danger">*</span></label>
   <input type="password" class="input"
          formControlName="password"
-         (keyup)="verificarFuerzaPassword()"
+         (input)="verificarFuerzaPassword()"
          [class.input-error]="f['password'].invalid && (f['password'].dirty || f['password'].touched) || errores['password']"
          placeholder="Mínimo 6 caracteres" />
-
-  <div class="password-strength">
-    <div class="progress">
-      <div class="progress-bar"
-           [class.weak]="fuerzaPassword === 'weak'"
-           [class.medium]="fuerzaPassword === 'medium'"
-           [class.strong]="fuerzaPassword === 'strong'"
-           [style.width]="fuerzaPassword === 'weak' ? '33%' : fuerzaPassword === 'medium' ? '66%' : '100%'">
-      </div>
-    </div>
-  </div>
-
   <div class="password-requirements">
     <ul class="requirements-list">
       <li [class.requirement-met]="requirements.passwordMinLength">
@@ -133,7 +121,7 @@
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="btn btn-enviar" [disabled]="cargando">
+        <button type="submit" class="btn btn-registrar" [disabled]="cargando">
           Registrar Usuario
         </button>
         <button type="button" class="btn btn-limpiar" (click)="resetForm()" [disabled]="cargando">

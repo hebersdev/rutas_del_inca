@@ -8,7 +8,6 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -16,15 +15,15 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/admin/usuarios")
-@CrossOrigin(origins = "http://localhost:4200") // URL de Angular
-public class UsuarioAdminController {
+@RequestMapping("/admin/usuarios")
+@CrossOrigin(origins = "http://localhost:4200")
+public class UsuarioRestAdminController {
 
     private final UsuarioService usuarioService;
     private final RoleService roleService;
 
     @Autowired
-    public UsuarioAdminController(UsuarioService usuarioService, RoleService roleService) {
+    public UsuarioRestAdminController(UsuarioService usuarioService, RoleService roleService) {
         this.usuarioService = usuarioService;
         this.roleService = roleService;
     }

@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -19,30 +21,19 @@ public class Lugar {
     @Column(unique = true, nullable = false, length = 100)
     private String nombre;
 
+
     @Column(length = 2000)
     private String descripcion;
 
-    @NotBlank(message = "El nombre del guía es obligatorio")
-    @Size(min = 5, max = 50, message = "El nombre del guía debe tener entre 5 y 50 caracteres")
-    @Column(nullable = false, length = 150)
-    private String guia;
-
     @ElementCollection
-    @CollectionTable(
-            name = "rutas_del_inca_categorias_lugares",
-            joinColumns = @JoinColumn(name = "lugar_id")
-    )
+    @CollectionTable(name = "rutas_del_inca_categorias_lugares", joinColumns = @JoinColumn(name = "lugar_id"))
     @Enumerated(EnumType.STRING)
     @Column(name = "categoria_lugar", nullable = false)
     @NotEmpty(message = "Debes seleccionar la categoria del lugar")
     private Set<CategoriaLugar> categoriaLugar = new HashSet<>();
 
-    // ✅ NUEVO: Actividades del lugar
     @ElementCollection
-    @CollectionTable(
-            name = "rutas_del_inca_actividades_lugares",
-            joinColumns = @JoinColumn(name = "lugar_id")
-    )
+    @CollectionTable(name = "rutas_del_inca_actividades_lugares", joinColumns = @JoinColumn(name = "lugar_id"))
     @Enumerated(EnumType.STRING)
     @Column(name = "actividad_lugar", nullable = false)
     @NotEmpty(message = "Debes seleccionar al menos una actividad")
@@ -59,10 +50,7 @@ public class Lugar {
     private Integer duracionTour;
 
     @ElementCollection
-    @CollectionTable(
-            name = "rutas_del_inca_idiomas_tours",
-            joinColumns = @JoinColumn(name = "lugar_id")
-    )
+    @CollectionTable(name = "rutas_del_inca_idiomas_tours", joinColumns = @JoinColumn(name = "lugar_id"))
     @Enumerated(EnumType.STRING)
     @Column(name = "idioma_tour", nullable = false)
     @NotEmpty(message = "Debe seleccionar al menos un idioma para el tour")
@@ -72,21 +60,45 @@ public class Lugar {
     @Column(length = 500)
     private String imagenUrl;
 
-    // ✅ NUEVAS COLUMNAS DE TEXTO
-    @NotBlank(message = "La información importante es obligatoria")
-    @Size(max = 1000, message = "La información importante no puede exceder 1000 caracteres")
-    @Column(name = "informacion_importante", nullable = false, length = 1000)
-    private String informacionImportante;
 
-    @NotBlank(message = "La información de no apto para es obligatoria")
-    @Size(max = 500, message = "La información de no apto para no puede exceder 500 caracteres")
-    @Column(name = "no_apto_para", nullable = false, length = 500)
-    private String noAptoPara;
+    @Column(name = "detalle", nullable = false, length = 5000)
+    @NotEmpty(message = "Debe ingresar un detalle")
+    @Size(max = 5000, message = "El detalle no puede exceder los 5000 caracteres")
+    private String detalle;
 
-    @NotBlank(message = "El punto de encuentro es obligatorio")
-    @Size(max = 300, message = "El punto de encuentro no puede exceder 300 caracteres")
-    @Column(name = "punto_de_encuentro", nullable = false, length = 300)
-    private String puntoEncuentro;
+
+    @ElementCollection
+    @CollectionTable(name = "rutas_del_inca_actividades_programadas", joinColumns = @JoinColumn(name = "lugar_id"))
+    @Column(name = "actividad", nullable = false, length = 500)
+    @Size(min = 1, message = "Debes agregar al menos una actividad programada")
+    private List<String> actividadesProgramadas = new ArrayList<>();
+
+
+    @ElementCollection
+    @CollectionTable(name = "rutas_del_inca_permitido", joinColumns = @JoinColumn(name = "lugar_id"))
+    @Column(name = "item", nullable = false, length = 1000)
+    @Size(min = 1, message = "Debes agregar al menos un item permitido")
+    private List<String> permitido = new ArrayList<>();
+    @ElementCollection
+    @CollectionTable(name = "rutas_del_inca_no_permitido", joinColumns = @JoinColumn(name = "lugar_id"))
+    @Column(name = "item", nullable = false, length = 300)
+    @Size(min = 1, message = "Debes agregar al menos un elemento en 'No permitido'")
+    private List<String> noPermitido = new ArrayList<>();
+
+    @ElementCollection
+    @CollectionTable(name = "rutas_del_inca_no_apto_para", joinColumns = @JoinColumn(name = "lugar_id"))
+    @Column(name = "restriccion", nullable = false, length = 500)
+    @Size(min = 1, message = "Debes agregar al menos una restricción")
+    private List<String> noAptoPara = new ArrayList<>();
+
+
+    @ElementCollection
+    @CollectionTable(
+            name = "rutas_del_inca_incluye_lugar",
+            joinColumns = @JoinColumn(name = "lugar_id")
+    )
+    @Column(name = "detalle", nullable = false)
+    private List<String> incluye = new ArrayList<>();
 
     @NotBlank(message = "El link de dirección es obligatorio")
     @URL(message = "Debe ser una URL válida")
@@ -122,13 +134,6 @@ public class Lugar {
         this.descripcion = descripcion;
     }
 
-    public String getGuia() {
-        return guia;
-    }
-
-    public void setGuia(String guia) {
-        this.guia = guia;
-    }
 
     public Set<CategoriaLugar> getCategoriaLugar() {
         return categoriaLugar;
@@ -138,7 +143,6 @@ public class Lugar {
         this.categoriaLugar = categoriaLugar;
     }
 
-    // ✅ NUEVO: Getter y Setter para actividades
     public Set<ActividadLugar> getActividadesLugar() {
         return actividadesLugar;
     }
@@ -163,12 +167,28 @@ public class Lugar {
         this.duracionTour = duracionTour;
     }
 
+    public String getDetalle() {
+        return detalle;
+    }
+
+    public void setDetalle(String detalle) {
+        this.detalle = detalle;
+    }
+
     public Set<IdiomaTour> getIdiomasTour() {
         return idiomasTour;
     }
 
     public void setIdiomasTour(Set<IdiomaTour> idiomasTour) {
         this.idiomasTour = idiomasTour;
+    }
+
+    public List<String> getActividadesProgramadas() {
+        return actividadesProgramadas;
+    }
+
+    public void setActividadesProgramadas(List<String> actividadesProgramadas) {
+        this.actividadesProgramadas = actividadesProgramadas;
     }
 
     public String getImagenUrl() {
@@ -179,29 +199,36 @@ public class Lugar {
         this.imagenUrl = imagenUrl;
     }
 
-    // ✅ NUEVOS: Getters y Setters para las nuevas columnas
-    public String getInformacionImportante() {
-        return informacionImportante;
+    public List<String> getPermitido() {
+        return permitido;
     }
 
-    public void setInformacionImportante(String informacionImportante) {
-        this.informacionImportante = informacionImportante;
+    public void setPermitido(List<String> permitido) {
+        this.permitido = permitido;
     }
 
-    public String getNoAptoPara() {
+    public List<String> getNoPermitido() {
+        return noPermitido;
+    }
+
+    public void setNoPermitido(List<String> noPermitido) {
+        this.noPermitido = noPermitido;
+    }
+
+    public List<String> getNoAptoPara() {
         return noAptoPara;
     }
 
-    public void setNoAptoPara(String noAptoPara) {
+    public void setNoAptoPara(List<String> noAptoPara) {
         this.noAptoPara = noAptoPara;
     }
 
-    public String getPuntoEncuentro() {
-        return puntoEncuentro;
+    public List<String> getIncluye() {
+        return incluye;
     }
 
-    public void setPuntoEncuentro(String puntoEncuentro) {
-        this.puntoEncuentro = puntoEncuentro;
+    public void setIncluye(List<String> incluye) {
+        this.incluye = incluye;
     }
 
     public String getLinkDireccion() {
