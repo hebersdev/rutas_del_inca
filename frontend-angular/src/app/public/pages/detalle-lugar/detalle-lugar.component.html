@@ -1,143 +1,179 @@
 <app-header></app-header>
-<div class="container-general-detalle">
-<div *ngIf="lugar" class="detalle-container">
-  <div class="detalle-header">
-    <div class="detalle-info">
-      <h1>{{ lugar.nombre }}</h1>
-      <img [src]="lugar.imagenUrl" [alt]="lugar.nombre" class="detalle-img" />
-    </div>
-  </div>
 
-  <div class="detalle-content">
-    <p>{{lugar.descripcion}}</p>
+<div class="seccion-detalle">
+  <div *ngIf="lugar" class="container-detalle">
+    <div class="detalle-header">
+      <div class="detalle-info">
+        <h1>{{ lugar.nombre }}</h1>
+        <img [src]="lugar.imagenUrl" [alt]="lugar.nombre" class="detalle-img" />
+      </div>
+    </div>
+
+    <div class="container-informacion-detalle">
+      <div class="informacion-general-detalle">
+        <p>{{ lugar.descripcion }}</p>
+
         <section class="informacion-general">
-      <h2>Información general</h2>
-      <dl>
-        <div class="fila-item">
-          <i class="fa-regular fa-calendar-check icono"></i>
-          <div class="contenido-texto">
-            <dt>Cancelación gratuita</dt>
-            <dd>Cancela con hasta 24 horas de antelación y recibe un reembolso completo</dd>
-          </div>
-        </div>
-        
-        <div class="fila-item">
-          <i class="fa-regular fa-credit-card icono"></i>
-          <div class="contenido-texto">
-            <dt>Reservar ahora y pagar después</dt>
-            <dd>Planes flexibles: reserva tu plaza de inmediato, sin que se te haga el cargo hoy.</dd>
-          </div>
-        </div>
-        
-        <div class="fila-item">
-          <i class="fa-solid fa-clock-rotate-left icono"></i>
-          <div class="contenido-texto">
-            <dt>Duración {{lugar.duracionTour}} horas</dt>
-            <dd>Suele estar disponible por la mañana. Comprueba la disponibilidad para ver los horarios de inicio</dd>
-          </div>
-        </div>
-        
-        <div class="fila-item">
-          <i class="fa-solid fa-user-tie icono"></i>
-          <div class="contenido-texto">
-            <dt>Guía</dt>
-            <dd>{{lugar.idiomasTour}}</dd>
-          </div>
-        </div>
-      </dl>
-    </section>
+          <h2>Información general</h2>
+          <dl>
+            <div class="fila-item">
+              <i class="fa-regular fa-calendar-check icono"></i>
+              <div class="contenido-texto">
+                <dt>Cancelación gratuita</dt>
+                <dd>Cancela con hasta 24 horas de antelación y recibe un reembolso completo</dd>
+              </div>
+            </div>
 
-    <div class="secciones-contenedor">
-      
-<section class="seccion-dos-columnas seccion-disc">
-  <div class="seccion-titulo">
-    <h3>Qué harás</h3>
-  </div>
-  <div class="seccion-contenido">
-    <ul>
-      <li *ngFor="let item of lugar.actividadesProgramadas">
-        {{ item }}
-      </li>
-    </ul>
-  </div>
-</section>
-      <section class="seccion-dos-columnas">
-        <div class="seccion-titulo">
-          <h3>En detalle</h3>
+            <div class="fila-item">
+              <i class="fa-regular fa-credit-card icono"></i>
+              <div class="contenido-texto">
+                <dt>Reservar ahora y pagar después</dt>
+                <dd>Planes flexibles: reserva tu plaza de inmediato, sin que se te haga el cargo hoy.</dd>
+              </div>
+            </div>
+
+            <div class="fila-item">
+              <i class="fa-solid fa-clock-rotate-left icono"></i>
+              <div class="contenido-texto">
+                <dt>Duración {{ lugar.duracionTour }} horas</dt>
+                <dd>Suele estar disponible por la mañana. Comprueba la disponibilidad para ver los horarios de inicio</dd>
+              </div>
+            </div>
+
+            <div class="fila-item">
+              <i class="fa-solid fa-user-tie icono"></i>
+              <div class="contenido-texto">
+                <dt>Guía</dt>
+                <dd>{{ lugar.idiomasTour }}</dd>
+              </div>
+            </div>
+          </dl>
+        </section>
+
+        <div class="secciones-contenedor">
+          <section class="seccion-dos-columnas seccion-disc">
+            <div class="seccion-titulo">
+              <h3>Qué harás</h3>
+            </div>
+            <div class="seccion-contenido">
+              <ul>
+                <li *ngFor="let item of lugar.actividadesProgramadas">
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="separator">
+
+          <section class="seccion-dos-columnas">
+            <div class="seccion-titulo">
+              <h3>En detalle</h3>
+            </div>
+            <div class="seccion-contenido">
+              <div class="informacion-general-detalle-wrapper">
+                <p [class.texto-recortado]="!mostrarDetalleCompleto && lugar.detalle.length > 200">
+                  {{ lugar.detalle }}
+                </p>
+                <span 
+                  class="ver-mas-link" 
+                  *ngIf="lugar.detalle.length > 200 && !mostrarDetalleCompleto" 
+                  (click)="mostrarDetalleCompleto = true">
+                  Ver más
+                </span>
+                <span 
+                  class="ver-menos-link" 
+                  *ngIf="mostrarDetalleCompleto" 
+                  (click)="mostrarDetalleCompleto = false">
+                  Ver menos
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <hr class="separator">
+
+          <section class="seccion-dos-columnas">
+            <div class="seccion-titulo">
+              <h3>Qué incluye</h3>
+            </div>
+            <div class="seccion-contenido">
+              <ul>
+                <li *ngFor="let item of lugar.incluye">
+                  <i class="fa-solid fa-check" style="color: #35b71c;"></i> {{ item }}
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="separator">
+
+          <section class="seccion-dos-columnas seccion-disc">
+            <div class="seccion-titulo">
+              <h3>No apto para</h3>
+            </div>
+            <div class="seccion-contenido">
+              <ul>
+                <li *ngFor="let item of lugar.noAptoPara">
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="separator">
+
+          <section class="seccion-dos-columnas">
+            <div class="seccion-titulo">
+              <h3>Punto de encuentro</h3>
+            </div>
+            <div class="seccion-contenido" style="display: flex; gap: 0.5rem; align-items: end;">
+              <a [href]="lugar.linkDireccion" target="_blank" class="google-maps-link">
+                Abrir en Google Maps
+              </a>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </section>
+
+          <hr class="separator">
+
+          <section class="seccion-dos-columnas">
+            <div class="seccion-titulo">
+              <h3>Información importante</h3>
+            </div>
+            <div class="seccion-contenido">
+              <ul>
+                <li *ngFor="let item of lugar.permitido">
+                  <i class="fa-solid fa-check" style="color: #35b71c;"></i> {{ item }}
+                </li>
+              </ul>
+              <ul>
+                <li *ngFor="let item of lugar.noPermitido">
+                  <i class="fa-solid fa-xmark" style="color: #f50f32;"></i> {{ item }}
+                </li>
+              </ul>
+            </div>
+          </section>
         </div>
-        <div class="seccion-contenido">
-          <div class="detalle-content-wrapper">
-            <p [class.texto-recortado]="!mostrarDetalleCompleto && lugar.detalle.length > 200">
-              {{ lugar.detalle }}
-            </p>
-            <span 
-    class="ver-mas-link" 
-    *ngIf="lugar.detalle.length > 200 && !mostrarDetalleCompleto" 
-    (click)="mostrarDetalleCompleto = true">
-    Ver más
-</span>
-<span 
-    class="ver-menos-link" 
-    *ngIf="mostrarDetalleCompleto" 
-    (click)="mostrarDetalleCompleto = false">
-    Ver menos
-</span>
+      </div>
+
+      <div class="container-compra">
+        <div class="fila-superior">
+          <div class="precio-compra">
+            <span>Desde</span>
+            <span>S/ {{ lugar.precio }}</span>
+            <span>por persona</span>
+          </div>
+          <div class="btn-compra">
+            <button>Ver disponibilidad</button>
           </div>
         </div>
-      </section>
-<section class="seccion-dos-columnas">
-  <div class="seccion-titulo">
-    <h3>Qué incluye</h3>
-  </div>
-  <div class="seccion-contenido">
-    <ul>
-      <li *ngFor="let item of lugar.incluye">
-        <i class="fa-solid fa-check" style="color: #35b71c;"></i> {{ item }}
-      </li>
-    </ul>
-  </div>
-</section>
-<section class="seccion-dos-columnas seccion-disc">
-  <div class="seccion-titulo">
-    <h3>No apto para</h3>
-  </div>
-  <div class="seccion-contenido">
-    <ul>
-      <li *ngFor="let item of lugar.noAptoPara">
-        {{ item }}
-      </li>
-    </ul>
-  </div>
-</section>
-      <section class="seccion-dos-columnas">
-        <div class="seccion-titulo">
-          <h3>Punto de encuentro</h3>
+        <div class="informacion-compra">
+          <span>Reserva ahora y paga después para asegurar tu plaza sin que se realice ningún cargo hoy.</span>
         </div>
-        <div class="seccion-contenido" style="display: flex; gap: 0.5rem; align-items: baseline;">
-            <a [href]="lugar.linkDireccion" target="_blank" class="google-maps-link">
-              Abrir en Google Maps</a><i class="fa-solid fa-arrow-right"></i>
-        </div>
-      </section>
-      <section class="seccion-dos-columnas">
-        <div class="seccion-titulo">
-          <h3>Información importante</h3>
-        </div>
-        <div class="seccion-contenido">
-          <ul>
-            <li *ngFor="let item of lugar.permitido">
-              <i class="fa-solid fa-check" style="color: #35b71c;"></i> {{ item }}
-            </li>
-          </ul>
-          <ul>
-            <li *ngFor="let item of lugar.noPermitido">
-              <i class="fa-solid fa-xmark" style="color: #f50f32;"></i> {{item}}
-            </li>
-          </ul>
-        </div>
-      </section>
-
+      </div>
     </div>
   </div>
 </div>
-</div>
+
 <app-footer></app-footer>

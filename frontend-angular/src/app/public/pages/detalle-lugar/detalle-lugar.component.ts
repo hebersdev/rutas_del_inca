@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Lugar } from '../../../models/lugar';
 import { LugaresService } from '../../../core/services/lugares.service';
 import { CommonModule } from '@angular/common';
@@ -19,7 +19,6 @@ export class DetalleLugarComponent {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
     private lugaresService: LugaresService,
   ) {}
 
