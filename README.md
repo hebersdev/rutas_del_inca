@@ -10,7 +10,6 @@ Con el objetivo de mejorar la eficiencia operativa y la experiencia del usuario,
 🛠️ Tecnologías Utilizadas
 Frontend:
 Angular
-HTML5 / CSS3
 Font Awesome
 
 Backend:
