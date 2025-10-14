@@ -15,12 +15,10 @@ export class LugaresService {
 
   constructor(private http: HttpClient) { }
 
-  // CREATE
   guardarLugar(lugar: CreateLugarRequest): Observable<Lugar> {
     return this.http.post<Lugar>(this.apiLugaresUrl, lugar);
   }
 
-  // READ
   listarLugares(): Observable<Lugar[]> {
     return this.http.get<Lugar[]>(this.apiLugaresUrl);
   }
@@ -29,23 +27,18 @@ export class LugaresService {
     return this.http.get<Lugar>(`${this.apiLugaresUrl}/${id}`);
   }
 
-  // UPDATE
   actualizarLugar(id: number, lugar: Lugar): Observable<Lugar> {
     return this.http.put<Lugar>(`${this.apiLugaresUrl}/${id}`, lugar);
   }
 
-  // DELETE
   eliminarLugar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiLugaresUrl}/${id}`);
   }
 
-  // VALIDATION
   existsByNombre(nombre: string): Observable<boolean> {
     return this.http.get<boolean>(`${this.apiLugaresUrl}/exists/${nombre}`);
   }
   
-
-
   getEnums(): Observable<any> {
     return this.http.get<any>(this.apiEnumsUrl);
   }

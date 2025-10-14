@@ -10,8 +10,10 @@
           <a routerLink="/">Inicio</a>
         </li>
 
-        <li>
-          <a routerLink="/administracion" target="_blank"><span>Servicios</span></a>
+        <li *ngIf="isAdmin()">
+          <a routerLink="/administracion" target="_blank">
+            <span>Servicios</span>
+          </a>
         </li>
 
         <li class="profile"
@@ -19,20 +21,42 @@
             (focusin)="onFocusInProfile()"
             (focusout)="onFocusOutProfile()"
             tabindex="0">
+          
           <button class="profile-toggle">
             <i class="fa-regular fa-user"></i>
-            <span>Perfil</span>
+            <span>{{ isLoggedIn() ? getFirstName() : 'Perfil' }}</span>
           </button>
 
           <ul class="profile-menu" *ngIf="isProfileMenuOpen">
             <span class="title-profile-menu">Perfil</span>
+            <ng-container *ngIf="!isLoggedIn(); else loggedInMenu">
+              <!-- NO LOGUEADO -->
+              <li>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                <a routerLink="/login">
+                  <span class="menu-item-label">Iniciar sesión o registrate</span>
+                </a>
+              </li>
+            </ng-container>
 
-            <li>
-              <i class="fa-solid fa-arrow-right-to-bracket"></i>
-              <a routerLink="/login">
-                <span class="menu-item-label">Iniciar sesión o registrate</span>
-              </a>
-            </li>
+            <ng-template #loggedInMenu>
+              <!-- LOGUEADO - INFO DEL USUARIO -->
+              <li class="user-info">
+                <i class="fa-regular fa-user"></i>
+                <div>
+                  <strong>{{ getFullName() }}</strong>
+                </div>
+              </li>
+
+              <hr class="separator">
+
+              <li>
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <a (click)="logout()" style="cursor: pointer;">
+                  <span class="menu-item-label">Cerrar sesión</span>
+                </a>
+              </li>
+            </ng-template>
 
             <hr class="separator">
 

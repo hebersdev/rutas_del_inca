@@ -24,23 +24,26 @@
 .light-theme {
   --bg-color: #FFFFFF;
   --text-color: #1A2B49;
-  --label-secondary: #bfc7cf;
-  --primay-color: #F5701F;
+  --label-secondary: #63687a;
+  --primary-color: #fa7e31;
   --hover-bg: #E0E0E5;
   --border-color: #BDBDBE;
   --input-bg: #FAFAFA;
   --button-registrar-bg:#1F9C3C;
   --button-limpiar-bg: #ED5B24;
+  --separator-primary: #EBEEF1;
 }
 
 .dark-theme {
-  --bg-color: #191b20;
+  --bg-color: #191B20;
   --text-color: #FFFFFF;
-  --label-secondary: #bfc7cf;
-  --primary-color: #F1F1F1;
+  --label-secondary: #BFC7CF;
+  --primary-color: #FA7E31;
   --hover-bg: #444; 
   --border-color: #444444;
   --input-bg: #252525;
-  --button-registrar-bg:#1f9c3c;
-  --button-limpiar-bg: #ed5b24;
+  --button-registrar-bg:#1F9C3C;
+  --button-limpiar-bg: #ED5B24;
+  --separator-primary: #494D58;
+
 }

@@ -15,10 +15,9 @@ public interface UsuarioRegisterRepository extends JpaRepository<Usuario, Long> 
 
     Optional<Usuario> findByEmail(String email);
 
-    // --- NUEVOS MÉTODOS REQUERIDOS ---
-    boolean existsByUsername(String username); // Para verificar si un username ya existe
+    boolean existsByUsername(String username);
     @EntityGraph(attributePaths = "roles")
-    Optional<Usuario> findByUsername(String username); // Para buscar un usuario por su username
+    Optional<Usuario> findByUsername(String username);
 
     @Query("SELECT u FROM Usuario u JOIN u.roles r WHERE r.name = :rol")
     List<Usuario> findUsuariosByRol(@Param("rol") RoleName rol);

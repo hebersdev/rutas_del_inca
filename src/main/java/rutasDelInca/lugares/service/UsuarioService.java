@@ -1,6 +1,5 @@
 package rutasDelInca.lugares.service;
 
-
 import rutasDelInca.lugares.model.RoleName;
 import rutasDelInca.lugares.model.Usuario;
 import rutasDelInca.lugares.repository.UsuarioRegisterRepository;
@@ -9,13 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
-@Validated
 public class UsuarioService {
     private final UsuarioRegisterRepository usuarioRegisterRepository;
     private final PasswordEncoder passwordEncoder;
@@ -27,49 +24,44 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void guardarUsuario(Usuario usuario) {
+    public Usuario guardarUsuario(Usuario usuario) {
         try {
-            // Log para debug
-            System.out.println("=== INICIANDO GUARDADO DE USUARIO ===");
-            System.out.println("Username: " + usuario.getUsername());
-            System.out.println("Email: " + usuario.getEmail());
-            System.out.println("Roles: " + usuario.getRoles().size());
-
-            // Codificar contraseña solo si es nueva o no está codificada
-            if (usuario.getId_usuario() == null || !usuario.getPassword().startsWith("$2a$")) {
-                String passwordOriginal = usuario.getPassword();
-                String passwordCodificada = passwordEncoder.encode(passwordOriginal);
-                usuario.setPassword(passwordCodificada);
-                System.out.println("Contraseña codificada exitosamente");
+            if (usuario.getPassword() != null && !usuario.getPassword().startsWith("$2a$")) {
+                String encodedPassword = passwordEncoder.encode(usuario.getPassword());
+                usuario.setPassword(encodedPassword);
             }
 
-            // Guardar usuario
-            Usuario usuarioGuardado = usuarioRegisterRepository.save(usuario);
-            System.out.println("Usuario guardado con ID: " + usuarioGuardado.getId_usuario());
-            System.out.println("=== GUARDADO EXITOSO ===");
+            return usuarioRegisterRepository.save(usuario);
 
         } catch (Exception e) {
-            System.err.println("=== ERROR AL GUARDAR USUARIO ===");
-            System.err.println("Error: " + e.getMessage());
-            e.printStackTrace();
-            throw e;
+            throw new RuntimeException("Error al guardar usuario: " + e.getMessage(), e);
         }
     }
 
+    @Transactional
+    public Usuario registrarUsuario(Usuario usuario) {
+        if (usuarioRegisterRepository.existsByUsername(usuario.getUsername())) {
+            throw new RuntimeException("El nombre de usuario ya está en uso");
+        }
+        if (usuarioRegisterRepository.existsByEmail(usuario.getEmail())) {
+            throw new RuntimeException("El email ya está registrado");
+        }
+
+        return guardarUsuario(usuario);
+    }
+
     public List<Usuario> listarUsuarios() {
-        return usuarioRegisterRepository.findAll(); }
-
-    public boolean existeEmail(Usuario usuario) {
-        Optional<Usuario> existente = usuarioRegisterRepository.findByEmail(usuario.getEmail());
-        return existente.isPresent() &&
-                !existente.get().getId_usuario().equals(usuario.getId_usuario());
+        return usuarioRegisterRepository.findAll();
     }
 
-    public boolean existeUsername(Usuario usuario) {
-        Optional<Usuario> existente = usuarioRegisterRepository.findByUsername(usuario.getUsername());
-        return existente.isPresent() &&
-                !existente.get().getId_usuario().equals(usuario.getId_usuario());
+    public boolean existeEmail(String email) {
+        return usuarioRegisterRepository.existsByEmail(email);
     }
+
+    public boolean existeUsername(String username) {
+        return usuarioRegisterRepository.existsByUsername(username);
+    }
+
     public void eliminarUsuario(Long id) {
         usuarioRegisterRepository.deleteById(id);
     }
@@ -83,7 +75,27 @@ public class UsuarioService {
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
     }
 
-    public List<Usuario> listarUsuariosConRol(RoleName rol) {
-        return usuarioRegisterRepository.findUsuariosByRol(rol);
+    public Optional<Usuario> buscarPorEmail(String email) {
+        return usuarioRegisterRepository.findByEmail(email);
+    }
+
+    public boolean esAdmin(String username) {
+        try {
+            Usuario usuario = buscarPorUsername(username);
+            return usuario.getRoles().stream()
+                    .anyMatch(rol -> RoleName.ROLE_ADMIN.equals(rol.getName()));
+        } catch (UsernameNotFoundException e) {
+            return false;
+        }
+    }
+
+    public boolean tieneRol(String username, RoleName rol) {
+        try {
+            Usuario usuario = buscarPorUsername(username);
+            return usuario.getRoles().stream()
+                    .anyMatch(userRol -> rol.equals(userRol.getName()));
+        } catch (UsernameNotFoundException e) {
+            return false;
+        }
     }
 }

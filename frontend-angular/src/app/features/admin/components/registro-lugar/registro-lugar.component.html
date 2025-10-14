@@ -12,7 +12,6 @@
       {{ isEditMode ? 'Editar Lugar Turístico' : 'Registro de Nuevo Lugar Turístico' }}
     </h2>
 
-    <!-- NOMBRE -->
     <div class="form-group">
       <label for="nombre" class="label">Nombre del Lugar *</label>
       <input type="text" class="input" id="nombre" formControlName="nombre"
@@ -22,7 +21,6 @@
       <div *ngIf="hasError('nombre', 'maxlength')" class="error-message">{{ getErrorMessage('nombre') }}</div>
     </div>
 
-    <!-- DESCRIPCION -->
     <div class="form-group">
       <label for="descripcion" class="label">Descripción *</label>
       <textarea class="input textarea" id="descripcion" formControlName="descripcion" rows="3"
@@ -30,7 +28,6 @@
       <div *ngIf="hasError('descripcion', 'maxlength')" class="error-message">{{ getErrorMessage('descripcion') }}</div>
     </div>
 
-    <!-- DETALLE -->
     <div class="form-group">
       <label for="detalle" class="label">Detalle del Lugar *</label>
       <textarea class="input textarea" id="detalle" formControlName="detalle" rows="3"
@@ -41,7 +38,6 @@
     </div>
 
 
-    <!-- ACTIVIDADES DEL LUGAR (NUEVA SECCIÓN) -->
     <div class="form-group">
       <label class="label">Actividades del Lugar *</label>
       <div class="checkbox-group">
@@ -57,9 +53,6 @@
       </div>
     </div>
 
-
-
-    <!-- CATEGORIAS -->
     <div class="form-group">
       <label class="label">Categorías *</label>
       <div class="checkbox-group">
@@ -75,7 +68,7 @@
       </div>
     </div>
 
-    <!-- PRECIO -->
+
     <div class="form-group">
       <label for="precio" class="label">Precio (PEN) *</label>
       <input type="number" class="input" id="precio" formControlName="precio" min="0" step="0.01"
@@ -84,7 +77,7 @@
       <div *ngIf="hasError('precio', 'min')" class="error-message">{{ getErrorMessage('precio') }}</div>
     </div>
 
-    <!-- DURACION -->
+
     <div class="form-group">
       <label for="duracionTour" class="label">Duración del Tour (horas) *</label>
       <input type="number" class="input" id="duracionTour" formControlName="duracionTour" min="1"
@@ -93,7 +86,7 @@
       <div *ngIf="hasError('duracionTour', 'min')" class="error-message">{{ getErrorMessage('duracionTour') }}</div>
     </div>
 
-    <!-- IDIOMAS -->
+
     <div class="form-group">
       <label class="label">Idiomas del Tour *</label>
       <div class="checkbox-group">
@@ -109,7 +102,7 @@
 
 
 <div class="info-sections">
-      <!-- ACTIVIDADES PROGRAMADAS -->
+
     <div class="info-card">
       <h4>Actividades Programadas</h4>
       <div formArrayName="actividadesProgramadas" class="info-list">
@@ -123,7 +116,7 @@
         <button type="button" class="btn btn-add-item" (click)="agregarActividadProgramada()"><i class="fa-solid fa-plus"></i></button>
       </div>
     </div>
-    <!-- PERMITIDO -->
+
   <div class="info-card">
     <h4>Permitido</h4>
     <div formArrayName="permitido" class="info-list">
@@ -138,7 +131,6 @@
   </div>
 
 
-  <!-- No Permitido -->
   <div class="info-card">
     <h4>No Permitido</h4>
     <div formArrayName="noPermitido" class="info-list">
@@ -152,7 +144,6 @@
     </div>
   </div>
 
-     <!-- No Apto Para -->
   <div class="info-card">
     <h4>No Apto Para</h4>
     <div formArrayName="noAptoPara" class="info-list">
@@ -166,7 +157,6 @@
     </div>
   </div>
 
-    <!-- Incluye -->
   <div class="info-card">
     <h4>Incluye</h4>
     <div formArrayName="incluye" class="info-list">
@@ -181,7 +171,6 @@
   </div>
 </div>
 
-    <!-- LINK DIRECCION -->
     <div class="form-group">
       <label for="linkDireccion" class="label">Link de Dirección (Google Maps) *</label>
       <input type="url" class="input" id="linkDireccion" formControlName="linkDireccion"
@@ -192,7 +181,6 @@
       <div *ngIf="hasError('linkDireccion', 'maxlength')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
     </div>
 
-    <!-- IMAGEN -->
     <div class="form-group">
       <label for="imagenUrl" class="label">URL de la Imagen *</label>
       <input type="url" class="input" id="imagenUrl" formControlName="imagenUrl"

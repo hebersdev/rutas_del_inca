@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CategoriaLugar } from '../../../../models/categoriaLugar';
 import { IdiomaTour } from '../../../../models/idiomaTour';
-import { ActividadLugar } from '../../../../models/actividadLugar'; // ✅ Asegúrate de importar
+import { ActividadLugar } from '../../../../models/actividadLugar';
 import { LugaresService } from '../../../../core/services/lugares.service';
 import { CreateLugarRequest, Lugar } from '../../../../models/lugar';
 
@@ -15,8 +15,6 @@ import { CreateLugarRequest, Lugar } from '../../../../models/lugar';
   styleUrls: ['./registro-lugar.component.css']
 })
 export class RegistroLugarComponent implements OnInit {
-
-
   
   lugarForm: FormGroup;
   categorias = Object.values(CategoriaLugar);
@@ -62,11 +60,11 @@ export class RegistroLugarComponent implements OnInit {
       idiomasTour: this.fb.array([], [Validators.required]),
       imagenUrl: ['', [Validators.pattern('https?://.+')]],
       detalle: ['', [Validators.required, Validators.maxLength(5000)]],
-      actividadesProgramadas: this.fb.array([]), // ✅ Quitamos required temporalmente para debug
-      permitido: this.fb.array([]), // ✅ Quitamos required
-      noPermitido: this.fb.array([]), // ✅ Quitamos required
-      noAptoPara: this.fb.array([]), // ✅ Quitamos required
-      incluye: this.fb.array([]), // ✅ Quitamos required
+      actividadesProgramadas: this.fb.array([]), 
+      permitido: this.fb.array([]), 
+      noPermitido: this.fb.array([]),
+      noAptoPara: this.fb.array([]),
+      incluye: this.fb.array([]), 
       linkDireccion: ['', [Validators.required, Validators.pattern('https?://.+'), Validators.maxLength(500)]]
     });
   }
@@ -245,7 +243,7 @@ export class RegistroLugarComponent implements OnInit {
   resetForm(): void {
     this.lugarForm.reset();
     (this.lugarForm.get('categoriaLugar') as FormArray).clear();
-    (this.lugarForm.get('actividadesLugar') as FormArray).clear(); // ✅ NUEVO
+    (this.lugarForm.get('actividadesLugar') as FormArray).clear(); 
     (this.lugarForm.get('idiomasTour') as FormArray).clear();
     this.lugarForm.patchValue({
       precio: 0,
