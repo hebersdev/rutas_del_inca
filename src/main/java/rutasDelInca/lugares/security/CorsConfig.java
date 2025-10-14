@@ -1,4 +1,4 @@
-package rutasDelInca.lugares.config;
+package rutasDelInca.lugares.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

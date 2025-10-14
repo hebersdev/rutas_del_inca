@@ -1,6 +1,5 @@
-package rutasDelInca.lugares.security.jwt;
+package rutasDelInca.lugares.security;
 
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.AuthenticationException;
@@ -15,7 +14,7 @@ public class JwtEntryPoint implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request,
                          HttpServletResponse response,
                          AuthenticationException authException)
-            throws IOException, ServletException {
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Error: No autorizado");
+            throws IOException {
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Acceso denegado: token inválido o ausente");
     }
 }

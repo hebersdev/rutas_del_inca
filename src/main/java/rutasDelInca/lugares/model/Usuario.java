@@ -1,15 +1,16 @@
-    package rutasDelInca.lugares.model;
-
+package rutasDelInca.lugares.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
-    @Entity
+@Entity
 @Table(name="usuario")
 public class Usuario implements UserDetails {
 
@@ -41,44 +42,48 @@ public class Usuario implements UserDetails {
     @Column(nullable = false)
     private String email;
 
-    // Relación muchos a muchos con roles (Hará que se cree una tabla intermedia para la relación)
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "usuario_roles",
             joinColumns = @JoinColumn(name = "usuario_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<UserRole> roles = new HashSet<>();
 
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return roles;
+        return this.roles.stream()
+                .map(role -> new SimpleGrantedAuthority(role.getName().name()))
+                .collect(Collectors.toList());
     }
 
-    //Indica si la cuenta no ha expirado.
+    @Override
+    public String getUsername() {
+        return this.username;
+    }
+
+    @Override
+    public String getPassword() {
+        return this.password; 
+    }
+
     @Override
     public boolean isAccountNonExpired() {
         return true;
     }
 
-    //Indica si la cuenta no está bloqueada.
     @Override
     public boolean isAccountNonLocked() {
         return true;
     }
 
-    //Indica si las credenciales (como contraseña) del usuario están vigentes.
     @Override
     public boolean isCredentialsNonExpired() {
         return true;
     }
 
-    //Indica si el usuario está habilitado para iniciar sesión.
     @Override
     public boolean isEnabled() {
         return true;
     }
-
-    // Constructores
 
     public Usuario(){}
 
@@ -99,16 +104,8 @@ public class Usuario implements UserDetails {
         this.id_usuario = id_usuario;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     public void setPassword(String password) {

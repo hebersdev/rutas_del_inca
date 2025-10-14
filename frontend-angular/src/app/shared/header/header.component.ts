@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../core/services/theme.service';
+import { AuthService } from '../../features/auth/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -11,39 +12,61 @@ import { ThemeService } from '../../core/services/theme.service';
 })
 export class HeaderComponent {
 
-isProfileMenuOpen = false;
-isAppearanceMenuOpen = false;
+  isProfileMenuOpen = false;
+  isAppearanceMenuOpen = false;
+  private focusInsideProfile = false;
 
-private focusInsideProfile = false;
-  
-openProfileMenu() {
-  this.isProfileMenuOpen = true;
-}
+  constructor(
+    public themeService: ThemeService,
+    public authService: AuthService
+  ) {}
 
-closeProfileMenuIfNeeded() {
-  if (!this.focusInsideProfile) {
-    this.isProfileMenuOpen = false;
+  getFirstName(): string {
+    return this.authService.getFirstName();
   }
-}
 
-onFocusInProfile() {
-  this.focusInsideProfile = true;
-  this.openProfileMenu();
-}
+  getFullName(): string {
+    return this.authService.getFullName();
+  }
 
-onFocusOutProfile() {
-  this.focusInsideProfile = false;
-  this.closeProfileMenuIfNeeded();
-}
+  isAdmin(): boolean {
+    return this.authService.isAdmin();
+  }
 
-toggleAppearanceMenu(isOpen: boolean) {
-  this.isAppearanceMenuOpen = isOpen;
-}
+  isUsuario(): boolean {
+    return this.authService.isUsuario();
+  }
 
+  isLoggedIn(): boolean {
+    return this.authService.isAuthenticated();
+  }
 
-  
+  logout() {
+    this.authService.logout();
+    window.location.href = '/login';
+  }
 
-   constructor(public themeService: ThemeService) {}
+  openProfileMenu() {
+    this.isProfileMenuOpen = true;
+  }
 
+  closeProfileMenuIfNeeded() {
+    if (!this.focusInsideProfile) {
+      this.isProfileMenuOpen = false;
+    }
+  }
 
+  onFocusInProfile() {
+    this.focusInsideProfile = true;
+    this.openProfileMenu();
+  }
+
+  onFocusOutProfile() {
+    this.focusInsideProfile = false;
+    this.closeProfileMenuIfNeeded();
+  }
+
+  toggleAppearanceMenu(isOpen: boolean) {
+    this.isAppearanceMenuOpen = isOpen;
+  }  
 }

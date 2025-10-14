@@ -178,10 +178,6 @@ input, textarea,button {
   }
 }
 
-
-
-
-
 .password-strength {
   margin-top: 12px;
   max-width: 250px;
@@ -211,8 +207,6 @@ input, textarea,button {
   color: #48de4d;
   font-weight: 600;
 }
-
-
 
 .requirements-list {
   list-style: none;

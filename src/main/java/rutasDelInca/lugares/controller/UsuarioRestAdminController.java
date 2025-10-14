@@ -63,19 +63,17 @@ public class UsuarioRestAdminController {
     public ResponseEntity<?> crearUsuario(@Valid @RequestBody Usuario usuario) {
         Map<String, Object> errors = new HashMap<>();
 
-        // Para usuario nuevo, establecer ID como null para las validaciones
         usuario.setId_usuario(null);
 
-        // Validaciones
         if (usuario.getRoles() == null || usuario.getRoles().isEmpty()) {
             errors.put("roles", "Seleccione al menos un rol.");
         }
 
-        if (usuarioService.existeUsername(usuario)) {
+        if (usuarioService.existeUsername(usuario.getUsername())) {
             errors.put("username", "El nombre de usuario ya está ocupado.");
         }
 
-        if (usuarioService.existeEmail(usuario)) {
+        if (usuarioService.existeEmail(usuario.getEmail())) {
             errors.put("email", "El correo electrónico ya está registrado.");
         }
 
@@ -84,18 +82,13 @@ public class UsuarioRestAdminController {
         }
 
         try {
-            // Asegurar que la contraseña no esté codificada antes de guardar
-            // El servicio se encargará de codificarla
             if (usuario.getPassword() != null && usuario.getPassword().startsWith("$2a$")) {
-                // Si ya está codificada, es un error para un usuario nuevo
                 errors.put("password", "La contraseña no debe estar codificada.");
                 return ResponseEntity.badRequest().body(errors);
             }
 
-            // Guardar usuario - el método es void
             usuarioService.guardarUsuario(usuario);
 
-            // Para obtener el usuario guardado con ID, necesitamos buscarlo por username
             Usuario usuarioGuardado = usuarioService.buscarPorUsername(usuario.getUsername());
 
             return ResponseEntity.status(HttpStatus.CREATED).body(usuarioGuardado);
@@ -108,60 +101,41 @@ public class UsuarioRestAdminController {
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @Valid @RequestBody Usuario usuarioRequest) {
         try {
-            // Verificar que el usuario existe y obtener el usuario actual
             Usuario usuarioExistente = usuarioService.obtenerUsuarioPorId(id)
                     .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
 
             Map<String, Object> errors = new HashMap<>();
 
-            // Validaciones para actualización (excluyendo el usuario actual)
-            if (!usuarioExistente.getUsername().equals(usuarioRequest.getUsername())) {
-                // Crear un usuario temporal para la validación
-                Usuario usuarioTemp = new Usuario();
-                usuarioTemp.setUsername(usuarioRequest.getUsername());
-                usuarioTemp.setId_usuario(id); // Establecer el ID actual para la validación
-
-                if (usuarioService.existeUsername(usuarioTemp)) {
-                    errors.put("username", "El nombre de usuario ya está ocupado.");
-                }
+            if (!usuarioExistente.getUsername().equals(usuarioRequest.getUsername()) &&
+                    usuarioService.existeUsername(usuarioRequest.getUsername())) {
+                errors.put("username", "El nombre de usuario ya está ocupado.");
             }
 
-            if (!usuarioExistente.getEmail().equals(usuarioRequest.getEmail())) {
-                // Crear un usuario temporal para la validación
-                Usuario usuarioTemp = new Usuario();
-                usuarioTemp.setEmail(usuarioRequest.getEmail());
-                usuarioTemp.setId_usuario(id); // Establecer el ID actual para la validación
-
-                if (usuarioService.existeEmail(usuarioTemp)) {
-                    errors.put("email", "El correo electrónico ya está registrado.");
-                }
+            if (!usuarioExistente.getEmail().equals(usuarioRequest.getEmail()) &&
+                    usuarioService.existeEmail(usuarioRequest.getEmail())) {
+                errors.put("email", "El correo electrónico ya está registrado.");
             }
 
             if (!errors.isEmpty()) {
                 return ResponseEntity.badRequest().body(errors);
             }
 
-            // Actualizar solo los campos permitidos
             usuarioExistente.setUsername(usuarioRequest.getUsername());
             usuarioExistente.setEmail(usuarioRequest.getEmail());
             usuarioExistente.setNombre(usuarioRequest.getNombre());
 
-            // Solo actualizar password si se proporciona uno nuevo y no está vacío
             if (usuarioRequest.getPassword() != null &&
                     !usuarioRequest.getPassword().trim().isEmpty() &&
-                    !usuarioRequest.getPassword().startsWith("$2a$")) { // No es un hash bcrypt
+                    !usuarioRequest.getPassword().startsWith("$2a$")) {
                 usuarioExistente.setPassword(usuarioRequest.getPassword());
             }
 
-            // Actualizar roles
             if (usuarioRequest.getRoles() != null && !usuarioRequest.getRoles().isEmpty()) {
                 usuarioExistente.setRoles(usuarioRequest.getRoles());
             }
 
-            // Guardar usuario - el método es void, no retorna nada
             usuarioService.guardarUsuario(usuarioExistente);
 
-            // Obtener el usuario actualizado para retornarlo
             Usuario usuarioActualizado = usuarioService.obtenerUsuarioPorId(id)
                     .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado después de actualizar"));
 
