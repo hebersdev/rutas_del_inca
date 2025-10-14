@@ -62,7 +62,7 @@
 .informacion-general .fila-item {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.2rem;
 }
 
 .informacion-general .icono {
@@ -296,7 +296,7 @@
   }
 
   .informacion-general .fila-item {
-    gap: 0.75rem;
+    gap: 0.2rem;
   }
 
   .informacion-general .icono {
@@ -316,7 +316,7 @@
   }
 
   .informacion-general .fila-item {
-    gap: 0.5rem;
+    gap: 0.2rem;
   }
 
   .seccion-contenido li {

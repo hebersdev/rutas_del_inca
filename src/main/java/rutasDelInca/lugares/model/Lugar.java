@@ -109,7 +109,6 @@ public class Lugar {
     public Lugar() {
     }
 
-    // Getters y Setters existentes...
     public Long getId_lugar() {
         return id_lugar;
     }

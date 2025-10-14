@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { LugaresComponent } from './public/pages/lugares/lugares.component';
-import { loginComponent } from './features/auth/login/login.component';
 import { PanelAdminComponent } from './features/admin/pages/panel-admin/panel-admin.component';
 import { RegistroLugarComponent } from './features/admin/components/registro-lugar/registro-lugar.component';
 import { DashboardComponent } from './features/admin/components/dashboard/dashboard.component';
@@ -8,15 +7,17 @@ import { RegistroUsuarioComponent } from './features/admin/components/registro-u
 import { ConsultaLugarComponent } from './features/admin/components/consulta-lugar/consulta-lugar.component';
 import { ConsultaUsuarioComponent } from './features/admin/components/consulta-usuario/consulta-usuario.component';
 import { DetalleLugarComponent } from './public/pages/detalle-lugar/detalle-lugar.component';
+import { AdminGuard } from './features/auth/admin.guard';
+import { LoginComponent } from './features/auth/login/login.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
-  { path: 'login', component: loginComponent },
+  { path: 'login', component: LoginComponent },
   { path: 'lugares/:id', component: DetalleLugarComponent },
 
   { 
     path: 'administracion', 
-    component: PanelAdminComponent,
+    component: PanelAdminComponent, canActivate: [AdminGuard],
     children: [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'registroLugar', component: RegistroLugarComponent },
