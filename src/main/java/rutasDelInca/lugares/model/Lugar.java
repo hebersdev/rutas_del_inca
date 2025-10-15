@@ -21,7 +21,6 @@ public class Lugar {
     @Column(unique = true, nullable = false, length = 100)
     private String nombre;
 
-
     @Column(length = 2000)
     private String descripcion;
 
@@ -37,7 +36,7 @@ public class Lugar {
     @Enumerated(EnumType.STRING)
     @Column(name = "actividad_lugar", nullable = false)
     @NotEmpty(message = "Debes seleccionar al menos una actividad")
-    private Set<ActividadLugar> actividadesLugar = new HashSet<>();
+    private Set<ActividadesLugar> actividadesLugar = new HashSet<>();
 
     @NotNull(message = "El precio es obligatorio")
     @Min(value = 0, message = "El precio no puede ser negativo")
@@ -60,19 +59,16 @@ public class Lugar {
     @Column(length = 500)
     private String imagenUrl;
 
-
     @Column(name = "detalle", nullable = false, length = 5000)
     @NotEmpty(message = "Debe ingresar un detalle")
     @Size(max = 5000, message = "El detalle no puede exceder los 5000 caracteres")
     private String detalle;
-
 
     @ElementCollection
     @CollectionTable(name = "rutas_del_inca_actividades_programadas", joinColumns = @JoinColumn(name = "lugar_id"))
     @Column(name = "actividad", nullable = false, length = 500)
     @Size(min = 1, message = "Debes agregar al menos una actividad programada")
     private List<String> actividadesProgramadas = new ArrayList<>();
-
 
     @ElementCollection
     @CollectionTable(name = "rutas_del_inca_permitido", joinColumns = @JoinColumn(name = "lugar_id"))
@@ -91,12 +87,8 @@ public class Lugar {
     @Size(min = 1, message = "Debes agregar al menos una restricción")
     private List<String> noAptoPara = new ArrayList<>();
 
-
     @ElementCollection
-    @CollectionTable(
-            name = "rutas_del_inca_incluye_lugar",
-            joinColumns = @JoinColumn(name = "lugar_id")
-    )
+    @CollectionTable(name = "rutas_del_inca_incluye_lugar", joinColumns = @JoinColumn(name = "lugar_id"))
     @Column(name = "detalle", nullable = false)
     private List<String> incluye = new ArrayList<>();
 
@@ -133,7 +125,6 @@ public class Lugar {
         this.descripcion = descripcion;
     }
 
-
     public Set<CategoriaLugar> getCategoriaLugar() {
         return categoriaLugar;
     }
@@ -142,11 +133,11 @@ public class Lugar {
         this.categoriaLugar = categoriaLugar;
     }
 
-    public Set<ActividadLugar> getActividadesLugar() {
+    public Set<ActividadesLugar> getactividadesLugar() {
         return actividadesLugar;
     }
 
-    public void setActividadesLugar(Set<ActividadLugar> actividadesLugar) {
+    public void setactividadesLugar(Set<ActividadesLugar> actividadesLugar) {
         this.actividadesLugar = actividadesLugar;
     }
 

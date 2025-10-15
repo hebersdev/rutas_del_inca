@@ -4,13 +4,14 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CategoriaLugar } from '../../../../models/categoriaLugar';
 import { IdiomaTour } from '../../../../models/idiomaTour';
-import { ActividadLugar } from '../../../../models/actividadLugar';
 import { LugaresService } from '../../../../core/services/lugares.service';
 import { CreateLugarRequest, Lugar } from '../../../../models/lugar';
+import { EnumFormatPipe } from '../../../../shared/pipes/enum-format.pipe';
+import { actividadesLugar } from '../../../../models/actividadLugar';
 
 @Component({
   selector: 'app-registro-lugar',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, EnumFormatPipe],
   templateUrl: './registro-lugar.component.html',
   styleUrls: ['./registro-lugar.component.css']
 })
@@ -18,7 +19,7 @@ export class RegistroLugarComponent implements OnInit {
   
   lugarForm: FormGroup;
   categorias = Object.values(CategoriaLugar);
-  actividades = Object.keys(ActividadLugar).filter(key => 
+  actividades = Object.keys(actividadesLugar).filter(key => 
   isNaN(Number(key))); 
   idiomas = Object.values(IdiomaTour);
   submitted = false;
@@ -108,7 +109,7 @@ export class RegistroLugarComponent implements OnInit {
 
     const actividadesArray = this.lugarForm.get('actividadesLugar') as FormArray;
     actividadesArray.clear();
-    lugar.actividadLugar?.forEach(act => {
+    lugar.actividadesLugar?.forEach(act => {
       actividadesArray.push(new FormControl(act));
     });
 

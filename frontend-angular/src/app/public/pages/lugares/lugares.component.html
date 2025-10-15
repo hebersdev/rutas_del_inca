@@ -19,8 +19,8 @@
         </div>
 
         <div class="lugar-contenido">
-          <span class="lugar-categoria">{{ lugar.categoriaLugar | arrayToString:'nombre' }}</span>
-          <h3 class="lugar-titulo">{{ lugar.nombre }}</h3>
+        <span class="lugar-actividad">{{ lugar.actividadesLugar| arrayToString | enumFormat }}</span>
+        <h3 class="lugar-titulo">{{ lugar.nombre }}</h3>
           <span class="lugar-duracion">{{ lugar.duracionTour }} horas</span>
 
 

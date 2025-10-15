@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import { Lugar } from '../../../../models/lugar';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { EnumFormatPipe } from '../../../../shared/pipes/enum-format.pipe';
 
 @Component({
   selector: 'app-consulta-lugar',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, EnumFormatPipe],
   templateUrl: './consulta-lugar.component.html',
   styleUrl: './consulta-lugar.component.css'
 })

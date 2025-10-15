@@ -40,8 +40,9 @@
   border: 2px solid var(--border-color);
   background-color: var(--input-bg);
   color: var(--text-color);
+  font-weight: 650;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.9rem;
   transition: border-color 0.3s ease;
   box-sizing: border-box;
 }
@@ -58,6 +59,7 @@
 .textarea {
   resize: vertical;
   min-height: 80px;
+  font-weight: 650;
 }
 
 .checkbox-group {

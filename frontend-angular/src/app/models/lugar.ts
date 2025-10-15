@@ -1,4 +1,4 @@
-import { ActividadLugar } from "./actividadLugar";
+import { actividadesLugar } from "./actividadLugar";
 import { CategoriaLugar } from "./categoriaLugar";
 import { IdiomaTour } from "./idiomaTour";
 
@@ -13,7 +13,7 @@ export interface Lugar {
   actividadesProgramadas: string[];
   imagenUrl?: string;
   detalle: string;
-  actividadLugar: ActividadLugar[];
+  actividadesLugar: actividadesLugar[];
   permitido?: string[];
   noPermitido? : string[];
   noAptoPara?: string[];
@@ -31,7 +31,7 @@ export interface CreateLugarRequest {
   detalle: string;
   actividadesProgramadas: string[];
   imagenUrl?: string;
-  actividadLugar: ActividadLugar[];
+  actividadesLugar: actividadesLugar[];
   permitido?: string[];
   noAptoPara?: string[];
   incluye: string[];

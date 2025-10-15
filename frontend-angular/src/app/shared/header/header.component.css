@@ -24,7 +24,7 @@
 }
 
 .navbar-toggle {
-  font-size: 1.8rem;
+  font-size: 0.9rem;
   background: none;
   border: none;
   color: var(--text-color);
@@ -51,6 +51,7 @@
   text-decoration: none;
   color: var(--text-color);
   transition: color 0.2s ease;
+  font-size: 0.9rem;
 }
 
 .navbar-links a:focus {
@@ -139,13 +140,13 @@
 .menu-item-label {
   font-family: "Manrope",sans-serif;
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 0.9rem;
 
 }
 .title-profile-menu {
   display: block;
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   font-family: "Manrope", sans-serif;
   padding: 0.6rem 1rem;
   color: var(--text-color);
@@ -242,7 +243,7 @@
   display: block;
   text-align: center;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   color: var(--text-color);
   margin-bottom: 1rem;
 }
@@ -250,7 +251,7 @@
 .label-appearance {
   display: flex;
   align-items: center;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--text-color);
   cursor: pointer;
   

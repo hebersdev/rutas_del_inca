@@ -2,6 +2,7 @@ package rutasDelInca.lugares.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -37,8 +38,12 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/api/public/**").permitAll()
-                        .requestMatchers("/admin/**","/lugares").hasRole("ADMIN")
-
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/lugares").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/lugares/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/lugares").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/lugares/**").hasRole("ADMIN")
                         .anyRequest().permitAll()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

@@ -283,7 +283,7 @@
 
 @media (max-width: 768px) {
   .informacion-general-detalle {
-    width: 100%;
+    width: 90%;
   }
 
   .seccion-dos-columnas {
@@ -308,7 +308,7 @@
 
 @media (max-width: 480px) {
   .container-detalle {
-    width: 100%;
+    width: 90%;
   }
 
   .seccion-dos-columnas {

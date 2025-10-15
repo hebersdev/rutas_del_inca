@@ -3,12 +3,13 @@ package rutasDelInca.lugares.controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import rutasDelInca.lugares.model.ActividadLugar;
+import rutasDelInca.lugares.model.ActividadesLugar;
 import rutasDelInca.lugares.model.CategoriaLugar;
 import rutasDelInca.lugares.model.IdiomaTour;
 
 import java.util.HashMap;
 import java.util.Map;
+
 @CrossOrigin(origins = "http://localhost:4200")
 
 @RestController
@@ -19,7 +20,7 @@ public class EnumsController {
         Map<String, Object> enums = new HashMap<>();
         enums.put("categorias", CategoriaLugar.values());
         enums.put("idiomas", IdiomaTour.values());
-        enums.put("actividades", ActividadLugar.values());
+        enums.put("actividades", ActividadesLugar.values());
         return enums;
     }
 }

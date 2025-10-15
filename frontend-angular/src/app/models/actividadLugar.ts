@@ -1,4 +1,4 @@
-export enum ActividadLugar {
+export enum actividadesLugar {
   TOUR_GUIADO = 'TOUR_GUIADO',
   EXCURSION = 'EXCURSION', 
   ACTIVIDAD_ACUATICA = 'ACTIVIDAD_ACUATICA',

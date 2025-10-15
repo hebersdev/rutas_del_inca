@@ -49,16 +49,7 @@
               </li>
 
               <hr class="separator">
-
-              <li>
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                <a (click)="logout()" style="cursor: pointer;">
-                  <span class="menu-item-label">Cerrar sesión</span>
-                </a>
-              </li>
             </ng-template>
-
-            <hr class="separator">
 
             <li class="submenu-parent">
               <button class="submenu-toggle"
@@ -79,9 +70,9 @@
                 <li class="label-appearance">
                   <label>
                     <input type="radio"
-                           name="theme"
-                           [checked]="themeService.useSystemTheme"
-                           (change)="themeService.detectSystemTheme()">
+                          name="theme"
+                          [checked]="themeService.useSystemTheme"
+                          (change)="themeService.detectSystemTheme()">
                     Configuración predeterminada del sistema
                   </label>
                 </li>
@@ -89,9 +80,9 @@
                 <li class="label-appearance">
                   <label>
                     <input type="radio"
-                           name="theme"
-                           [checked]="themeService.currentTheme === 'light-theme'"
-                           (change)="themeService.setTheme('light-theme')">
+                          name="theme"
+                          [checked]="themeService.currentTheme === 'light-theme'"
+                          (change)="themeService.setTheme('light-theme')">
                     Siempre modo claro
                   </label>
                 </li>
@@ -99,9 +90,9 @@
                 <li class="label-appearance">
                   <label>
                     <input type="radio"
-                           name="theme"
-                           [checked]="themeService.currentTheme === 'dark-theme'"
-                           (change)="themeService.setTheme('dark-theme')">
+                          name="theme"
+                          [checked]="themeService.currentTheme === 'dark-theme'"
+                          (change)="themeService.setTheme('dark-theme')">
                     Siempre modo oscuro
                   </label>
                 </li>
@@ -117,8 +108,18 @@
               <i class="fa-solid fa-mobile-screen-button"></i>
               <span class="menu-item-label">Descarga la app</span>
             </li>
+            
+            <hr class="separator">
+
+            <li>
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <a (click)="logout()" style="cursor: pointer;">
+                <span class="menu-item-label">Cerrar sesión</span>
+              </a>
+              </li>
           </ul>
         </li>
+        
       </ul>
     </nav>
   </div>

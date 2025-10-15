@@ -1,6 +1,6 @@
 package rutasDelInca.lugares.model;
 
-public enum ActividadLugar {
+public enum ActividadesLugar {
     TALLER,
     TOUR_GUIADO,
     EXCURSION,

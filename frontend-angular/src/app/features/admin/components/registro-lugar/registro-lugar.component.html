@@ -45,7 +45,7 @@
           <input type="checkbox" [value]="actividad" [id]="'act_' + actividad"
             [checked]="isChecked(actividad, 'actividadesLugar')" (change)="onCheckboxChange($event, 'actividadesLugar')"
             class="checkbox">
-          <label [for]="'act_' + actividad" class="checkbox-label">{{ actividad }}</label>
+          <label [for]="'act_' + actividad" class="checkbox-label">{{ actividad | enumFormat }} </label>
         </div>
       </div>
       <div *ngIf="hasError('actividadesLugar', 'required')" class="error-message">
@@ -60,7 +60,7 @@
           <input type="checkbox" [value]="categoria" [id]="'cat_' + categoria"
             [checked]="isChecked(categoria, 'categoriaLugar')" (change)="onCheckboxChange($event, 'categoriaLugar')"
             class="checkbox">
-          <label [for]="'cat_' + categoria" class="checkbox-label">{{ categoria }}</label>
+          <label [for]="'cat_' + categoria" class="checkbox-label">{{ categoria | enumFormat }}</label>
         </div>
       </div>
       <div *ngIf="hasError('categoriaLugar', 'required')" class="error-message">
@@ -94,7 +94,7 @@
           <input type="checkbox" [value]="idioma" [id]="'idioma_' + idioma"
             [checked]="isChecked(idioma, 'idiomasTour')" (change)="onCheckboxChange($event, 'idiomasTour')"
             class="checkbox">
-          <label [for]="'idioma_' + idioma" class="checkbox-label">{{ idioma }}</label>
+          <label [for]="'idioma_' + idioma" class="checkbox-label">{{ idioma | enumFormat }}</label>
         </div>
       </div>
       <div *ngIf="hasError('idiomasTour', 'required')" class="error-message">{{ getErrorMessage('idiomasTour') }}</div>

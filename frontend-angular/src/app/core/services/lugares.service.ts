@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { CreateLugarRequest, Lugar } from '../../models/lugar';
 import { CategoriaLugar } from '../../models/categoriaLugar';
 import { IdiomaTour } from '../../models/idiomaTour';
-import { ActividadLugar } from '../../models/actividadLugar';
+import { actividadesLugar } from '../../models/actividadLugar';
 
 @Injectable({
   providedIn: 'root'
@@ -50,7 +50,7 @@ export class LugaresService {
   getIdiomas(): IdiomaTour[] {
     return Object.values(IdiomaTour);
   }
-    getActividades(): ActividadLugar[]{
-    return Object.values(ActividadLugar)
+    getActividades(): actividadesLugar[]{
+    return Object.values(actividadesLugar)
   }
 }

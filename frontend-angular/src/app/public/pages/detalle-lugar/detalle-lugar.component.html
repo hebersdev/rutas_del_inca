@@ -44,7 +44,7 @@
               <i class="fa-solid fa-user-tie icono"></i>
               <div class="contenido-texto">
                 <dt>Guía</dt>
-                <dd>{{ lugar.idiomasTour }}</dd>
+                <dd>{{ lugar.idiomasTour | arrayToString | enumFormat }} </dd>
               </div>
             </div>
           </dl>

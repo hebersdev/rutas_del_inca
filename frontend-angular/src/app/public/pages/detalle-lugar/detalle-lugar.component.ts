@@ -5,10 +5,12 @@ import { LugaresService } from '../../../core/services/lugares.service';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from "../../../shared/header/header.component";
 import { FooterComponent } from "../../../shared/footer/footer.component";
+import { EnumFormatPipe } from '../../../shared/pipes/enum-format.pipe';
+import { ArrayToStringPipe } from '../../../shared/pipes/array-to-string.pipe';
 
 @Component({
   selector: 'app-detalle-lugar',
-  imports: [CommonModule, HeaderComponent, FooterComponent],
+  imports: [CommonModule, HeaderComponent, FooterComponent, EnumFormatPipe, ArrayToStringPipe],
   templateUrl: './detalle-lugar.component.html',
   styleUrl: './detalle-lugar.component.css'
 })

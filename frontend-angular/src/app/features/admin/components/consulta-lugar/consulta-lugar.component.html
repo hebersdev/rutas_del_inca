@@ -57,11 +57,11 @@
             <td class="nombre">{{ lugar.nombre }}</td>
             <td class="descripcion">{{ lugar.descripcion }}</td>
             <td class="detalle">{{ lugar.detalle }}</td>
-            <td>{{ getCategoriasString(lugar.categoriaLugar) }}</td>
-            <td>{{ getActividadesString(lugar.actividadesLugar) }}</td>
+            <td>{{ getCategoriasString(lugar.categoriaLugar) | enumFormat }}</td>
+            <td>{{ getActividadesString(lugar.actividadesLugar) | enumFormat }}</td>
             <td class="precio">S/. {{ lugar.precio }}</td>
             <td>{{ lugar.duracionTour }} h</td>
-            <td>{{ getIdiomasString(lugar.idiomasTour) }}</td>
+            <td>{{ getIdiomasString(lugar.idiomasTour) | enumFormat }}</td>
             <td>{{lugar.noAptoPara}}</td>
             <td>{{ lugar.incluye }}</td>
             <td>{{ lugar.permitido }}</td>
