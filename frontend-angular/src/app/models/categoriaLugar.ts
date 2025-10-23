@@ -1,5 +1,5 @@
 export enum CategoriaLugar {
-  HISTORICO = 'HISTORICO',
+  DEPORTE = 'DEPORTE',
   CULTURAL = 'CULTURAL',
   NATURALEZA = 'NATURALEZA',
   AVENTURA = 'AVENTURA',

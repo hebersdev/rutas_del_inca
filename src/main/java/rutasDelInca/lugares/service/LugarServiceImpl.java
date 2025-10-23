@@ -1,5 +1,6 @@
 package rutasDelInca.lugares.service;
 
+import rutasDelInca.lugares.model.CategoriaLugar;
 import rutasDelInca.lugares.model.Lugar;
 import rutasDelInca.lugares.repository.LugarRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,6 @@ public class LugarServiceImpl implements LugarService {
     @Override
     public Lugar guardarLugar(Lugar lugar) {
         Optional<Lugar> existente = lugarRepository.findByNombre(lugar.getNombre());
-
         if (existente.isPresent()) {
             if (lugar.getId_lugar() == null ||
                     !existente.get().getId_lugar().equals(lugar.getId_lugar())) {
@@ -36,6 +36,12 @@ public class LugarServiceImpl implements LugarService {
     public List<Lugar> listarLugares() {
         return lugarRepository.findAll();
     }
+
+    @Override
+    public List<Lugar> listarPorCategoria(CategoriaLugar categoria) {
+        return lugarRepository.findByCategoria(categoria);
+    }
+
 
     @Override
     public void eliminarLugar(Long id) {

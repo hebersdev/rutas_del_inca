@@ -1,18 +1,127 @@
+.hero {
+  height: 85vh;
+  position: relative;
+  overflow:inherit;
+  user-select: none;
+}
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(65%);
+  transition: opacity 0.8s ease-in-out, transform 1.2s ease-in-out;
+}
+
+.hero-overlay {
+  width: 80%;
+  margin: auto;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  z-index: 1;
+}
+
+.hero-title {
+  max-width: 700px;
+  line-height: 1.1;
+  font-weight: 900;
+  font-size: 3rem;
+}
+
+.hero-subtitle {
+  margin-top: 25px;
+  font-size: 1.3rem;
+  font-weight: 750;
+    user-select: none;
+}
+
+.categoria-bar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.966), transparent 80%);
+  user-select: none;
+}
+
+.categoria-scroll {
+  width: 80%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 12px 12px 0 0;
+}
+
+.categoria-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.categoria-buttons {
+  display: flex;
+  position: relative;
+  border-radius: 12px 12px 0 0;
+}
+
+.categoria-buttons button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 1.2rem 1rem;
+  cursor: pointer;
+  border-radius: 15px 15px 0 0;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.categoria-buttons button.active {
+  color: var(--text-color);
+  font-weight: 700;
+  border-radius: 15px 15px 0 0;
+  background-color: var(--bg-color);
+}
+
+.active-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 20%;
+  border-radius: 15px 15px 0 0;
+  z-index: 0;
+  transition: transform 0s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .section-lugares {
   background-color: var(--bg-color);
   font-weight: 650;
+  position: relative;
+  z-index: 3;
 }
 
 .lugares-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 50px 0;
 }
 
-.title-culture h1 {
+.subtitle-lugar h1 {
   font-size: 2rem;
   color: var(--text-color);
   margin-bottom: 25px;
+  font-weight: 900;
+
 }
 
 .lugares-grid {
@@ -23,14 +132,19 @@
 }
 
 .lugar-item {
-  display: flex;         
-  flex-direction: column;   
+  display: flex;
+  flex-direction: column;
   background: var(--bg-color);
   border-radius: 12px;
   overflow: hidden;
   border: 1.5px solid var(--border-color);
   height: 100%;
   cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.lugar-item:hover {
+  transform: translateY(-3px);
 }
 
 .lugar-imagen {
@@ -52,28 +166,16 @@
 
 .lugar-contenido {
   padding: 10px 16px;
-  flex: 1 1 auto;           
-  display: flex;            
-  flex-direction: column;    
-}
-
-
-.lugar-actividad {
-  color: var(--label-secondary);
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  display: block;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .lugar-titulo {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-color);
   font-family: "Manrope", sans-serif;
-  line-height: 1.1;
-  font-weight: 800;
   margin-bottom: 6px;
 }
 
@@ -83,12 +185,13 @@
   font-weight: 650;
 }
 
-.lugar-precio {  
+.lugar-precio {
   margin-top: auto;
   display: block;
   font-family: "Manrope", sans-serif;
   padding: 20px 0;
 }
+
 .precio-label {
   font-size: 0.9rem;
   color: var(--text-color);
@@ -105,11 +208,29 @@
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--text-color);
-  line-height: 1;
 }
 
 .precio-subtexto {
   font-size: 0.9rem;
   color: var(--text-color);
   font-weight: 650;
+}
+
+@media (max-width: 768px) {
+  .categoria-scroll {
+    width: 90%;
+  }
+
+  .categoria-buttons button {
+    padding: 1rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
 }

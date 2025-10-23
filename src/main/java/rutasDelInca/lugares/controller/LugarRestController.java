@@ -1,5 +1,6 @@
 package rutasDelInca.lugares.controller;
 
+import rutasDelInca.lugares.model.CategoriaLugar;
 import rutasDelInca.lugares.model.Lugar;
 import rutasDelInca.lugares.service.LugarService;
 import jakarta.validation.Valid;
@@ -24,6 +25,18 @@ public class LugarRestController {
     public List<Lugar> listarLugares() {
         return lugarService.listarLugares();
     }
+
+    @GetMapping("/categoria/{categoria}")
+    public List<Lugar> listarPorCategoria(@PathVariable String categoria) {
+        try {
+            CategoriaLugar categoriaEnum = CategoriaLugar.valueOf(categoria);
+            return lugarService.listarPorCategoria(categoriaEnum);
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Categoría no válida: " + categoria);
+        }
+    }
+
+
 
     @GetMapping("/{id}")
     public Optional<Lugar> obtenerLugar(@PathVariable Long id) {

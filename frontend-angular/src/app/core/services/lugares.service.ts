@@ -50,7 +50,13 @@ export class LugaresService {
   getIdiomas(): IdiomaTour[] {
     return Object.values(IdiomaTour);
   }
-    getActividades(): actividadesLugar[]{
+  getActividades(): actividadesLugar[]{
     return Object.values(actividadesLugar)
   }
+  listarLugaresPorCategoria(categoriaLugar: string): Observable<Lugar[]> {
+  return this.http.get<Lugar[]>(`${this.apiLugaresUrl}/categoria/${categoriaLugar}`);
+}
+
+
+
 }

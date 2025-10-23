@@ -1,28 +1,65 @@
 <app-header></app-header>
 
+<div class="hero">
+  <img
+    [src]="'assets/images/' + categoriaSeleccionada.imagen"
+    class="hero-image"
+    alt="{{ categoriaSeleccionada.nombre }}"
+  />
+  <div class="hero-overlay">
+    <h1 class="hero-title">{{ categoriaSeleccionada.titulo }}</h1>
+    <p class="hero-subtitle">{{ categoriaSeleccionada.descripcion }}</p>
+    
+  </div>
+
+  <div class="categoria-bar">
+  <div class="categoria-scroll">
+    <div class="categoria-buttons">
+      <button
+        *ngFor="let cat of categorias; let i = index"
+        (click)="cambiarCategoria(cat)"
+        [class.active]="cat.nombre === categoriaSeleccionada.nombre"
+        [style.--index]="i"
+      >
+        <i [class]="cat.icono"></i>
+        {{ cat.nombre }}
+      </button>
+
+      <div
+        class="active-slider"
+        [style.transform]="'translateX(calc(' + getActiveIndex() + ' * 100%))'"
+      ></div>
+    </div>
+  </div>
+</div>
+
+
 <div class="section-lugares">
   <div class="lugares-container">
-    <div class="title-culture">
-      <h1>Experiencias culturales inolvidables</h1>
+    <div class="subtitle-lugar">
+      <h1>{{ categoriaSeleccionada.subtitulo }}</h1>
     </div>
 
     <div class="lugares-grid">
-      <div *ngFor="let lugar of lugares" class="lugar-item" (click)="verDetalles(lugar.id_lugar)">
-        
+      <div
+        *ngFor="let lugar of lugares"
+        class="lugar-item"
+        (click)="verDetalles(lugar.id_lugar)"
+      >
         <div class="lugar-imagen">
-          <img *ngIf="lugar.imagenUrl; else placeholder" 
-               [src]="lugar.imagenUrl" 
-               [alt]="lugar.nombre">
+          <img
+            *ngIf="lugar.imagenUrl; else placeholder"
+            [src]="lugar.imagenUrl"
+            [alt]="lugar.nombre"
+          />
           <ng-template #placeholder>
             <div class="lugar-imagen-placeholder"></div>
           </ng-template>
         </div>
 
         <div class="lugar-contenido">
-        <span class="lugar-actividad">{{ lugar.actividadesLugar| arrayToString | enumFormat }}</span>
-        <h3 class="lugar-titulo">{{ lugar.nombre }}</h3>
+          <h3 class="lugar-titulo">{{ lugar.nombre }}</h3>
           <span class="lugar-duracion">{{ lugar.duracionTour }} horas</span>
-
 
           <div class="lugar-precio">
             <span class="precio-label">Desde</span>
@@ -32,12 +69,9 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
 </div>
 
-
-<router-outlet></router-outlet>
 <app-footer></app-footer>

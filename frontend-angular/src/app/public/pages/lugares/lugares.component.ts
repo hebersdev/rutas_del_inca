@@ -1,16 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router } from '@angular/router';
 import { Lugar } from '../../../models/lugar';
 import { LugaresService } from '../../../core/services/lugares.service';
 import { FooterComponent } from '../../../shared/footer/footer.component';
 import { HeaderComponent } from '../../../shared/header/header.component';
-import { ArrayToStringPipe } from '../../../shared/pipes/array-to-string.pipe';
-import { EnumFormatPipe } from '../../../shared/pipes/enum-format.pipe';
 
 @Component({
   selector: 'app-lugares',
-  imports: [CommonModule, RouterOutlet, FooterComponent, HeaderComponent, ArrayToStringPipe, EnumFormatPipe],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FooterComponent,
+    HeaderComponent,
+  ],
   templateUrl: './lugares.component.html',
   styleUrls: ['./lugares.component.css', '../../../../styles.css']
 })
@@ -18,26 +21,46 @@ export class LugaresComponent implements OnInit {
 
   lugares: Lugar[] = [];
 
+  categorias = [
+    { nombre: 'Cultural', imagen: 'cultural.jpg', titulo: 'Tu próxima aventura cultural comienza aquí', subtitulo: 'Experiencias culturales inolvidables', descripcion: 'Explora la historia, arte y tradiciones de cada destino.', icono: 'fa-solid fa-torii-gate'},
+    { nombre: 'Gastronomia', imagen: 'gastronomia.jpg', titulo: 'Explora el mundo a través de su cocina', subtitulo: 'Experiencias gastronómicas inolvidables', descripcion: 'Saborea los platos típicos y la cocina local.', icono: 'fa-solid fa-utensils'},
+    { nombre: 'Naturaleza', imagen: 'naturaleza.jpg', titulo: 'Conecta con la esencia de la naturaleza', descripcion: 'Conecta con paisajes naturales impresionantes.', subtitulo: 'Experiencias inolvidables en la naturaleza', icono: 'fa-solid fa-tree'},
+    { nombre: 'Aventura', imagen: 'aventura.jpg', titulo: 'Adrenalina, naturaleza y emoción', descripcion: 'Reserva tu próxima experiencia y déjate llevar por la adrenalina.', subtitulo: 'Experiencias deportivas inolvidables', icono: 'fa-solid fa-person-hiking' },
+    { nombre: 'Deporte', imagen: 'deporte.jpg', titulo: 'Vive el deporte alrededor del mundo', descripcion: 'Vive la adrenalina de las actividades al aire libre.', subtitulo: 'Experiencias deportivas inolvidables', icono: 'fa-regular fa-futbol'}
+  ];
+
+  categoriaSeleccionada = this.categorias[0]; 
+
   constructor(
     private lugaresService: LugaresService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
-    this.cargarLugares();
+    this.cargarLugaresPorCategoria(this.categoriaSeleccionada.nombre);
   }
 
-  cargarLugares(): void {
-    this.lugaresService.listarLugares().subscribe({
+  cargarLugaresPorCategoria(categoria: string): void {
+    this.lugaresService.listarLugaresPorCategoria(categoria).subscribe({
       next: (data) => {
         this.lugares = data;
       },
       error: (err) => {
-        console.error('Error al cargar lugares', err);
+        console.error('Error al cargar lugares por categoría', err);
       },
     });
   }
+  getActiveIndex(): number {
+    return this.categorias.findIndex(cat => cat.nombre === this.categoriaSeleccionada.nombre);
+  }
+  
+  posicionSlider = 0;
+  cambiarCategoria(categoria: any): void {
+  this.categoriaSeleccionada = categoria;
+  this.cargarLugaresPorCategoria(categoria.nombre.toUpperCase());
+}
 
+  
   verDetalles(id: number): void {
     this.router.navigate(['/lugares', id]);
   }

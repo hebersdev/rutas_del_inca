@@ -1,7 +1,7 @@
 package rutasDelInca.lugares.model;
 
 public enum CategoriaLugar {
-    HISTORICO,
+    DEPORTE,
     CULTURAL,
     NATURALEZA,
     AVENTURA,
