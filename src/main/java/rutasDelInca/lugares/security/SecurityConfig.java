@@ -44,6 +44,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/lugares").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/lugares/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/reservas/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/reservas/**").permitAll()
                         .anyRequest().permitAll()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

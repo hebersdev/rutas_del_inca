@@ -163,12 +163,39 @@
             <span>S/ {{ lugar.precio }}</span>
             <span>por persona</span>
           </div>
-          <div class="btn-compra">
-            <button>Ver disponibilidad</button>
-          </div>
         </div>
         <div class="informacion-compra">
           <span>Reserva ahora y paga después para asegurar tu plaza sin que se realice ningún cargo hoy.</span>
+        </div>
+
+        <div class="reserva-form">
+          <label>Fecha</label>
+          <input type="date" [(ngModel)]="fechaSeleccionada" (change)="buscarDisponibilidad()" />
+
+          <div class="cantidades">
+            <label>Adultos</label>
+            <input type="number" min="0" [(ngModel)]="adultos" (change)="buscarDisponibilidad()"/>
+            <label>Niños</label>
+            <input type="number" min="0" [(ngModel)]="ninos" (change)="buscarDisponibilidad()"/>
+          </div>
+
+          <div class="horarios">
+            <div *ngIf="buscandoHorarios">Buscando horarios...</div>
+            <div *ngIf="!buscandoHorarios && horarios.length === 0 && fechaSeleccionada">No hay horarios disponibles</div>
+            <div *ngIf="horarios.length > 0">
+              <label>Horario</label>
+              <select [(ngModel)]="horarioSeleccionado">
+                <option value="" disabled>Seleccione un horario</option>
+                <option *ngFor="let h of horarios" [value]="h">{{ h }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="acciones">
+            <button [disabled]="!fechaSeleccionada || !horarioSeleccionado" (click)="reservar()">Reservar</button>
+          </div>
+
+          <div class="error" *ngIf="errorDisponibilidad">{{ errorDisponibilidad }}</div>
         </div>
       </div>
     </div>

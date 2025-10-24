@@ -1,0 +1,33 @@
+<app-header></app-header>
+<div class="pago-container" *ngIf="reserva">
+  <h2>Pago de Reserva</h2>
+
+  <div class="resumen">
+    <p><strong>Reserva #</strong>{{ reserva.id }}</p>
+    <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+    <p><strong>Horario:</strong> {{ reserva.horario }}</p>
+    <p><strong>Adultos:</strong> {{ reserva.adultos }} | <strong>Niños:</strong> {{ reserva.ninos }}</p>
+    <p><strong>Total:</strong> S/ {{ reserva.montoTotal }}</p>
+  </div>
+
+  <div class="metodo">
+    <label>Método de pago</label>
+    <select [(ngModel)]="metodo">
+      <option value="PAYPAL">PayPal (fake)</option>
+      <option value="YAPE">Yape (fake)</option>
+      <option value="PLIN">Plin (fake)</option>
+      <option value="TARJETA">Tarjeta (fake)</option>
+    </select>
+  </div>
+
+  <div class="codigo">
+    <label>Código de pago / referencia</label>
+    <input type="text" [(ngModel)]="codigoPago" placeholder="Ej. PAY-123456" />
+  </div>
+
+  <div class="acciones">
+    <button (click)="confirmarPago()" [disabled]="pagando">Confirmar pago</button>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </div>
+</div>
+<app-footer></app-footer>

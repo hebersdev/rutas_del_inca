@@ -171,6 +171,38 @@
   </div>
 </div>
 
+  <div class="info-card">
+    <h4>Reserva y disponibilidad</h4>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="label">Horarios disponibles</label>
+        <div formArrayName="horariosDisponibles" class="info-list">
+          <div *ngFor="let item of horariosArray.controls; let i = index" class="info-item">
+            <input type="text" [formControlName]="i" class="input" placeholder="Ej: 09:00"/>
+            <button type="button" class="btn btn-delete-item" (click)="eliminarHorario(i)">✕</button>
+          </div>
+          <button type="button" class="btn btn-add-item" (click)="agregarHorario()"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label">Stock por horario (Adultos)</label>
+        <input type="number" class="input" formControlName="stockAdultosPorHorario" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="label">Stock por horario (Niños)</label>
+        <input type="number" class="input" formControlName="stockNinosPorHorario" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="label">Máximo por reserva</label>
+        <input type="number" class="input" formControlName="maxPorReserva" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="label">Código de pago del comercio (opcional)</label>
+        <input type="text" class="input" formControlName="codigoPagoComercio" />
+      </div>
+    </div>
+  </div>
+
     <div class="form-group">
       <label for="linkDireccion" class="label">Link de Dirección (Google Maps) *</label>
       <input type="url" class="input" id="linkDireccion" formControlName="linkDireccion"

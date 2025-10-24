@@ -19,6 +19,11 @@ export interface Lugar {
   noAptoPara?: string[];
   incluye: string[];
   linkDireccion : string;
+  horariosDisponibles?: string[];
+  stockAdultosPorHorario?: number;
+  stockNinosPorHorario?: number;
+  maxPorReserva?: number;
+  codigoPagoComercio?: string;
 }
 
 export interface CreateLugarRequest {
@@ -36,5 +41,10 @@ export interface CreateLugarRequest {
   noAptoPara?: string[];
   incluye: string[];
   linkDireccion : string;
+  horariosDisponibles?: string[];
+  stockAdultosPorHorario?: number;
+  stockNinosPorHorario?: number;
+  maxPorReserva?: number;
+  codigoPagoComercio?: string;
 
 }

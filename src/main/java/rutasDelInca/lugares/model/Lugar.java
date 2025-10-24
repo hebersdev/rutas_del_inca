@@ -98,6 +98,31 @@ public class Lugar {
     @Column(name = "link_direccion", nullable = false, length = 500)
     private String linkDireccion;
 
+    // --- Reserva & Pagos ---
+    @ElementCollection
+    @CollectionTable(name = "rutas_del_inca_horarios_disponibles", joinColumns = @JoinColumn(name = "lugar_id"))
+    @Column(name = "horario", nullable = false, length = 10)
+    private List<String> horariosDisponibles = new ArrayList<>();
+
+    @NotNull(message = "El stock de adultos por horario es obligatorio")
+    @Min(value = 0, message = "El stock no puede ser negativo")
+    @Column(name = "stock_adultos_por_horario", nullable = false)
+    private Integer stockAdultosPorHorario = 0;
+
+    @NotNull(message = "El stock de niños por horario es obligatorio")
+    @Min(value = 0, message = "El stock no puede ser negativo")
+    @Column(name = "stock_ninos_por_horario", nullable = false)
+    private Integer stockNinosPorHorario = 0;
+
+    @NotNull(message = "El máximo por reserva es obligatorio")
+    @Min(value = 1, message = "El máximo por reserva debe ser al menos 1")
+    @Column(name = "max_por_reserva", nullable = false)
+    private Integer maxPorReserva = 10;
+
+    @Size(max = 100)
+    @Column(name = "codigo_pago_comercio", length = 100)
+    private String codigoPagoComercio;
+
     public Lugar() {
     }
 
@@ -227,5 +252,45 @@ public class Lugar {
 
     public void setLinkDireccion(String linkDireccion) {
         this.linkDireccion = linkDireccion;
+    }
+
+    public List<String> getHorariosDisponibles() {
+        return horariosDisponibles;
+    }
+
+    public void setHorariosDisponibles(List<String> horariosDisponibles) {
+        this.horariosDisponibles = horariosDisponibles;
+    }
+
+    public Integer getStockAdultosPorHorario() {
+        return stockAdultosPorHorario;
+    }
+
+    public void setStockAdultosPorHorario(Integer stockAdultosPorHorario) {
+        this.stockAdultosPorHorario = stockAdultosPorHorario;
+    }
+
+    public Integer getStockNinosPorHorario() {
+        return stockNinosPorHorario;
+    }
+
+    public void setStockNinosPorHorario(Integer stockNinosPorHorario) {
+        this.stockNinosPorHorario = stockNinosPorHorario;
+    }
+
+    public Integer getMaxPorReserva() {
+        return maxPorReserva;
+    }
+
+    public void setMaxPorReserva(Integer maxPorReserva) {
+        this.maxPorReserva = maxPorReserva;
+    }
+
+    public String getCodigoPagoComercio() {
+        return codigoPagoComercio;
+    }
+
+    public void setCodigoPagoComercio(String codigoPagoComercio) {
+        this.codigoPagoComercio = codigoPagoComercio;
     }
 }

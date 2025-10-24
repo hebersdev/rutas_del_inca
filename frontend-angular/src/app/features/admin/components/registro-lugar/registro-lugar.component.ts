@@ -66,7 +66,12 @@ export class RegistroLugarComponent implements OnInit {
       noPermitido: this.fb.array([]),
       noAptoPara: this.fb.array([]),
       incluye: this.fb.array([]), 
-      linkDireccion: ['', [Validators.required, Validators.pattern('https?://.+'), Validators.maxLength(500)]]
+      linkDireccion: ['', [Validators.required, Validators.pattern('https?://.+'), Validators.maxLength(500)]],
+      horariosDisponibles: this.fb.array([]),
+      stockAdultosPorHorario: [0, [Validators.required, Validators.min(0)]],
+      stockNinosPorHorario: [0, [Validators.required, Validators.min(0)]],
+      maxPorReserva: [10, [Validators.required, Validators.min(1)]],
+      codigoPagoComercio: ['', [Validators.maxLength(100)]]
     });
   }
 
@@ -98,8 +103,15 @@ export class RegistroLugarComponent implements OnInit {
       noPermitido: this.lugarForm.value.noPermitido || [],
       noAptoPara: this.lugarForm.value.noAptoPara || [],
       incluye: lugar.incluye || '',
-      linkDireccion: lugar.linkDireccion || ''
+      linkDireccion: lugar.linkDireccion || '',
+      stockAdultosPorHorario: lugar.stockAdultosPorHorario ?? 0,
+      stockNinosPorHorario: lugar.stockNinosPorHorario ?? 0,
+      maxPorReserva: lugar.maxPorReserva ?? 10,
+      codigoPagoComercio: lugar.codigoPagoComercio ?? ''
     });
+    const horariosArray = this.lugarForm.get('horariosDisponibles') as FormArray;
+    horariosArray.clear();
+    (lugar.horariosDisponibles || []).forEach(h => horariosArray.push(new FormControl(h)));
 
     const categoriasArray = this.lugarForm.get('categoriaLugar') as FormArray;
     categoriasArray.clear();
@@ -241,6 +253,14 @@ export class RegistroLugarComponent implements OnInit {
     this.noPermitidoArray.removeAt(index);
   }
 
+  agregarHorario(): void {
+    this.horariosArray.push(this.fb.control('', [Validators.required]));
+  }
+
+  eliminarHorario(index: number): void {
+    this.horariosArray.removeAt(index);
+  }
+
   resetForm(): void {
     this.lugarForm.reset();
     (this.lugarForm.get('categoriaLugar') as FormArray).clear();
@@ -321,5 +341,8 @@ export class RegistroLugarComponent implements OnInit {
   }
   get linkDireccion() { 
     return this.lugarForm.get('linkDireccion'); 
+  }
+  get horariosArray(): FormArray {
+    return this.lugarForm.get('horariosDisponibles') as FormArray;
   }
 }
