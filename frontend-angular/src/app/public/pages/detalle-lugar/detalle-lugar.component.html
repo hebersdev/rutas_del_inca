@@ -47,6 +47,7 @@
                 <dd>{{ lugar.idiomasTour | arrayToString | enumFormat }} </dd>
               </div>
             </div>
+            <app-reserva-form (reservaDatos)="recibirDatos($event)"></app-reserva-form>
           </dl>
         </section>
 
@@ -166,13 +167,14 @@
           <div class="btn-compra">
             <button>Ver disponibilidad</button>
           </div>
-        </div>
-        <div class="informacion-compra">
+      </div>
+          <div class="informacion-compra">
           <span>Reserva ahora y paga después para asegurar tu plaza sin que se realice ningún cargo hoy.</span>
         </div>
+        </div>
+
       </div>
     </div>
   </div>
-</div>
 
 <app-footer></app-footer>

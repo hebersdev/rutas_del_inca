@@ -1,0 +1,12 @@
+<form (ngSubmit)="enviarReserva()">
+  <label>Fecha:</label>
+  <input type="date" [(ngModel)]="fechaReserva" name="fechaReserva" required />
+
+  <label>Adultos:</label>
+  <input type="number" [(ngModel)]="cantidadAdultos" name="cantidadAdultos" min="0" required />
+
+  <label>Niños:</label>
+  <input type="number" [(ngModel)]="cantidadNinos" name="cantidadNinos" min="0" required />
+
+  <button type="submit">Continuar</button>
+</form>

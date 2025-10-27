@@ -12,183 +12,255 @@
       {{ isEditMode ? 'Editar Lugar Turístico' : 'Registro de Nuevo Lugar Turístico' }}
     </h2>
 
-    <div class="form-group">
-      <label for="nombre" class="label">Nombre del Lugar *</label>
-      <input type="text" class="input" id="nombre" formControlName="nombre"
-        [class.input-error]="hasError('nombre', 'required') || hasError('nombre', 'minlength') || hasError('nombre', 'maxlength')">
-      <div *ngIf="hasError('nombre', 'required')" class="error-message">{{ getErrorMessage('nombre') }}</div>
-      <div *ngIf="hasError('nombre', 'minlength')" class="error-message">{{ getErrorMessage('nombre') }}</div>
-      <div *ngIf="hasError('nombre', 'maxlength')" class="error-message">{{ getErrorMessage('nombre') }}</div>
+    <div class="form-section">
+      <h3>Información Básica</h3>
+      
+      <div class="form-group">
+        <label for="nombre" class="label">Nombre del Lugar *</label>
+        <input type="text" class="input" id="nombre" formControlName="nombre"
+          [class.input-error]="hasError('nombre', 'required') || hasError('nombre', 'minlength') || hasError('nombre', 'maxlength')">
+        <div *ngIf="hasError('nombre', 'required')" class="error-message">{{ getErrorMessage('nombre') }}</div>
+        <div *ngIf="hasError('nombre', 'minlength')" class="error-message">{{ getErrorMessage('nombre') }}</div>
+        <div *ngIf="hasError('nombre', 'maxlength')" class="error-message">{{ getErrorMessage('nombre') }}</div>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion" class="label">Descripción</label>
+        <textarea class="input textarea" id="descripcion" formControlName="descripcion" rows="3"
+          [class.input-error]="hasError('descripcion', 'maxlength')"></textarea>
+        <div *ngIf="hasError('descripcion', 'maxlength')" class="error-message">{{ getErrorMessage('descripcion') }}</div>
+      </div>
+
+      <div class="form-group">
+        <label for="detalle" class="label">Detalle del Lugar *</label>
+        <textarea class="input textarea" id="detalle" formControlName="detalle" rows="3"
+          placeholder="Ej: Acceso pavimentado, baños disponibles, estacionamiento, etc."
+          [class.input-error]="hasError('detalle', 'required') || hasError('detalle', 'maxlength')"></textarea>
+        <div *ngIf="hasError('detalle', 'required')" class="error-message">{{ getErrorMessage('detalle') }}</div>
+        <div *ngIf="hasError('detalle', 'maxlength')" class="error-message">{{ getErrorMessage('detalle') }}</div>
+      </div>
     </div>
 
-    <div class="form-group">
-      <label for="descripcion" class="label">Descripción *</label>
-      <textarea class="input textarea" id="descripcion" formControlName="descripcion" rows="3"
-        [class.input-error]="hasError('descripcion', 'maxlength')"></textarea>
-      <div *ngIf="hasError('descripcion', 'maxlength')" class="error-message">{{ getErrorMessage('descripcion') }}</div>
-    </div>
-
-    <div class="form-group">
-      <label for="detalle" class="label">Detalle del Lugar *</label>
-      <textarea class="input textarea" id="detalle" formControlName="detalle" rows="3"
-        placeholder="Ej: Acceso pavimentado, baños disponibles, estacionamiento, etc."
-        [class.input-error]="hasError('detalle', 'required') || hasError('detalle', 'maxlength')"></textarea>
-      <div *ngIf="hasError('detalle', 'required')" class="error-message">{{ getErrorMessage('detalle') }}</div>
-      <div *ngIf="hasError('detalle', 'maxlength')" class="error-message">{{ getErrorMessage('detalle') }}</div>
-    </div>
-
-
-    <div class="form-group">
-      <label class="label">Actividades del Lugar *</label>
-      <div class="checkbox-group">
-        <div *ngFor="let actividad of actividades" class="checkbox-item">
-          <input type="checkbox" [value]="actividad" [id]="'act_' + actividad"
-            [checked]="isChecked(actividad, 'actividadesLugar')" (change)="onCheckboxChange($event, 'actividadesLugar')"
-            class="checkbox">
-          <label [for]="'act_' + actividad" class="checkbox-label">{{ actividad | enumFormat }} </label>
+    <!-- Categorías y Actividades -->
+    <div class="form-section">
+      <h3>Categorías y Actividades</h3>
+      
+      <div class="form-group">
+        <label class="label">Categorías *</label>
+        <div class="checkbox-group">
+          <div *ngFor="let categoria of categorias" class="checkbox-item">
+            <input type="checkbox" [value]="categoria" [id]="'cat_' + categoria"
+              [checked]="isChecked(categoria, 'categoriaLugar')" (change)="onCheckboxChange($event, 'categoriaLugar')"
+              class="checkbox">
+            <label [for]="'cat_' + categoria" class="checkbox-label">{{ categoria | enumFormat }}</label>
+          </div>
+        </div>
+        <div *ngIf="hasError('categoriaLugar', 'required') && submitted" class="error-message">
+          Debe seleccionar al menos una categoría
         </div>
       </div>
-      <div *ngIf="hasError('actividadesLugar', 'required')" class="error-message">
-        {{ getErrorMessage('actividadesLugar') }}
-      </div>
-    </div>
 
-    <div class="form-group">
-      <label class="label">Categorías *</label>
-      <div class="checkbox-group">
-        <div *ngFor="let categoria of categorias" class="checkbox-item">
-          <input type="checkbox" [value]="categoria" [id]="'cat_' + categoria"
-            [checked]="isChecked(categoria, 'categoriaLugar')" (change)="onCheckboxChange($event, 'categoriaLugar')"
-            class="checkbox">
-          <label [for]="'cat_' + categoria" class="checkbox-label">{{ categoria | enumFormat }}</label>
+      <div class="form-group">
+        <label class="label">Actividades del Lugar *</label>
+        <div class="checkbox-group">
+          <div *ngFor="let actividad of actividades" class="checkbox-item">
+            <input type="checkbox" [value]="actividad" [id]="'act_' + actividad"
+              [checked]="isChecked(actividad, 'actividadesLugar')" (change)="onCheckboxChange($event, 'actividadesLugar')"
+              class="checkbox">
+            <label [for]="'act_' + actividad" class="checkbox-label">{{ actividad | enumFormat }}</label>
+          </div>
+        </div>
+        <div *ngIf="hasError('actividadesLugar', 'required') && submitted" class="error-message">
+          Debe seleccionar al menos una actividad
         </div>
       </div>
-      <div *ngIf="hasError('categoriaLugar', 'required')" class="error-message">
-        {{ getErrorMessage('categoriaLugar') }}
-      </div>
     </div>
 
+    <!-- Información del Tour -->
+    <div class="form-section">
+      <h3>Información del Tour</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="precio" class="label">Precio (PEN) *</label>
+          <input type="number" class="input" id="precio" formControlName="precio" min="0" step="0.01"
+            [class.input-error]="hasError('precio', 'required') || hasError('precio', 'min')">
+          <div *ngIf="hasError('precio', 'required')" class="error-message">{{ getErrorMessage('precio') }}</div>
+          <div *ngIf="hasError('precio', 'min')" class="error-message">{{ getErrorMessage('precio') }}</div>
+        </div>
 
-    <div class="form-group">
-      <label for="precio" class="label">Precio (PEN) *</label>
-      <input type="number" class="input" id="precio" formControlName="precio" min="0" step="0.01"
-        [class.input-error]="hasError('precio', 'required') || hasError('precio', 'min')">
-      <div *ngIf="hasError('precio', 'required')" class="error-message">{{ getErrorMessage('precio') }}</div>
-      <div *ngIf="hasError('precio', 'min')" class="error-message">{{ getErrorMessage('precio') }}</div>
-    </div>
-
-
-    <div class="form-group">
-      <label for="duracionTour" class="label">Duración del Tour (horas) *</label>
-      <input type="number" class="input" id="duracionTour" formControlName="duracionTour" min="1"
-        [class.input-error]="hasError('duracionTour', 'required') || hasError('duracionTour', 'min')">
-      <div *ngIf="hasError('duracionTour', 'required')" class="error-message">{{ getErrorMessage('duracionTour') }}</div>
-      <div *ngIf="hasError('duracionTour', 'min')" class="error-message">{{ getErrorMessage('duracionTour') }}</div>
-    </div>
-
-
-    <div class="form-group">
-      <label class="label">Idiomas del Tour *</label>
-      <div class="checkbox-group">
-        <div *ngFor="let idioma of idiomas" class="checkbox-item">
-          <input type="checkbox" [value]="idioma" [id]="'idioma_' + idioma"
-            [checked]="isChecked(idioma, 'idiomasTour')" (change)="onCheckboxChange($event, 'idiomasTour')"
-            class="checkbox">
-          <label [for]="'idioma_' + idioma" class="checkbox-label">{{ idioma | enumFormat }}</label>
+        <div class="form-group">
+          <label for="duracionTour" class="label">Duración (horas) *</label>
+          <input type="number" class="input" id="duracionTour" formControlName="duracionTour" min="1"
+            [class.input-error]="hasError('duracionTour', 'required') || hasError('duracionTour', 'min')">
+          <div *ngIf="hasError('duracionTour', 'required')" class="error-message">{{ getErrorMessage('duracionTour') }}</div>
+          <div *ngIf="hasError('duracionTour', 'min')" class="error-message">{{ getErrorMessage('duracionTour') }}</div>
         </div>
       </div>
-      <div *ngIf="hasError('idiomasTour', 'required')" class="error-message">{{ getErrorMessage('idiomasTour') }}</div>
-    </div>
 
-
-<div class="info-sections">
-
-    <div class="info-card">
-      <h4>Actividades Programadas</h4>
-      <div formArrayName="actividadesProgramadas" class="info-list">
-        <div *ngFor="let item of actividadesProgramadasArray.controls; let i = index" class="info-item">
-          <input type="text" [formControlName]="i" class="input"
-            placeholder="Ej: 9:00 AM - Recepción, 10:00 AM - Visita guiada..."
-            [class.input-error]="item.invalid && (item.dirty || item.touched)">
-          <button type="button" class="btn btn-delete-item" (click)="eliminarActividadProgramada(i)">✕</button>
-          <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 500 caracteres</div>
+      <div class="form-group">
+        <label class="label">Idiomas del Tour *</label>
+        <div class="checkbox-group">
+          <div *ngFor="let idioma of idiomas" class="checkbox-item">
+            <input type="checkbox" [value]="idioma" [id]="'idioma_' + idioma"
+              [checked]="isChecked(idioma, 'idiomasTour')" (change)="onCheckboxChange($event, 'idiomasTour')"
+              class="checkbox">
+            <label [for]="'idioma_' + idioma" class="checkbox-label">{{ idioma | enumFormat }}</label>
+          </div>
         </div>
-        <button type="button" class="btn btn-add-item" (click)="agregarActividadProgramada()"><i class="fa-solid fa-plus"></i></button>
+        <div *ngIf="hasError('idiomasTour', 'required') && submitted" class="error-message">
+          Debe seleccionar al menos un idioma
+        </div>
       </div>
     </div>
 
-  <div class="info-card">
-    <h4>Permitido</h4>
-    <div formArrayName="permitido" class="info-list">
-      <div *ngFor="let item of permitidoArray.controls; let i = index" class="info-item">
-        <input type="text" [formControlName]="i" class="input"
-               placeholder="Ej: Llevar cámara, protector solar..."
-               [class.input-error]="item.invalid && (item.dirty || item.touched)">
-        <button type="button" class="btn btn-delete-item" (click)="eliminarPermitido(i)">✕</button>
+    <!-- Control de Cupos -->
+    <div class="form-section">
+      <h3>Control de Cupos</h3>
+      
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="controlCupos" class="checkbox">
+          Habilitar control de cupos
+        </label>
       </div>
-      <button type="button" class="btn btn-add-item" (click)="agregarPermitido()"><i class="fa-solid fa-plus"></i></button>
-    </div>
-  </div>
 
+      <div *ngIf="lugarForm.get('controlCupos')?.value" class="form-row">
+        <div class="form-group">
+          <label for="stockAdulto" class="label">Stock Adultos</label>
+          <input type="number" class="input" id="stockAdulto" formControlName="stockAdulto" min="0"
+            [class.input-error]="hasError('stockAdulto', 'min')">
+          <div *ngIf="hasError('stockAdulto', 'min')" class="error-message">{{ getErrorMessage('stockAdulto') }}</div>
+        </div>
 
-  <div class="info-card">
-    <h4>No Permitido</h4>
-    <div formArrayName="noPermitido" class="info-list">
-      <div *ngFor="let item of noPermitidoArray.controls; let i = index" class="info-item">
-        <input type="text" [formControlName]="i" class="input"
-               placeholder="Ej: Fumar, bebidas alcohólicas..."
-               [class.input-error]="item.invalid && (item.dirty || item.touched)">
-        <button type="button" class="btn btn-delete-item" (click)="eliminarNoPermitido(i)">✕</button>
+        <div class="form-group">
+          <label for="stockNino" class="label">Stock Niños</label>
+          <input type="number" class="input" id="stockNino" formControlName="stockNino" min="0"
+            [class.input-error]="hasError('stockNino', 'min')">
+          <div *ngIf="hasError('stockNino', 'min')" class="error-message">{{ getErrorMessage('stockNino') }}</div>
+        </div>
       </div>
-      <button type="button" class="btn btn-add-item" (click)="agregarNoPermitido()"><i class="fa-solid fa-plus"></i></button>
     </div>
-  </div>
 
-  <div class="info-card">
-    <h4>No Apto Para</h4>
-    <div formArrayName="noAptoPara" class="info-list">
-      <div *ngFor="let item of noAptoParaArray.controls; let i = index" class="info-item">
-        <input type="text" [formControlName]="i" class="input"
-               placeholder="Ej: Personas con movilidad reducida..."
-               [class.input-error]="item.invalid && (item.dirty || item.touched)">
-        <button type="button" class="btn btn-delete-item" (click)="eliminarNoAptoPara(i)">✕</button>
+    <!-- Información Adicional -->
+    <div class="form-section">
+      <h3>Información Adicional</h3>
+      
+      <div class="info-sections">
+        <div class="info-card">
+          <h4>Actividades Programadas *</h4>
+          <div formArrayName="actividadesProgramadas" class="info-list">
+            <div *ngFor="let item of actividadesProgramadasArray.controls; let i = index" class="info-item">
+              <input type="text" [formControlName]="i" class="input"
+                placeholder="Ej: 9:00 AM - Recepción, 10:00 AM - Visita guiada..."
+                [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+              <button type="button" class="btn btn-delete-item" (click)="eliminarActividadProgramada(i)">✕</button>
+              <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
+              <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 500 caracteres</div>
+            </div>
+            <button type="button" class="btn btn-add-item" (click)="agregarActividadProgramada()">
+              <i class="fa-solid fa-plus"></i> Agregar Actividad
+            </button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>Incluye *</h4>
+          <div formArrayName="incluye" class="info-list">
+            <div *ngFor="let item of incluyeArray.controls; let i = index" class="info-item">
+              <input type="text" [formControlName]="i" class="input"
+                     placeholder="Ej: Transporte, guía turístico, entradas..."
+                     [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+              <button type="button" class="btn btn-delete-item" (click)="eliminarIncluyeItem(i)">✕</button>
+              <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
+              <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 300 caracteres</div>
+            </div>
+            <button type="button" class="btn btn-add-item" (click)="agregarIncluyeItem()">
+              <i class="fa-solid fa-plus"></i> Agregar Inclusión
+            </button>
+          </div>
+          <div *ngIf="hasError('incluye', 'required') && submitted" class="error-message">
+            Debe agregar al menos una inclusión
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>Permitido</h4>
+          <div formArrayName="permitido" class="info-list">
+            <div *ngFor="let item of permitidoArray.controls; let i = index" class="info-item">
+              <input type="text" [formControlName]="i" class="input"
+                     placeholder="Ej: Llevar cámara, protector solar..."
+                     [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+              <button type="button" class="btn btn-delete-item" (click)="eliminarPermitido(i)">✕</button>
+              <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
+              <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 300 caracteres</div>
+            </div>
+            <button type="button" class="btn btn-add-item" (click)="agregarPermitido()">
+              <i class="fa-solid fa-plus"></i> Agregar Permiso
+            </button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>No Permitido</h4>
+          <div formArrayName="noPermitido" class="info-list">
+            <div *ngFor="let item of noPermitidoArray.controls; let i = index" class="info-item">
+              <input type="text" [formControlName]="i" class="input"
+                     placeholder="Ej: Fumar, bebidas alcohólicas, mascotas..."
+                     [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+              <button type="button" class="btn btn-delete-item" (click)="eliminarNoPermitido(i)">✕</button>
+              <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
+              <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 300 caracteres</div>
+            </div>
+            <button type="button" class="btn btn-add-item" (click)="agregarNoPermitido()">
+              <i class="fa-solid fa-plus"></i> Agregar Restricción
+            </button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>No Apto Para</h4>
+          <div formArrayName="noAptoPara" class="info-list">
+            <div *ngFor="let item of noAptoParaArray.controls; let i = index" class="info-item">
+              <input type="text" [formControlName]="i" class="input"
+                     placeholder="Ej: Personas con movilidad reducida, embarazadas..."
+                     [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+              <button type="button" class="btn btn-delete-item" (click)="eliminarNoAptoPara(i)">✕</button>
+              <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
+              <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 500 caracteres</div>
+            </div>
+            <button type="button" class="btn btn-add-item" (click)="agregarNoAptoPara()">
+              <i class="fa-solid fa-plus"></i> Agregar Restricción
+            </button>
+          </div>
+        </div>
       </div>
-      <button type="button" class="btn btn-add-item" (click)="agregarNoAptoPara()"><i class="fa-solid fa-plus"></i></button>
     </div>
-  </div>
 
-  <div class="info-card">
-    <h4>Incluye</h4>
-    <div formArrayName="incluye" class="info-list">
-      <div *ngFor="let item of incluyeArray.controls; let i = index" class="info-item">
-        <input type="text" [formControlName]="i" class="input"
-               placeholder="Ej: Transporte, guía turístico..."
-               [class.input-error]="item.invalid && (item.dirty || item.touched)">
-        <button type="button" class="btn btn-delete-item" (click)="eliminarIncluyeItem(i)">✕</button>
+    <!-- Enlaces y Multimedia -->
+    <div class="form-section">
+      <h3>Enlaces y Multimedia</h3>
+      
+      <div class="form-group">
+        <label for="linkDireccion" class="label">Link de Dirección (Google Maps) *</label>
+        <input type="url" class="input" id="linkDireccion" formControlName="linkDireccion"
+          placeholder="https://maps.google.com/..."
+          [class.input-error]="hasError('linkDireccion', 'required') || hasError('linkDireccion', 'pattern') || hasError('linkDireccion', 'maxlength')">
+        <div *ngIf="hasError('linkDireccion', 'required')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
+        <div *ngIf="hasError('linkDireccion', 'pattern')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
+        <div *ngIf="hasError('linkDireccion', 'maxlength')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
       </div>
-      <button type="button" class="btn btn-add-item" (click)="agregarIncluyeItem()"><i class="fa-solid fa-plus"></i></button>
-    </div>
-  </div>
-</div>
 
-    <div class="form-group">
-      <label for="linkDireccion" class="label">Link de Dirección (Google Maps) *</label>
-      <input type="url" class="input" id="linkDireccion" formControlName="linkDireccion"
-        placeholder="https://maps.google.com/..."
-        [class.input-error]="hasError('linkDireccion', 'required') || hasError('linkDireccion', 'pattern') || hasError('linkDireccion', 'maxlength')">
-      <div *ngIf="hasError('linkDireccion', 'required')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
-      <div *ngIf="hasError('linkDireccion', 'pattern')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
-      <div *ngIf="hasError('linkDireccion', 'maxlength')" class="error-message">{{ getErrorMessage('linkDireccion') }}</div>
+      <div class="form-group">
+        <label for="imagenUrl" class="label">URL de la Imagen</label>
+        <input type="url" class="input" id="imagenUrl" formControlName="imagenUrl"
+          placeholder="https://ejemplo.com/imagen.jpg"
+          [class.input-error]="hasError('imagenUrl', 'pattern')">
+        <div *ngIf="hasError('imagenUrl', 'pattern')" class="error-message">{{ getErrorMessage('imagenUrl') }}</div>
+      </div>
     </div>
 
-    <div class="form-group">
-      <label for="imagenUrl" class="label">URL de la Imagen *</label>
-      <input type="url" class="input" id="imagenUrl" formControlName="imagenUrl"
-        placeholder="https://ejemplo.com/imagen.jpg"
-        [class.input-error]="hasError('imagenUrl', 'pattern')">
-      <div *ngIf="hasError('imagenUrl', 'pattern')" class="error-message">{{ getErrorMessage('imagenUrl') }}</div>
-    </div>
-
+    <!-- Botones de Acción -->
     <div class="form-actions">
       <button type="submit" class="btn btn-registrar" [disabled]="loading">
         <span *ngIf="loading" class="spinner"></span>
@@ -198,7 +270,6 @@
       <button type="button" class="btn btn-limpiar" (click)="isEditMode ? cancelar() : resetForm()">
         {{ isEditMode ? 'Cancelar' : 'Limpiar' }}
       </button>
-      
     </div>
   </form>
 </div>

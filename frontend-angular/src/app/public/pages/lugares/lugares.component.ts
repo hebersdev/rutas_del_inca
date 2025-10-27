@@ -22,18 +22,18 @@ export class LugaresComponent implements OnInit {
   lugares: Lugar[] = [];
 
   categorias = [
-    { nombre: 'Cultural', imagen: 'cultural.jpg', titulo: 'Tu próxima aventura cultural comienza aquí', subtitulo: 'Experiencias culturales inolvidables', descripcion: 'Explora la historia, arte y tradiciones de cada destino.', icono: 'fa-solid fa-torii-gate'},
-    { nombre: 'Gastronomia', imagen: 'gastronomia.jpg', titulo: 'Explora el mundo a través de su cocina', subtitulo: 'Experiencias gastronómicas inolvidables', descripcion: 'Saborea los platos típicos y la cocina local.', icono: 'fa-solid fa-utensils'},
-    { nombre: 'Naturaleza', imagen: 'naturaleza.jpg', titulo: 'Conecta con la esencia de la naturaleza', descripcion: 'Conecta con paisajes naturales impresionantes.', subtitulo: 'Experiencias inolvidables en la naturaleza', icono: 'fa-solid fa-tree'},
-    { nombre: 'Aventura', imagen: 'aventura.jpg', titulo: 'Adrenalina, naturaleza y emoción', descripcion: 'Reserva tu próxima experiencia y déjate llevar por la adrenalina.', subtitulo: 'Experiencias deportivas inolvidables', icono: 'fa-solid fa-person-hiking' },
-    { nombre: 'Deporte', imagen: 'deporte.jpg', titulo: 'Vive el deporte alrededor del mundo', descripcion: 'Vive la adrenalina de las actividades al aire libre.', subtitulo: 'Experiencias deportivas inolvidables', icono: 'fa-regular fa-futbol'}
+    { nombre: 'Cultural', imagen: 'cultural.webp', titulo: 'Tu próxima aventura cultural comienza aquí', subtitulo: 'Experiencias culturales inolvidables', descripcion: 'Explora la historia, arte y tradiciones de cada destino', icono: 'fa-solid fa-torii-gate'},
+    { nombre: 'Gastronomia', imagen: 'gastronomia.webp', titulo: 'Explora el mundo a través de su cocina', subtitulo: 'Experiencias gastronómicas inolvidables', descripcion: 'Saborea los platos típicos y la cocina local', icono: 'fa-solid fa-utensils'},
+    { nombre: 'Naturaleza', imagen: 'naturaleza.webp', titulo: 'Conecta con la esencia de la naturaleza', subtitulo: 'Experiencias inolvidables en la naturaleza', descripcion: 'Conecta con paisajes naturales impresionantes', icono: 'fa-solid fa-tree'},
+    { nombre: 'Aventura', imagen: 'aventura.webp', titulo: 'Adrenalina, naturaleza y emoción', subtitulo: 'Experiencias aventuras inolvidables', descripcion: 'Reserva tu próxima experiencia y déjate llevar por la adrenalina', icono: 'fa-solid fa-person-hiking' },
+    { nombre: 'Deporte', imagen: 'deporte.webp', titulo: 'Vive el deporte alrededor del mundo', subtitulo: 'Experiencias deportivas inolvidables', descripcion: 'Vive la adrenalina de las actividades al aire libre', icono: 'fa-regular fa-futbol'}
   ];
 
   categoriaSeleccionada = this.categorias[0]; 
 
   constructor(
     private lugaresService: LugaresService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -64,4 +64,6 @@ export class LugaresComponent implements OnInit {
   verDetalles(id: number): void {
     this.router.navigate(['/lugares', id]);
   }
+
+
 }

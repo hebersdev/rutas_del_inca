@@ -65,8 +65,11 @@ export class RegistroLugarComponent implements OnInit {
       permitido: this.fb.array([]), 
       noPermitido: this.fb.array([]),
       noAptoPara: this.fb.array([]),
-      incluye: this.fb.array([]), 
-      linkDireccion: ['', [Validators.required, Validators.pattern('https?://.+'), Validators.maxLength(500)]]
+      incluye: this.fb.array([], [Validators.required]), 
+      linkDireccion: ['', [Validators.required, Validators.pattern('https?://.+'), Validators.maxLength(500)]],
+      controlCupos: [false],
+      stockAdulto: [0, [Validators.min(0)]],
+      stockNino: [0, [Validators.min(0)]]
     });
   }
 
@@ -93,32 +96,30 @@ export class RegistroLugarComponent implements OnInit {
       duracionTour: lugar.duracionTour,
       imagenUrl: lugar.imagenUrl || '',
       detalle: lugar.detalle || '',
-      actividadesProgramadas : this.lugarForm.value.actividadesProgramadas || [],
-      permitido: this.lugarForm.value.permitido || [],
-      noPermitido: this.lugarForm.value.noPermitido || [],
-      noAptoPara: this.lugarForm.value.noAptoPara || [],
-      incluye: lugar.incluye || '',
-      linkDireccion: lugar.linkDireccion || ''
+      linkDireccion: lugar.linkDireccion || '',
+      controlCupos: lugar.controlCupos || false,
+      stockAdulto: lugar.stockAdulto || 0,
+      stockNino: lugar.stockNino || 0
     });
 
-    const categoriasArray = this.lugarForm.get('categoriaLugar') as FormArray;
-    categoriasArray.clear();
-    lugar.categoriaLugar?.forEach(cat => {
-      categoriasArray.push(new FormControl(cat));
-    });
+    this.cargarArrayForm('categoriaLugar', lugar.categoriaLugar);
+    this.cargarArrayForm('actividadesLugar', lugar.actividadesLugar);
+    this.cargarArrayForm('idiomasTour', lugar.idiomasTour);
+    this.cargarArrayForm('actividadesProgramadas', lugar.actividadesProgramadas);
+    this.cargarArrayForm('permitido', lugar.permitido);
+    this.cargarArrayForm('noPermitido', lugar.noPermitido);
+    this.cargarArrayForm('noAptoPara', lugar.noAptoPara);
+    this.cargarArrayForm('incluye', lugar.incluye);
+  }
 
-    const actividadesArray = this.lugarForm.get('actividadesLugar') as FormArray;
-    actividadesArray.clear();
-    lugar.actividadesLugar?.forEach(act => {
-      actividadesArray.push(new FormControl(act));
-    });
-
-    const idiomasArray = this.lugarForm.get('idiomasTour') as FormArray;
-    idiomasArray.clear();
-    lugar.idiomasTour?.forEach(idioma => {
-      idiomasArray.push(new FormControl(idioma));
-    });
-    
+  private cargarArrayForm(controlName: string, data: any[] | undefined): void {
+    const formArray = this.lugarForm.get(controlName) as FormArray;
+    formArray.clear();
+    if (data && data.length > 0) {
+      data.forEach(item => {
+        formArray.push(new FormControl(item));
+      });
+    }
   }
 
   onCheckboxChange(event: any, arrayName: string): void {
@@ -155,14 +156,34 @@ export class RegistroLugarComponent implements OnInit {
     
     const formValue = this.lugarForm.value;
     const lugarData: CreateLugarRequest = {
-      ...formValue,
+      nombre: formValue.nombre,
+      descripcion: formValue.descripcion,
       categoriaLugar: formValue.categoriaLugar || [],
-      actividadesLugar: formValue.actividadesLugar || [], 
-      idiomasTour: formValue.idiomasTour || []
+      precio: formValue.precio,
+      duracionTour: formValue.duracionTour,
+      idiomasTour: formValue.idiomasTour || [],
+      detalle: formValue.detalle,
+      actividadesProgramadas: formValue.actividadesProgramadas || [],
+      imagenUrl: formValue.imagenUrl,
+      actividadesLugar: formValue.actividadesLugar || [],
+      permitido: formValue.permitido || [],
+      noAptoPara: formValue.noAptoPara || [],
+      incluye: formValue.incluye || [],
+      linkDireccion: formValue.linkDireccion,
+      controlCupos: formValue.controlCupos || false,
+      stockAdulto: formValue.stockAdulto || 0,
+      stockNino: formValue.stockNino || 0
     };
 
     if (this.isEditMode && this.lugarId) {
-      this.lugaresService.actualizarLugar(this.lugarId, lugarData as Lugar).subscribe({
+      // Para actualizar, necesitamos convertir a Lugar (agregar id_lugar)
+      const lugarActualizado: Lugar = {
+        id_lugar: this.lugarId,
+        ...lugarData,
+        noPermitido: formValue.noPermitido || [] // Agregar noPermitido que falta en CreateLugarRequest
+      };
+      
+      this.lugaresService.actualizarLugar(this.lugarId, lugarActualizado).subscribe({
         next: (lugar) => {
           this.loading = false;
           this.successMessage = `Lugar "${lugar.nombre}" actualizado exitosamente!`;
@@ -195,61 +216,64 @@ export class RegistroLugarComponent implements OnInit {
       });
     }
   }
+
   agregarIncluyeItem(): void {
-  this.incluyeArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));
+    this.incluyeArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));
   }
 
   eliminarIncluyeItem(index: number): void {
-  this.incluyeArray.removeAt(index);
-  }
-  agregarInfoItem(): void {
-  this.permitidoArray.push(
-    this.fb.control('', [Validators.required, Validators.maxLength(1000)])
-  );
+    this.incluyeArray.removeAt(index);
   }
 
-  eliminarInfoItem(index: number): void {
-    this.permitidoArray.removeAt(index);
-  }
   agregarActividadProgramada(): void {
-  this.actividadesProgramadasArray.push(
-    this.fb.control('', [Validators.required, Validators.maxLength(500)])
-  );
+    this.actividadesProgramadasArray.push(
+      this.fb.control('', [Validators.required, Validators.maxLength(500)])
+    );
   }
   
   eliminarActividadProgramada(index: number): void {
     this.actividadesProgramadasArray.removeAt(index);
   }
+
   agregarNoAptoPara(): void {
-  this.noAptoParaArray.push(this.fb.control('', [Validators.required, Validators.maxLength(500)]));
+    this.noAptoParaArray.push(this.fb.control('', [Validators.required, Validators.maxLength(500)]));
   }
   
   eliminarNoAptoPara(index: number): void {
     this.noAptoParaArray.removeAt(index);
   }
+
   agregarPermitido(): void {
-  this.permitidoArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));
+    this.permitidoArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));
   }
+
   eliminarPermitido(index: number): void {
     this.permitidoArray.removeAt(index);
   }
 
   agregarNoPermitido(): void {
-  this.noPermitidoArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));
+    this.noPermitidoArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));
   }
+
   eliminarNoPermitido(index: number): void {
     this.noPermitidoArray.removeAt(index);
   }
 
   resetForm(): void {
-    this.lugarForm.reset();
-    (this.lugarForm.get('categoriaLugar') as FormArray).clear();
-    (this.lugarForm.get('actividadesLugar') as FormArray).clear(); 
-    (this.lugarForm.get('idiomasTour') as FormArray).clear();
-    this.lugarForm.patchValue({
+    this.lugarForm.reset({
       precio: 0,
-      duracionTour: 1
+      duracionTour: 1,
+      controlCupos: false,
+      stockAdulto: 0,
+      stockNino: 0
     });
+    
+    // Limpiar todos los arrays
+    ['categoriaLugar', 'actividadesLugar', 'idiomasTour', 'actividadesProgramadas', 
+     'permitido', 'noPermitido', 'noAptoPara', 'incluye'].forEach(arrayName => {
+      (this.lugarForm.get(arrayName) as FormArray).clear();
+    });
+    
     this.submitted = false;
   }
 
@@ -274,52 +298,22 @@ export class RegistroLugarComponent implements OnInit {
     return '';
   }
 
-  get nombre() { 
-    return this.lugarForm.get('nombre'); 
-  }
-  get descripcion() { 
-    return this.lugarForm.get('descripcion'); 
-  }
-  get categoriaLugarArray() { 
-    return this.lugarForm.get('categoriaLugar') as FormArray; 
-  }
-  get actividadesProgramadasArray(): FormArray {
-  return this.lugarForm.get('actividadesProgramadas') as FormArray;
-  }
-  get actividadesLugarArray() { 
-    return this.lugarForm.get('actividadesLugar') as FormArray; 
-  } 
-  get precio() { return this.lugarForm.get('precio'); 
-
-  }
-  get duracionTour() { 
-    return this.lugarForm.get('duracionTour'); 
-  }
-  get idiomasTourArray() {
-    return this.lugarForm.get('idiomasTour') as FormArray; 
-  }
-  get imagenUrl() { 
-    return this.lugarForm.get('imagenUrl'); 
-  }
-  get detalle() {
-  return this.lugarForm.get('detalle');
-  }
-
-  get permitidoArray(): FormArray {
-  return this.lugarForm.get('permitido') as FormArray;
-  }
-  get noPermitidoArray(): FormArray {
-  return this.lugarForm.get('noPermitido') as FormArray;
-}
-
-  get noAptoParaArray(): FormArray {
-  return this.lugarForm.get('noAptoPara') as FormArray;
-  }
-
-  get incluyeArray(): FormArray {
-  return this.lugarForm.get('incluye') as FormArray;
-  }
-  get linkDireccion() { 
-    return this.lugarForm.get('linkDireccion'); 
-  }
+  get nombre() { return this.lugarForm.get('nombre'); }
+  get descripcion() { return this.lugarForm.get('descripcion'); }
+  get categoriaLugarArray() { return this.lugarForm.get('categoriaLugar') as FormArray; }
+  get actividadesProgramadasArray(): FormArray { return this.lugarForm.get('actividadesProgramadas') as FormArray; }
+  get actividadesLugarArray() { return this.lugarForm.get('actividadesLugar') as FormArray; }
+  get precio() { return this.lugarForm.get('precio'); }
+  get duracionTour() { return this.lugarForm.get('duracionTour'); }
+  get idiomasTourArray() { return this.lugarForm.get('idiomasTour') as FormArray; }
+  get imagenUrl() { return this.lugarForm.get('imagenUrl'); }
+  get detalle() { return this.lugarForm.get('detalle'); }
+  get permitidoArray(): FormArray { return this.lugarForm.get('permitido') as FormArray; }
+  get noPermitidoArray(): FormArray { return this.lugarForm.get('noPermitido') as FormArray; }
+  get noAptoParaArray(): FormArray { return this.lugarForm.get('noAptoPara') as FormArray; }
+  get incluyeArray(): FormArray { return this.lugarForm.get('incluye') as FormArray; }
+  get linkDireccion() { return this.lugarForm.get('linkDireccion'); }
+  get controlCupos() { return this.lugarForm.get('controlCupos'); }
+  get stockAdulto() { return this.lugarForm.get('stockAdulto'); }
+  get stockNino() { return this.lugarForm.get('stockNino'); }
 }

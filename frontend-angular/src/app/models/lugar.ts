@@ -19,6 +19,9 @@ export interface Lugar {
   noAptoPara?: string[];
   incluye: string[];
   linkDireccion : string;
+  controlCupos? : boolean;
+  stockAdulto? : number;
+  stockNino? : number;
 }
 
 export interface CreateLugarRequest {
@@ -36,5 +39,8 @@ export interface CreateLugarRequest {
   noAptoPara?: string[];
   incluye: string[];
   linkDireccion : string;
+  controlCupos? : boolean;
+  stockAdulto? : number;
+  stockNino? : number;
 
 }

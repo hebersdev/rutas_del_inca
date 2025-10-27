@@ -1,27 +1,41 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
 import { Lugar } from '../../../models/lugar';
 import { LugaresService } from '../../../core/services/lugares.service';
-import { CommonModule } from '@angular/common';
-import { HeaderComponent } from "../../../shared/header/header.component";
-import { FooterComponent } from "../../../shared/footer/footer.component";
+import { ReservaDataService } from '../../../core/services/reserva-data.service';
+
+import { HeaderComponent } from '../../../shared/header/header.component';
+import { FooterComponent } from '../../../shared/footer/footer.component';
 import { EnumFormatPipe } from '../../../shared/pipes/enum-format.pipe';
 import { ArrayToStringPipe } from '../../../shared/pipes/array-to-string.pipe';
+import { ReservaFormComponent } from '../../../shared/reserva-form/reserva-form.component';
 
 @Component({
   selector: 'app-detalle-lugar',
-  imports: [CommonModule, HeaderComponent, FooterComponent, EnumFormatPipe, ArrayToStringPipe],
+  standalone: true,
+  imports: [
+    CommonModule,
+    HeaderComponent,
+    FooterComponent,
+    EnumFormatPipe,
+    ArrayToStringPipe,
+    ReservaFormComponent
+  ],
   templateUrl: './detalle-lugar.component.html',
-  styleUrl: './detalle-lugar.component.css'
+  styleUrls: ['./detalle-lugar.component.css']
 })
-export class DetalleLugarComponent {
+export class DetalleLugarComponent implements OnInit {
   lugar?: Lugar;
-  acordeonActivo: string = 'que-haras';
-  mostrarDetalleCompleto: boolean = false;
+  acordeonActivo = 'que-haras';
+  mostrarDetalleCompleto = false;
 
   constructor(
+    private router: Router,
     private route: ActivatedRoute,
     private lugaresService: LugaresService,
+    private reservaDataService: ReservaDataService
   ) {}
 
   ngOnInit(): void {
@@ -38,11 +52,16 @@ export class DetalleLugarComponent {
     });
   }
 
-  toggleAcordeon(seccion: string) {
-    if (this.acordeonActivo === seccion) {
-      this.acordeonActivo = '';
-    } else {
-      this.acordeonActivo = seccion;
+  toggleAcordeon(seccion: string): void {
+    this.acordeonActivo = this.acordeonActivo === seccion ? '' : seccion;
+  }
+
+  // Recibe datos del formulario hijo y los guarda
+  recibirDatos(datos: { fechaReserva: string; cantidadAdultos: number; cantidadNinos: number }) {
+    if (this.lugar) {
+      this.reservaDataService.lugarSeleccionado = this.lugar;
+      this.reservaDataService.reservaTemporal = datos;
+      this.router.navigate(['/reserva-pago']);
     }
   }
 }

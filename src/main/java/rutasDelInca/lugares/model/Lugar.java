@@ -1,5 +1,6 @@
 package rutasDelInca.lugares.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
@@ -45,7 +46,7 @@ public class Lugar {
 
     @NotNull(message = "La duración del tour es obligatorio")
     @Min(value = 1, message = "La duración debe ser al menos 1 hora")
-    @Column(nullable = false)
+    @Column(name = "duracion_tour", nullable = false)
     private Integer duracionTour;
 
     @ElementCollection
@@ -73,18 +74,15 @@ public class Lugar {
     @ElementCollection
     @CollectionTable(name = "rutas_del_inca_permitido", joinColumns = @JoinColumn(name = "lugar_id"))
     @Column(name = "item", nullable = false, length = 1000)
-    @Size(min = 1, message = "Debes agregar al menos un item permitido")
     private List<String> permitido = new ArrayList<>();
     @ElementCollection
     @CollectionTable(name = "rutas_del_inca_no_permitido", joinColumns = @JoinColumn(name = "lugar_id"))
     @Column(name = "item", nullable = false, length = 300)
-    @Size(min = 1, message = "Debes agregar al menos un elemento en 'No permitido'")
     private List<String> noPermitido = new ArrayList<>();
 
     @ElementCollection
     @CollectionTable(name = "rutas_del_inca_no_apto_para", joinColumns = @JoinColumn(name = "lugar_id"))
     @Column(name = "restriccion", nullable = false, length = 500)
-    @Size(min = 1, message = "Debes agregar al menos una restricción")
     private List<String> noAptoPara = new ArrayList<>();
 
     @ElementCollection
@@ -97,6 +95,25 @@ public class Lugar {
     @Size(max = 500, message = "El link de dirección no puede exceder 500 caracteres")
     @Column(name = "link_direccion", nullable = false, length = 500)
     private String linkDireccion;
+
+    @NotNull
+    @Column(name = "control_cupos", nullable = false)
+    private boolean controlCupos;
+
+    @NotNull(message = "El stock de adultos es obligatorio")
+    @Min(value = 0, message = "El stock de adultos no puede ser negativo")
+    @Column(name = "stock_adulto", nullable = false)
+    private Integer stockAdulto;
+
+    @NotNull(message = "El stock de niños es obligatorio")
+    @Min(value = 0, message = "El stock de niños no puede ser negativo")
+    @Column(name = "stock_nino", nullable = false)
+    private Integer stockNino;
+
+    @OneToMany(mappedBy = "lugar", fetch = FetchType.LAZY ,cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Reserva> reservas = new ArrayList<>();
+
 
     public Lugar() {
     }
@@ -117,6 +134,38 @@ public class Lugar {
         this.nombre = nombre;
     }
 
+    public Set<ActividadesLugar> getActividadesLugar() {
+        return actividadesLugar;
+    }
+
+    public void setActividadesLugar(Set<ActividadesLugar> actividadesLugar) {
+        this.actividadesLugar = actividadesLugar;
+    }
+
+    public Integer getStockAdulto() {
+        return stockAdulto;
+    }
+
+    public void setStockAdulto(Integer stockAdulto) {
+        this.stockAdulto = stockAdulto;
+    }
+
+    public Integer getStockNino() {
+        return stockNino;
+    }
+
+    public void setStockNino(Integer stockNino) {
+        this.stockNino = stockNino;
+    }
+
+    public List<Reserva> getReservas() {
+        return reservas;
+    }
+
+    public void setReservas(List<Reserva> reservas) {
+        this.reservas = reservas;
+    }
+
     public String getDescripcion() {
         return descripcion;
     }
@@ -131,14 +180,6 @@ public class Lugar {
 
     public void setCategoriaLugar(Set<CategoriaLugar> categoriaLugar) {
         this.categoriaLugar = categoriaLugar;
-    }
-
-    public Set<ActividadesLugar> getactividadesLugar() {
-        return actividadesLugar;
-    }
-
-    public void setactividadesLugar(Set<ActividadesLugar> actividadesLugar) {
-        this.actividadesLugar = actividadesLugar;
     }
 
     public Double getPrecio() {
@@ -227,5 +268,13 @@ public class Lugar {
 
     public void setLinkDireccion(String linkDireccion) {
         this.linkDireccion = linkDireccion;
+    }
+
+    public boolean isControlCupos() {
+        return controlCupos;
+    }
+
+    public void setControlCupos(boolean controlCupos) {
+        this.controlCupos = controlCupos;
     }
 }

@@ -63,7 +63,7 @@ public class UsuarioRestAdminController {
     public ResponseEntity<?> crearUsuario(@Valid @RequestBody Usuario usuario) {
         Map<String, Object> errors = new HashMap<>();
 
-        usuario.setId_usuario(null);
+        usuario.setIdUsuario(null);
 
         if (usuario.getRoles() == null || usuario.getRoles().isEmpty()) {
             errors.put("roles", "Seleccione al menos un rol.");

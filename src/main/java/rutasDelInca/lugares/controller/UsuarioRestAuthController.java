@@ -75,6 +75,7 @@ public class UsuarioRestAuthController {
             Usuario usuarioGuardado = usuarioService.registrarUsuario(usuario);
 
             response.put("mensaje", "Usuario registrado exitosamente");
+            response.put("idUsuario", usuario.getIdUsuario());
             response.put("username", usuarioGuardado.getUsername());
             response.put("email", usuarioGuardado.getEmail());
             response.put("status", "OK");
@@ -109,6 +110,7 @@ public class UsuarioRestAuthController {
             Usuario usuario = usuarioService.buscarPorUsername(username);
 
             Map<String, Object> response = new HashMap<>();
+            response.put("idUsuario", usuario.getIdUsuario());
             response.put("token", token);
             response.put("username", username);
             response.put("email", usuario.getEmail());
@@ -139,6 +141,7 @@ public class UsuarioRestAuthController {
 
                 Map<String, Object> response = new HashMap<>();
                 response.put("authenticated", true);
+                response.put("idUsuario", usuario.getIdUsuario());
                 response.put("username", username);
                 response.put("email", usuario.getEmail());
                 response.put("nombre", usuario.getNombre());

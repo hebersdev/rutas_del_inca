@@ -9,11 +9,13 @@ import { ConsultaUsuarioComponent } from './features/admin/components/consulta-u
 import { DetalleLugarComponent } from './public/pages/detalle-lugar/detalle-lugar.component';
 import { AdminGuard } from './features/auth/admin.guard';
 import { LoginComponent } from './features/auth/login/login.component';
+import { ReservaPagoComponent } from './shared/reserva-pago/reserva-pago.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
   { path: 'lugares/:id', component: DetalleLugarComponent },
+  { path: 'reserva-pago', component: ReservaPagoComponent},
 
   { 
     path: 'administracion', 

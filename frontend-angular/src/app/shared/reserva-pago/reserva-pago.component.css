@@ -1,0 +1,89 @@
+.container-pago {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.formulario-pago, .pago-metodos {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.lado-izquierdo {
+  flex: 2;
+}
+
+.lado-derecho.resumen {
+  flex: 1;
+  background: #f7f7f7;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.persona-box {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.procesando-pago {
+  text-align: center;
+  padding: 2rem;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 2s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.estado-pagado {
+  color: green;
+  font-weight: bold;
+}
+
+.estado-pendiente {
+  color: orange;
+  font-weight: bold;
+}
+
+.icono-exito, .icono-pendiente {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.fila {
+  display: flex;
+  gap: 1rem;
+}
+
+.fila > div {
+  flex: 1;
+}
+
+.metodo-simulado {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
