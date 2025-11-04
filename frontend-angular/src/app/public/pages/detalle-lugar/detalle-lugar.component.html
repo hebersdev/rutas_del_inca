@@ -47,8 +47,10 @@
                 <dd>{{ lugar.idiomasTour | arrayToString | enumFormat }} </dd>
               </div>
             </div>
-            <app-reserva-form (reservaDatos)="recibirDatos($event)"></app-reserva-form>
-          </dl>
+<app-reserva-form 
+    [lugarId]="lugar.id_lugar"
+    (reservaDatos)="recibirDatos($event)">
+</app-reserva-form>          </dl>
         </section>
 
         <div class="secciones-contenedor">

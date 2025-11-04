@@ -10,7 +10,7 @@ import { HeaderComponent } from '../../../shared/header/header.component';
 import { FooterComponent } from '../../../shared/footer/footer.component';
 import { EnumFormatPipe } from '../../../shared/pipes/enum-format.pipe';
 import { ArrayToStringPipe } from '../../../shared/pipes/array-to-string.pipe';
-import { ReservaFormComponent } from '../../../shared/reserva-form/reserva-form.component';
+import { ReservaFormComponent } from '../../../features/reserva-form/reserva-form.component';
 
 @Component({
   selector: 'app-detalle-lugar',
@@ -47,7 +47,11 @@ export class DetalleLugarComponent implements OnInit {
 
   cargarLugar(id: number): void {
     this.lugaresService.obtenerLugarPorId(id).subscribe({
-      next: (data) => (this.lugar = data),
+      next: (data) => {
+        this.lugar = data;
+        console.log('Lugar cargado en detalle:', data);
+        console.log('ID del lugar:', data.id_lugar);  
+      },
       error: (err) => console.error('Error al cargar detalle del lugar', err),
     });
   }
@@ -56,11 +60,19 @@ export class DetalleLugarComponent implements OnInit {
     this.acordeonActivo = this.acordeonActivo === seccion ? '' : seccion;
   }
 
-  // Recibe datos del formulario hijo y los guarda
-  recibirDatos(datos: { fechaReserva: string; cantidadAdultos: number; cantidadNinos: number }) {
+  recibirDatos(datos: { 
+    fechaReserva: string; 
+    cantidadAdultos: number; 
+    cantidadNinos: number;
+    idiomaTour: string;
+  }) {
+    console.log('Datos recibidos del formulario:', datos);
     if (this.lugar) {
       this.reservaDataService.lugarSeleccionado = this.lugar;
-      this.reservaDataService.reservaTemporal = datos;
+      this.reservaDataService.reservaTemporal = {
+        ...datos,
+        idiomaTour: datos.idiomaTour
+      };
       this.router.navigate(['/reserva-pago']);
     }
   }

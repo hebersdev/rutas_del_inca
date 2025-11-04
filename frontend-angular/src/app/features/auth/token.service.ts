@@ -20,14 +20,12 @@ export class TokenService {
     localStorage.removeItem(this.TOKEN_KEY);
   }
 
-  // Verifica si hay sesión activa
   isLoggedIn(): boolean {
     const token = this.getToken();
     if (!token) return false;
     return !this.isTokenExpired(token);
   }
 
-  // Verifica si el token expiró
   private isTokenExpired(token: string): boolean {
     try {
       const decoded: any = jwtDecode(token);

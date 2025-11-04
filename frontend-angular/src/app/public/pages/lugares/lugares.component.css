@@ -26,7 +26,7 @@
 }
 
 .hero-title {
-  max-width: 700px;
+  max-width: 650px;
   line-height: 1.1;
   font-weight: 900;
   font-size: 3rem;
@@ -87,7 +87,7 @@
 
 .categoria-buttons button.active {
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 650;
   border-radius: 15px 15px 0 0;
   background-color: var(--bg-color);
 }
@@ -206,7 +206,7 @@
 
 .precio-cifra {
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 650;
   color: var(--text-color);
 }
 

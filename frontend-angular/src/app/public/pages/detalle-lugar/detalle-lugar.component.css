@@ -329,7 +329,6 @@ app-reserva-form {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  background: #ffffff0a;
   border: 1px solid var(--border-color);
   border-radius: 0.6rem;
   padding: 1rem;

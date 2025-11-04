@@ -73,13 +73,11 @@ export class LoginComponent {
         this.mensaje = 'Login exitoso';
         this.loading = false;
         
-        // Guardar token y datos de usuario
         if (res.token) {
           localStorage.setItem('token', res.token);
           localStorage.setItem('user', JSON.stringify(res));
         }
 
-        // REDIRIGIR SEGÚN ROL
         this.redirigirSegunRol();
       },
       error: (err) => {
@@ -99,15 +97,14 @@ export class LoginComponent {
     }
   }
 
-  // VALIDACIÓN DE CAMPOS
   get formularioValido(): boolean {
     if (this.modo === 'login') {
       return !!this.usuario.username && !!this.usuario.password;
     } else {
       return !!this.usuario.username && 
-             !!this.usuario.password && 
-             !!this.usuario.email && 
-             !!this.usuario.nombre;
+            !!this.usuario.password && 
+            !!this.usuario.email && 
+            !!this.usuario.nombre;
     }
   }
 }

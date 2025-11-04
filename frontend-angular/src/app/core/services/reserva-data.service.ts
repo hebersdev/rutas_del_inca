@@ -7,7 +7,7 @@ import { Lugar } from '../../models/lugar';
 export class ReservaDataService {
 
   lugarSeleccionado: Lugar | null = null;
-  reservaTemporal: { fechaReserva: string; cantidadAdultos: number; cantidadNinos: number } | null = null;
+  reservaTemporal: { fechaReserva: string; idiomaTour : string; cantidadAdultos: number; cantidadNinos: number } | null = null;
 
   constructor() { }
 

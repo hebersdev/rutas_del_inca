@@ -21,6 +21,13 @@ public class Reserva {
     @JoinColumn(name = "id_lugar")
     private Lugar lugar;
 
+    @Column(name = "nombre_lugar", nullable = true, length = 255)
+    private String nombreLugar;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "idioma_tour", nullable = false, length = 50)
+    private IdiomaTour idiomaTour;
+
     @Column(name = "cantidad_adultos", nullable = false)
     private int cantidadAdultos;
 
@@ -43,7 +50,6 @@ public class Reserva {
     @Column(name = "codigo_transaccion", length = 500)
     private String codigoTransaccion;
 
-    // Los getters y setters permanecen igual...
     public Reserva() {
     }
 
@@ -69,6 +75,22 @@ public class Reserva {
 
     public void setLugar(Lugar lugar) {
         this.lugar = lugar;
+    }
+
+    public String getNombreLugar() {
+        return nombreLugar;
+    }
+
+    public void setNombreLugar(String nombreLugar) {
+        this.nombreLugar = nombreLugar;
+    }
+
+    public IdiomaTour getIdiomaTour() {
+        return idiomaTour;
+    }
+
+    public void setIdiomaTour(IdiomaTour idiomaTour) {
+        this.idiomaTour = idiomaTour;
     }
 
     public int getCantidadAdultos() {

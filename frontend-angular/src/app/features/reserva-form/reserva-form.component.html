@@ -1,0 +1,68 @@
+<div class="reserva-form">
+  <span class="reserva-titulo">Selecciona la fecha, participantes y el idioma</span>
+
+  <div class="reserva-contenido">
+    <div class="box-input fecha-container">
+      <i class="fas fa-calendar-alt icono"></i>
+      <p-calendar
+    [(ngModel)]="fechaReserva"
+    [minDate]="minDate"
+    [locale]="es"
+    dateFormat="dd M yy"
+    placeholder="Seleccionar fecha"
+    inputId="fecha"
+    styleClass="calendar-custom"
+    required>
+</p-calendar>
+    </div>
+
+    <div class="box-input participantes" (click)="toggleSelector()">
+      <i class="fas fa-user-friends icono"></i>
+      <span class="texto-participantes">{{ textoParticipantes() }}</span>
+      <div class="selector-participantes" *ngIf="mostrarSelector">
+        <div class="item">
+          <div class="info">
+            <span class="titulo">Adultos</span>
+            <span class="sub">(Edad 18-90)</span>
+          </div>
+          <div class="controls">
+            <button type="button" (click)="disminuirAdultos($event)">-</button>
+            <span>{{ cantidadAdultos }}</span>
+            <button type="button" (click)="aumentarAdultos($event)">+</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="info">
+            <span class="titulo">Niños</span>
+            <span class="sub">(Edad 5-17)</span>
+          </div>
+          <div class="controls">
+            <button type="button" (click)="disminuirNinos($event)">-</button>
+            <span>{{ cantidadNinos }}</span>
+            <button type="button" (click)="aumentarNinos($event)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box-input idioma-container">
+      <i class="fas fa-globe icono"></i>
+      <p-dropdown 
+        [options]="idiomas" 
+        [(ngModel)]="idiomaSeleccionado"
+        placeholder="Selecciona un idioma"
+        [showClear]="false"
+        optionLabel="label"
+        optionValue="value"
+        styleClass="dropdown-custom"
+        required>
+      </p-dropdown>
+    </div>
+
+    <button pButton type="button" (click)="enviarReserva()" class="reservar-btn">
+      <i class="fa-solid fa-briefcase"></i>
+      Reservar lugar
+    </button>
+  </div>
+</div>

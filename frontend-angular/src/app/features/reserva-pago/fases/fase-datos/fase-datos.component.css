@@ -1,0 +1,270 @@
+.fase-datos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  max-width: 1150px;
+  font-family: "Poppins", sans-serif;
+  flex-direction: row;
+}
+
+.lado-izquierdo {
+  flex: 1;
+}
+
+.lado-izquierdo h2 {
+  font-size: 1.3rem;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  font-weight: 600;
+  position: relative;
+}
+.subtitulo {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--button-registrar-bg);
+  margin-bottom: 40px;
+  font-weight: 600;
+  font-family: 'Manrope', sans-serif;
+}
+
+.lado-izquierdo h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #fa7e31;
+  margin-top: 6px;
+  border-radius: 3px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  color: var(--bg-color);
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+input,
+::ng-deep .p-calendar .p-inputtext {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 0.9rem;
+  color: #333;
+  transition: none !important;
+}
+
+.p-iftalabel {
+  margin: 0.6rem 0;
+  position: relative !important;
+  width: 100%;
+  display: block;
+}
+
+.p-iftalabel label {
+  position: absolute !important;
+  font-size: 0.75rem !important;
+  background-color: var(--bg-color) !important;
+  padding: 0 0.25rem !important;
+  color: #555 !important;
+  transform: none !important;
+  transition: none !important;
+  pointer-events: none !important;
+}
+
+.p-iftalabel input {
+  font-weight: 650;
+  transition: none !important;
+}
+
+.p-iftalabel:hover,
+.p-iftalabel:focus {
+  border: transparent;
+}
+
+input:focus,
+::ng-deep .p-calendar .p-inputtext:enabled:focus {
+  border-color: #dcdcdc !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+button {
+  width: 100%;
+  padding: 0.9rem;
+  background: #fa7e31;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 1.3rem;
+  transition: none !important;
+}
+
+button:hover,
+button:focus {
+  background: var(--button-limpiar-bg) !important;
+  color: #fff !important;
+  border: none !important;
+  outline: none;
+}
+
+.acompanante {
+  border-left: 3px solid #fa7e31;
+  padding-left: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.lado-derecho {
+  flex: 0.9;
+  min-width: 340px;
+  order: 2;
+
+}
+
+.tarjeta-lugar {
+  background: var(--bg-color);
+  border-radius: 16px;
+  overflow: hidden;
+    transition: none !important;
+}
+
+.imagen-container {
+  position: relative;
+}
+
+.imagen-lugar {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.etiqueta-precio {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: #fa7e31;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+
+.etiqueta-precio span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.contenido-lugar {
+  padding: 1.4rem 1.5rem 1.8rem;
+}
+
+.contenido-lugar h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.ubicacion {
+  color: #fa7e31;
+  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.descripcion {
+  color: var(--text-color);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.detalle-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--input-bg);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.detalle-total strong {
+  color: #fa7e31;
+  font-size: 1rem;
+}
+
+::ng-deep .p-inputtext,
+::ng-deep .p-iftalabel input,
+::ng-deep .p-iftalabel .p-inputtext {
+  border: 1px solid var(--border-color) !important;
+  background: var(--input-bg) !important;
+  box-shadow: none !important;
+  transition: none !important;
+  outline: none !important;
+  color: var(--text-color) !important;
+}
+
+::ng-deep .p-inputtext:focus,
+::ng-deep .p-iftalabel input:focus,
+::ng-deep .p-iftalabel .p-inputtext:focus {
+  border: 1px solid var(--border-color) !important;
+  background: var(--input-bg) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+::ng-deep .p-inputtext:hover,
+::ng-deep .p-iftalabel input:hover,
+::ng-deep .p-iftalabel .p-inputtext:hover {
+  border: 1px solid var(--border-color) !important;
+  background: var(--input-bg) !important;
+  box-shadow: none !important;
+}
+
+::ng-deep * {
+  transition: none !important;
+  animation: none !important;
+}
+
+
+.p-iftalabel label {
+  font-size: 0.75rem !important;
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  transform: none !important;
+  transition: none !important;
+  pointer-events: none !important;
+  font-weight: 650;
+}
+
+.p-iftalabel input {
+  font-weight: 600;
+  transition: none !important;
+}
+
+.p-iftalabel:hover,
+.p-iftalabel:focus {
+  border: transparent;
+}
+    

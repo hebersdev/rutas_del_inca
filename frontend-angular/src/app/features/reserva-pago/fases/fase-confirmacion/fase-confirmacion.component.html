@@ -1,0 +1,32 @@
+<div class="confirmacion-container">
+  <div class="confirmacion-card">
+    <div *ngIf="exito; else pendiente" class="estado-exito">
+      <div class="icono-exito">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2 class="titulo-exito">¡Reserva Confirmada!</h2>
+      <p class="mensaje-exito">Tu pago ha sido procesado exitosamente y tu reserva está confirmada.</p>
+      <div class="acciones">
+        <button class="btn-primario" (click)="volverInicio.emit()">
+          Volver al Inicio
+        </button>
+      </div>
+    </div>
+
+    <ng-template #pendiente>
+      <div class="estado-pendiente">
+        <div class="icono-pendiente">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h2 class="titulo-pendiente">Pago en Proceso</h2>
+        <p class="mensaje-pendiente">Tu reserva ha sido creada y estamos procesando tu pago. Recibirás una confirmación por correo electrónico shortly.</p>
+        <div class="acciones">
+          <button class="btn-secundario" (click)="volverInicio.emit()">
+            <i class="fas fa-arrow-left"></i>
+            Continuar Explorando
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>

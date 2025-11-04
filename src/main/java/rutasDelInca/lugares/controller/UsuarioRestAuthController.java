@@ -130,7 +130,6 @@ public class UsuarioRestAuthController {
         }
     }
 
-    // ENDPOINT PARA VERIFICAR TOKEN
     @GetMapping("/verify")
     public ResponseEntity<?> verifyToken() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

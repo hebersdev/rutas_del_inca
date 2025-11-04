@@ -1,0 +1,119 @@
+<section class="contenedor-pago">
+  <header class="cabecera-pago">
+    <h2>Selecciona un método de pago</h2>
+    <p class="subtitulo">
+      <i class="fa-solid fa-lock"></i> Los pagos son seguros y están encriptados
+    </p>
+  </header>
+
+  <div
+    *ngFor="let metodo of metodosPago"
+    class="metodo"
+    [class.activo]="esActivo(metodo.id)">
+    <div 
+      class="encabezado"
+      (click)="seleccionarMetodo(metodo.id)"
+      tabindex="0"
+      role="button"
+      [attr.aria-pressed]="esActivo(metodo.id)">
+
+      <span class="nombre">{{ metodo.nombre }}</span>
+      
+      <div *ngIf="esIcono(metodo.imagen)" 
+           [innerHTML]="metodo.imagen" 
+           class="icono-metodo">
+      </div>
+      <img *ngIf="!esIcono(metodo.imagen)" 
+          [src]="metodo.imagen" 
+          [alt]="metodo.nombre" 
+          class="logo-metodo" />
+    </div>
+
+    <div class="contenido" *ngIf="esActivo(metodo.id)">
+      <p class="descripcion">
+        {{ metodo.descripcion }}
+      </p>
+      <div *ngIf="metodo.id === 'tarjeta-credito-debito'" class="formulario-tarjeta">
+        <div class="campo">
+          <label for="numeroTarjeta">Número de tarjeta</label>
+          <div class="input-contenedor">
+            <input 
+              type="text" 
+              id="numeroTarjeta"
+              [(ngModel)]="datosTarjeta.numero"
+              placeholder="1234 5678 9012 3456"
+              maxlength="19"
+              (input)="formatearNumeroTarjeta($event)"
+              class="input-tarjeta">
+            <div class="imagen-tarjeta" *ngIf="tipoTarjeta && obtenerImagenTarjeta()">
+              <img [src]="obtenerImagenTarjeta()" [alt]="obtenerNombreTarjeta()" class="logo-tarjeta">
+            </div>
+          </div>
+          <div class="tarjetas-aceptadas">
+            <div class="lista-tarjetas">
+              <img src="/assets/imagenes/metodos-pago/tarjetaVisa.svg" alt="Visa" class="tarjeta-icono">
+              <img src="/assets/imagenes/metodos-pago/tarjetaMastercard.svg" alt="Mastercard" class="tarjeta-icono">
+              <img src="/assets/imagenes/metodos-pago/tarjetaAmerican.svg " alt="American Express" class="tarjeta-icono">
+              <img src="/assets/imagenes/metodos-pago/tarjetaDiners.svg" alt="Diners Club" class="tarjeta-icono">
+            </div>
+          </div>
+        </div>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="fechaExpiracion">Fecha de expiración</label>
+            <input 
+              type="text" 
+              id="fechaExpiracion"
+              [(ngModel)]="datosTarjeta.fechaExpiracion"
+              placeholder="MM/AA"
+              maxlength="5"
+              (input)="formatearFechaExpiracion($event)"
+              class="input-tarjeta">
+          </div>
+
+          <div class="campo">
+            <label for="cvv">CVV</label>
+            <input 
+              type="password" 
+              id="cvv"
+              [(ngModel)]="datosTarjeta.cvv"
+              placeholder="123"
+              maxlength="4"
+              class="input-tarjeta">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nombreTitular">Nombre del titular</label>
+          <input 
+            type="text" 
+            id="nombreTitular"
+            [(ngModel)]="datosTarjeta.nombreTitular"
+            placeholder="Como aparece en la tarjeta"
+            class="input-tarjeta">
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn-pagar"
+        (click)="pagarConMetodo(metodo.id)"
+        [disabled]="cargando || !validarFormulario(metodo.id)"
+      >
+        <div class="contenedor-boton">
+          <span class="texto-boton">{{ obtenerTextoBoton(metodo) }}</span>
+          
+          <div *ngIf="mostrarIconoBoton(metodo)" 
+               [innerHTML]="metodo.imagen" 
+               class="icono-boton">
+          </div>
+          <img *ngIf="mostrarLogoBoton(metodo)" 
+               [src]="metodo.imagen" 
+               [alt]="metodo.nombre" 
+               class="logo-boton" />
+        </div>
+      </button>
+    </div>
+  </div>
+</section>

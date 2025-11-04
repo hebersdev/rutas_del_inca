@@ -22,7 +22,9 @@
     box-sizing: border-box;
     font-family: 'Manrope', sans-serif;
 }
-
+body {
+  background-color: var(--bg-color);
+}
 
 .light-theme {
   --bg-color: #FFFFFF;

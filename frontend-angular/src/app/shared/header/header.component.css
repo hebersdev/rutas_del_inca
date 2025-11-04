@@ -242,7 +242,7 @@
 .title-submenu {
   display: block;
   text-align: center;
-  font-weight: 700;
+  font-weight: 65;
   font-size: 0.9rem;
   color: var(--text-color);
   margin-bottom: 1rem;

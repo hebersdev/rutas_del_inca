@@ -1,0 +1,304 @@
+.reserva-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reserva-titulo {
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+
+.reserva-contenido {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.box-input {
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 0 0.5rem;
+  background-color: var(--bg-color);
+  transition: all 0.2s ease;
+  position: relative;
+  width: 100%;
+  min-width: 180px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.fecha-container ::ng-deep .calendar-custom {
+  width: 100%;
+  border: none;
+}
+
+.fecha-container ::ng-deep .calendar-custom .p-inputtext {
+  border: none;
+  background: transparent;
+  width: 100%;
+  box-shadow: none;
+  padding: 0;
+  font-weight: 650;
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.fecha-container ::ng-deep .calendar-custom .p-datepicker-trigger {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer; 
+}
+
+.participantes {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.texto-participantes {
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.idioma-container {
+  color: var(--text-color);
+}
+
+.idioma-container ::ng-deep .dropdown-custom {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+.idioma-container ::ng-deep .dropdown-custom .p-dropdown-label {
+  padding: 0;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+.idioma-container ::ng-deep .dropdown-custom .p-select-label {
+  color: var(--text-color);
+  padding: 0;
+}
+
+.idioma-container ::ng-deep .p-select-list-container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.idioma-container ::ng-deep .p-select-option {
+  color: var(--label-secondary);
+  font-weight: 600;
+}
+
+.idioma-container ::ng-deep .p-select-option.p-select-option-selected.p-focus {
+  background-color: transparent;
+  color: var(--label-secondary);
+}
+
+.idioma-container ::ng-deep .p-select-overlay {
+  border: 1px solid var(--border-color);
+  margin-top: 0.68rem; 
+}
+
+.idioma-container ::ng-deep .p-select-list-container {
+  border-radius: 5px;
+}
+
+.reservar-btn {
+  height: 48px;
+  border: none;
+  color: #fff;
+  border-radius: 5rem;
+  background-color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 650;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  min-width: 160px;
+}
+
+.reservar-btn:hover {
+  color: #fff;
+  border: none;
+  background-color: var(--button-limpiar-bg) !important;
+}
+
+.selector-participantes {
+  position: absolute;
+  top: 115%;
+  left: 0;
+  width: 300px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.8rem;
+  z-index: 15;
+  animation: fadeIn 0.15s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 1025px) {
+  .reserva-contenido {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+  
+  .box-input {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .reservar-btn {
+    min-width: 160px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .reserva-contenido {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .box-input {
+    flex: 1;
+    min-width: 160px;
+  }
+  
+  .reservar-btn {
+    min-width: 140px;
+    flex: 1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .reserva-contenido {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+  
+  .reserva-titulo {
+    text-align: center;
+  }
+  
+  .box-input {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .reservar-btn {
+    width: 100%;
+    min-width: auto;
+    margin-top: 0.5rem;
+    order: 4;
+  }
+  
+  .selector-participantes {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.item:last-child {
+  margin-bottom: 0;
+}
+
+.info .sub {
+  font-size: 0.8rem;
+  color: var(--label-secondary);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controls button {
+  border: none;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 650;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls button:hover {
+  background-color: var(--button-limpiar-bg);
+}
+
+.controls span {
+  width: 20px;
+  text-align: center;
+}
+
+.input-contenedor {
+  position: relative;
+}
+
+.icono-tarjeta {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color);
+}
+
+.icono-tarjeta i {
+  font-size: 24px;
+}
+
+.nombre-tarjeta {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.fa-cc-visa { color: #1a1f71; }
+.fa-cc-mastercard { color: #eb001b; }
+.fa-cc-amex { color: #2e77bc; }
+.fa-cc-discover { color: #ff6000; }
+.fa-cc-diners-club { color: #0079be; }
+.fa-cc-jcb { color: #0f4d9c; }

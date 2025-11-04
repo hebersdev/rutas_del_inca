@@ -15,14 +15,14 @@ public class ReservaServiceImpl implements ReservaService {
 
     private final ReservaRepository reservaRepository;
     private final LugarRepository lugarRepository;
-    private final UsuarioRepository usuarioRepository; // ✅ Nuevo
+    private final UsuarioRepository usuarioRepository;
 
     public ReservaServiceImpl(ReservaRepository reservaRepository,
                               LugarRepository lugarRepository,
                               UsuarioRepository usuarioRepository) {
         this.reservaRepository = reservaRepository;
         this.lugarRepository = lugarRepository;
-        this.usuarioRepository = usuarioRepository; // ✅ Nuevo
+        this.usuarioRepository = usuarioRepository; 
     }
 
     @Override
@@ -38,12 +38,10 @@ public class ReservaServiceImpl implements ReservaService {
                 throw new RuntimeException("Fecha de reserva inválida");
             }
 
-            // Validar usuario
             Usuario usuario = usuarioRepository.findById(reserva.getUsuario().getIdUsuario())
                     .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
             reserva.setUsuario(usuario);
 
-            // Validar stock si controlCupos está activo
             if (lugar.isControlCupos()) {
                 if (reserva.getCantidadAdultos() > lugar.getStockAdulto() ||
                         reserva.getCantidadNinos() > lugar.getStockNino()) {
@@ -51,7 +49,6 @@ public class ReservaServiceImpl implements ReservaService {
                 }
             }
 
-            // Calcular total
             double total = (reserva.getCantidadAdultos() + reserva.getCantidadNinos()) * lugar.getPrecio();
             reserva.setTotal(total);
 

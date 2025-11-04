@@ -176,11 +176,10 @@ export class RegistroLugarComponent implements OnInit {
     };
 
     if (this.isEditMode && this.lugarId) {
-      // Para actualizar, necesitamos convertir a Lugar (agregar id_lugar)
       const lugarActualizado: Lugar = {
         id_lugar: this.lugarId,
         ...lugarData,
-        noPermitido: formValue.noPermitido || [] // Agregar noPermitido que falta en CreateLugarRequest
+        noPermitido: formValue.noPermitido || [] 
       };
       
       this.lugaresService.actualizarLugar(this.lugarId, lugarActualizado).subscribe({
@@ -268,7 +267,6 @@ export class RegistroLugarComponent implements OnInit {
       stockNino: 0
     });
     
-    // Limpiar todos los arrays
     ['categoriaLugar', 'actividadesLugar', 'idiomasTour', 'actividadesProgramadas', 
      'permitido', 'noPermitido', 'noAptoPara', 'incluye'].forEach(arrayName => {
       (this.lugarForm.get(arrayName) as FormArray).clear();

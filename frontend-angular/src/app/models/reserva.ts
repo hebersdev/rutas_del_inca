@@ -5,6 +5,7 @@ export interface Reserva {
   cantidadAdultos: number;
   cantidadNinos: number;
   fechaReserva: string;
+  idiomaTour : string;
   total?: number;
   estadoPago?: string;
   nombreCliente?: string;
