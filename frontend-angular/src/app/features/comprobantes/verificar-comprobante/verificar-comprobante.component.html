@@ -4,8 +4,7 @@
       <img [src]="'assets/logoRutasDelInca.webp'" class="imagen-logo" />
       <h2><i class="fas fa-qrcode"></i> Verificación de Comprobante</h2>
       <p>
-        Escanea el código QR o ingrésalo manualmente para verificar la validez
-        del comprobante.
+        Escanea el código QR o ingrésalo manualmente para verificar y validar boletos.
       </p>
     </div>
 
@@ -104,44 +103,33 @@
         </div>
         <div class="tarjeta-cuerpo">
           <div
-            *ngIf="resultadoVerificacion.valido && resultadoVerificacion.boleto"
+            *ngIf="resultadoVerificacion.boleto"
             class="detalle-boleto"
           >
             <div class="fila-detalle">
               <div>
-                <p>
-                  <strong>Código:</strong>
-                  {{ resultadoVerificacion.boleto.codigoTransaccion }}
-                </p>
-                <p>
-                  <strong>Lugar:</strong>
-                  {{ resultadoVerificacion.boleto.nombreLugar }}
-                </p>
-                <p>
-                  <strong>Fecha:</strong>
-                  {{ formatearFecha(resultadoVerificacion.boleto.fechaBoleto) }}
-                </p>
-                <p>
-                  <strong>Adultos:</strong>
-                  {{ resultadoVerificacion.boleto.cantidadAdultos }}
-                </p>
-                <p>
-                  <strong>Niños:</strong>
-                  {{ resultadoVerificacion.boleto.cantidadNinos }}
-                </p>
-                <p>
-                  <strong>Total:</strong> S/
-                  {{ resultadoVerificacion.boleto.total.toFixed(2) }}
+                <p><strong>Código:</strong> {{ resultadoVerificacion.boleto.codigoTransaccion }}</p>
+                <p><strong>Lugar:</strong> {{ resultadoVerificacion.boleto.nombreLugar }}</p>
+                <p><strong>Fecha de visita:</strong> {{ formatearFecha(resultadoVerificacion.boleto.fechaBoleto) }}</p>
+                <p><strong>Estado:</strong> {{ obtenerTextoEstado(resultadoVerificacion.boleto.estadoBoleto) }}</p>
+                <p><strong>Adultos:</strong> {{ resultadoVerificacion.boleto.cantidadAdultos }}</p>
+                <p><strong>Niños:</strong> {{ resultadoVerificacion.boleto.cantidadNinos }}</p>
+                <p><strong>Total:</strong> S/ {{ resultadoVerificacion.boleto.total?.toFixed(2) }}</p>
+                <p *ngIf="resultadoVerificacion.boleto.fechaUso">
+                  <strong>Fecha de uso:</strong> {{ formatearFecha(resultadoVerificacion.boleto.fechaUso) }}
                 </p>
               </div>
             </div>
+          </div>
+          <div *ngIf="!resultadoVerificacion.valido" class="mensaje-error">
+            <i class="fas fa-exclamation-triangle"></i> {{ resultadoVerificacion.mensaje }}
           </div>
         </div>
       </div>
 
       <div class="seccion-central">
         <button class="accion accion--contorno" (click)="activarScanner()">
-          <i class="fas fa-qrcode"></i> Escanear Otro
+          <i class="fas fa-qrcode"></i> Verificar Otro
         </button>
       </div>
     </div>

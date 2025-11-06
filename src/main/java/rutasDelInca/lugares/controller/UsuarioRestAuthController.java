@@ -53,17 +53,14 @@ public class UsuarioRestAuthController {
                 return ResponseEntity.badRequest().body(Map.of("error", "El email es requerido"));
             }
 
-            // Verificar si username ya existe
             if (usuarioService.existeUsername(usuario.getUsername())) {
                 return ResponseEntity.badRequest().body(Map.of("error", "El nombre de usuario ya está en uso"));
             }
 
-            // Verificar si email ya existe
             if (usuarioService.existeEmail(usuario.getEmail())) {
                 return ResponseEntity.badRequest().body(Map.of("error", "El correo electrónico ya está registrado"));
             }
 
-            // Asignar rol por defecto si no tiene roles
             if (usuario.getRoles() == null || usuario.getRoles().isEmpty()) {
                 roleService.listarRoles().stream()
                         .filter(r -> "ROLE_USUARIO".equals(r.getName().name()))
@@ -71,7 +68,6 @@ public class UsuarioRestAuthController {
                         .ifPresent(rol -> usuario.getRoles().add(rol));
             }
 
-            // Guardar usuario
             Usuario usuarioGuardado = usuarioService.registrarUsuario(usuario);
 
             response.put("mensaje", "Usuario registrado exitosamente");

@@ -69,12 +69,10 @@ export class RegistroUsuarioComponent {
       this.cargando = true;
       const usuario: Usuario = this.usuarioForm.value;
 
-      // ✅ CORRECCIÓN: Limpiar los roles - quitar propiedad 'authority'
       if (usuario.roles && usuario.roles.length > 0) {
         usuario.roles = usuario.roles.map(role => ({
           id: role.id,
           name: role.name
-          // ❌ NO incluir 'authority' que viene del backend
         }));
       }
 
@@ -85,25 +83,19 @@ export class RegistroUsuarioComponent {
         next: (response) => {
           console.log('✅ Respuesta del servidor:', response);
           
-          // ✅ CORREGIDO: Verificar si es una respuesta de error
           if (this.isErrorResponse(response)) {
             this.errores = response;
             console.log('❌ Errores en respuesta:', response);
             this.mostrarError('Error al registrar usuario');
           } else {
-            // ✅ ÉXITO: El usuario se creó correctamente
-            console.log('🎉 Usuario creado exitosamente:', response);
             this.mostrarExito('Usuario TRABAJADOR registrado correctamente');
             this.resetForm();
           }
           this.cargando = false;
         },
         error: (error) => {
-          console.error('💥 Error real:', error);
-          console.error('📨 Error response:', error.error);
-          console.error('🚨 Error status:', error.status);
+          console.error('Error', error);
           
-          // Mostrar errores específicos del backend
           if (error.error && typeof error.error === 'object') {
             this.errores = error.error;
             this.mostrarError('Errores en el formulario');
@@ -206,14 +198,11 @@ export class RegistroUsuarioComponent {
     return error.message || 'Error desconocido';
   }
 
-  // ✅ CORREGIDO: Función que identifica correctamente los errores
   private isErrorResponse(response: any): response is ErrorResponse {
-    // Si la respuesta tiene 'idUsuario' o 'username', es exitosa (usuario creado)
     if (response && (response.idUsuario || response.username)) {
-      return false; // NO es error
+      return false; 
     }
     
-    // Si tiene propiedades típicas de error, es un ErrorResponse
     return response && (
       response.message !== undefined || 
       response.errors !== undefined ||

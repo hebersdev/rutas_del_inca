@@ -86,11 +86,9 @@ public class UsuarioRestAdminController {
                 return ResponseEntity.badRequest().body(errors);
             }
 
-            // ✅ SOLUCIÓN: Reemplazar los roles recibidos por roles gestionados de la BD
             if (usuario.getRoles() != null && !usuario.getRoles().isEmpty()) {
                 Set<UserRole> managedRoles = new HashSet<>();
                 for (UserRole role : usuario.getRoles()) {
-                    // Buscar el rol persistido en la BD por su nombre
                     UserRole managedRole = roleService.obtenerRolPorNombre(role.getName())
                             .orElseThrow(() -> new RuntimeException("Rol no encontrado: " + role.getName()));
                     managedRoles.add(managedRole);
@@ -140,7 +138,6 @@ public class UsuarioRestAdminController {
                 usuarioExistente.setPassword(usuarioRequest.getPassword());
             }
 
-            // ✅ SOLUCIÓN: Actualizar también los roles con entidades gestionadas
             if (usuarioRequest.getRoles() != null && !usuarioRequest.getRoles().isEmpty()) {
                 Set<UserRole> managedRoles = new HashSet<>();
                 for (UserRole role : usuarioRequest.getRoles()) {

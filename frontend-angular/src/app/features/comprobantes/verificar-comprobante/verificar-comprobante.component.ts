@@ -52,23 +52,52 @@ export class VerificarComprobanteComponent {
   }
 
   verificarComprobante(codigo: string) {
-    this.cargando = true;
-    this.error = '';
-    this.resultadoVerificacion = null;
+  this.cargando = true;
+  this.error = '';
+  this.resultadoVerificacion = null;
 
-    this.http.get(`http://localhost:8080/comprobantes/verificar/${codigo}`)
-      .subscribe({
-        next: (response: any) => {
-          this.cargando = false;
-          this.resultadoVerificacion = response;
-          this.codigoManual = '';
-        },
-        error: (error) => {
-          this.cargando = false;
-          this.error = error.status === 404 ? 'Comprobante no encontrado' : 'Error al verificar el comprobante';
-          this.codigoManual = '';
+  this.http.get(`http://localhost:8080/comprobantes/verificar/${codigo}`)
+    .subscribe({
+      next: (response: any) => {
+        this.cargando = false;
+        this.resultadoVerificacion = response;
+        
+        if (response.valido) {
+          if (confirm('¿Desea validar este boleto?')) {
+            this.validarBoleto(codigo);
+          }
         }
-      });
+        this.codigoManual = '';
+      },
+      error: (error) => {
+        this.cargando = false;
+        this.error = error.status === 404 ? 'Comprobante no encontrado' : 'Error al verificar el comprobante';
+        this.codigoManual = '';
+      }
+    });
+}
+
+  validarBoleto(codigo: string) {
+    this.http.put(`http://localhost:8080/comprobantes/validar/${codigo}`, {})
+    .subscribe({
+      next: (response: any) => {
+        console.log('Boleto validado exitosamente');
+        this.resultadoVerificacion = response;
+        alert('Boleto validado correctamente');
+      },
+      error: (error) => {
+        console.error('Error al validar boleto:', error);
+        alert('Error al validar el boleto: ' + error.error);
+      }
+    });
+  }
+  obtenerTextoEstado(estado: string): string {
+    switch(estado) {
+      case 'DISPONIBLE': return 'Disponible';
+      case 'USADO': return 'Utilizado';
+      case 'EXPIRADO': return 'Expirado';
+      default: return estado;
+    }
   }
 
   desactivarScanner() {

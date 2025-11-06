@@ -5,11 +5,13 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import rutasDelInca.lugares.model.Boleto;
+import rutasDelInca.lugares.model.EstadoBoleto;
 import rutasDelInca.lugares.model.EstadoPago;
 import rutasDelInca.lugares.repository.BoletoRepository;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,42 +34,11 @@ public class ComprobanteController {
     private static final BaseColor COLOR_SECUNDARIO = new BaseColor(31, 156, 60);
     private static final BaseColor COLOR_FONDO_SUAVE = new BaseColor(248, 249, 250);
 
-    // CONSTRUCTOR ACTUALIZADO
     public ComprobanteController(BoletoRepository BoletoRepository, BoletoService boletoService) {
         this.BoletoRepository = BoletoRepository;
         this.boletoService = boletoService;
     }
 
-    // ✅ ENDPOINT PRINCIPAL DE VERIFICACIÓN
-    @GetMapping("/verificar/{codigoTransaccion}")
-    public ResponseEntity<?> verificarComprobante(@PathVariable String codigoTransaccion) {
-        try {
-            Optional<Boleto> BoletoOpt = BoletoRepository.findByCodigoTransaccion(codigoTransaccion);
-
-            if (BoletoOpt.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(new VerificacionResponse(false, "Comprobante no encontrado", null));
-            }
-
-            Boleto boleto = BoletoOpt.get();
-
-            // Verificar que la boleto esté pagada
-            if (boleto.getEstadoPago() != EstadoPago.PAGADO) {
-                return ResponseEntity.ok()
-                        .body(new VerificacionResponse(false, "Boleto pendiente de pago", boleto));
-            }
-
-            // Comprobante válido
-            return ResponseEntity.ok()
-                    .body(new VerificacionResponse(true, "Comprobante válido y verificado", boleto));
-
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(new VerificacionResponse(false, "Error en la verificación: " + e.getMessage(), null));
-        }
-    }
-
-    // ✅ ENDPOINT ALTERNATIVO PARA BÚSQUEDA
     @GetMapping("/buscar")
     public ResponseEntity<?> buscarComprobante(@RequestParam String codigo) {
         try {
@@ -98,7 +69,6 @@ public class ComprobanteController {
         }
     }
 
-    // ✅ CLASE INTERNA PARA RESPUESTA DE VERIFICACIÓN
     public static class VerificacionResponse {
         private boolean valido;
         private String mensaje;
@@ -113,7 +83,6 @@ public class ComprobanteController {
             this.boleto = boleto;
         }
 
-        // Getters y Setters
         public boolean isValido() {
             return valido;
         }
@@ -139,7 +108,6 @@ public class ComprobanteController {
         }
     }
 
-    // 🎫 MÉTODO EXISTENTE GENERAR PDF (MODIFICADO EL QR)
     @GetMapping("/boleto/{id_Boleto}")
     public ResponseEntity<ByteArrayResource> generarComprobantePdf(@PathVariable Long id_Boleto) {
         Boleto boleto = BoletoRepository.findById(id_Boleto)
@@ -315,7 +283,6 @@ public class ComprobanteController {
             qrCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
 
             try {
-                // 🎯 QR MODIFICADO - SOLO EL CÓDIGO DE TRANSACCIÓN
                 String qrText = boleto.getCodigoTransaccion();
 
                 BarcodeQRCode qrCode = new BarcodeQRCode(qrText, 200, 200, null);
@@ -378,7 +345,89 @@ public class ComprobanteController {
         }
     }
 
-    // MÉTODOS AUXILIARES (se mantienen igual)
+
+    @GetMapping("/verificar/{codigoTransaccion}")
+    public ResponseEntity<?> verificarComprobante(@PathVariable String codigoTransaccion) {
+        try {
+            Optional<Boleto> boletoOpt = BoletoRepository.findByCodigoTransaccion(codigoTransaccion);
+
+            if (boletoOpt.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(new VerificacionResponse(false, "Comprobante no encontrado", null));
+            }
+
+            Boleto boleto = boletoOpt.get();
+
+            if (boleto.getEstadoPago() != EstadoPago.PAGADO) {
+                return ResponseEntity.ok()
+                        .body(new VerificacionResponse(false, "Boleto pendiente de pago", boleto));
+            }
+
+            if (boleto.getEstadoBoleto() == EstadoBoleto.USADO) {
+                return ResponseEntity.ok()
+                        .body(new VerificacionResponse(false, "El boleto ya ha sido utilizado anteriormente", boleto));
+            }
+
+            if (boleto.getEstadoBoleto() == EstadoBoleto.EXPIRADO) {
+                return ResponseEntity.ok()
+                        .body(new VerificacionResponse(false, "El boleto ha expirado", boleto));
+            }
+
+            if (!boleto.getFechaBoleto().equals(LocalDate.now())) {
+                return ResponseEntity.ok()
+                        .body(new VerificacionResponse(false, "El boleto no corresponde a la fecha actual", boleto));
+            }
+
+            return ResponseEntity.ok()
+                    .body(new VerificacionResponse(true, "Comprobante válido y listo para validar", boleto));
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new VerificacionResponse(false, "Error en la verificación: " + e.getMessage(), null));
+        }
+    }
+
+    @PutMapping("/validar/{codigoTransaccion}")
+    public ResponseEntity<?> validarBoleto(@PathVariable String codigoTransaccion) {
+        try {
+            Optional<Boleto> boletoOpt = BoletoRepository.findByCodigoTransaccion(codigoTransaccion);
+
+            if (boletoOpt.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body("Boleto no encontrado");
+            }
+
+            Boleto boleto = boletoOpt.get();
+
+            if (boleto.getEstadoBoleto() != EstadoBoleto.DISPONIBLE) {
+                return ResponseEntity.badRequest()
+                        .body("El boleto no está disponible para validación");
+            }
+
+            if (!boleto.getFechaBoleto().equals(LocalDate.now())) {
+                return ResponseEntity.badRequest()
+                        .body("El boleto no corresponde a la fecha actual");
+            }
+
+            if (boleto.getEstadoPago() != EstadoPago.PAGADO) {
+                return ResponseEntity.badRequest()
+                        .body("El boleto no ha sido pagado");
+            }
+
+            boleto.setEstadoBoleto(EstadoBoleto.USADO);
+            boleto.setFechaUso(LocalDate.now());
+            BoletoRepository.save(boleto);
+
+            return ResponseEntity.ok()
+                    .body(new VerificacionResponse(true, "Boleto validado exitosamente", boleto));
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error al validar boleto: " + e.getMessage());
+        }
+    }
+
+
     private void addInfoCellCompacta(PdfPTable table, String label, String value, Font fontLabel, Font fontValue) {
         PdfPCell cellLabel = new PdfPCell(new Paragraph(label, fontLabel));
         cellLabel.setBorder(Rectangle.NO_BORDER);

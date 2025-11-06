@@ -15,12 +15,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/boletos")
 @CrossOrigin(origins = "http://localhost:4200")
-public class VentaController {
+public class BoletoController {
 
     private final BoletoServiceImpl BoletoService;
     private final UsuarioRepository usuarioRepository;
 
-    public VentaController(BoletoServiceImpl BoletoService, UsuarioRepository usuarioRepository) {
+    public BoletoController(BoletoServiceImpl BoletoService, UsuarioRepository usuarioRepository) {
         this.BoletoService = BoletoService;
         this.usuarioRepository = usuarioRepository;
     }
@@ -28,18 +28,14 @@ public class VentaController {
     @PostMapping
     public ResponseEntity<?> crearBoleto(@RequestBody Boleto boleto) {
         try {
-            // Obtener el usuario autenticado del contexto de seguridad
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String username = authentication.getName();
 
-            // Buscar el usuario por username
             Usuario usuario = usuarioRepository.findByUsername(username)
                     .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + username));
 
-            // Asignar el usuario completo a la boleto
             boleto.setUsuario(usuario);
 
-            // Crear la boleto
             Boleto nuevaBoleto = BoletoService.crearBoleto(boleto);
             return ResponseEntity.status(HttpStatus.CREATED).body(nuevaBoleto);
 

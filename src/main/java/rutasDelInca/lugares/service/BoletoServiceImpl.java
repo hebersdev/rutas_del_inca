@@ -132,6 +132,24 @@ public class BoletoServiceImpl implements BoletoService {
         boleto.setEstadoPago(EstadoPago.CANCELADO);
         return BoletoRepository.save(boleto);
     }
+    @Override
+    public Boleto validarBoleto(Long idBoleto) {
+        Boleto boleto = BoletoRepository.findById(idBoleto)
+                .orElseThrow(() -> new RuntimeException("Boleto no encontrado"));
+
+        if (boleto.getEstadoBoleto() != EstadoBoleto.DISPONIBLE) {
+            throw new RuntimeException("El boleto no está disponible para validación");
+        }
+
+        if (!boleto.getFechaBoleto().equals(LocalDate.now())) {
+            throw new RuntimeException("El boleto no corresponde a la fecha actual");
+        }
+
+        boleto.setEstadoBoleto(EstadoBoleto.USADO);
+        boleto.setFechaUso(LocalDate.now());
+
+        return BoletoRepository.save(boleto);
+    }
 
     public List<Boleto> listarBoletos() {
         return BoletoRepository.findAll();

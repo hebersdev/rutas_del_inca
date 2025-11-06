@@ -50,6 +50,13 @@ public class Boleto {
     @Column(name = "codigo_transaccion", length = 500)
     private String codigoTransaccion;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estado_boleto", nullable = false)
+    private EstadoBoleto estadoBoleto = EstadoBoleto.DISPONIBLE; // Valor por defecto
+
+    @Column(name = "fecha_uso")
+    private LocalDate fechaUso; // Fecha cuando se escaneó (sin hora)
+
     public Boleto() {
     }
 
@@ -147,5 +154,21 @@ public class Boleto {
 
     public void setFechaPago(LocalDateTime fechaPago) {
         this.fechaPago = fechaPago;
+    }
+
+    public EstadoBoleto getEstadoBoleto() {
+        return estadoBoleto;
+    }
+
+    public void setEstadoBoleto(EstadoBoleto estadoBoleto) {
+        this.estadoBoleto = estadoBoleto;
+    }
+
+    public LocalDate getFechaUso() {
+        return fechaUso;
+    }
+
+    public void setFechaUso(LocalDate fechaUso) {
+        this.fechaUso = fechaUso;
     }
 }
