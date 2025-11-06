@@ -41,7 +41,6 @@
       </div>
     </div>
 
-    <!-- Categorías y Actividades -->
     <div class="form-section">
       <h3>Categorías y Actividades</h3>
       
@@ -76,7 +75,6 @@
       </div>
     </div>
 
-    <!-- Información del Tour -->
     <div class="form-section">
       <h3>Información del Tour</h3>
       
@@ -114,7 +112,6 @@
       </div>
     </div>
 
-    <!-- Control de Cupos -->
     <div class="form-section">
       <h3>Control de Cupos</h3>
       
@@ -142,7 +139,6 @@
       </div>
     </div>
 
-    <!-- Información Adicional -->
     <div class="form-section">
       <h3>Información Adicional</h3>
       
@@ -206,8 +202,8 @@
           <div formArrayName="noPermitido" class="info-list">
             <div *ngFor="let item of noPermitidoArray.controls; let i = index" class="info-item">
               <input type="text" [formControlName]="i" class="input"
-                     placeholder="Ej: Fumar, bebidas alcohólicas, mascotas..."
-                     [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+                    placeholder="Ej: Fumar, bebidas alcohólicas, mascotas..."
+                    [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
               <button type="button" class="btn btn-delete-item" (click)="eliminarNoPermitido(i)">✕</button>
               <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
               <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 300 caracteres</div>
@@ -223,8 +219,8 @@
           <div formArrayName="noAptoPara" class="info-list">
             <div *ngFor="let item of noAptoParaArray.controls; let i = index" class="info-item">
               <input type="text" [formControlName]="i" class="input"
-                     placeholder="Ej: Personas con movilidad reducida, embarazadas..."
-                     [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
+                    placeholder="Ej: Personas con movilidad reducida, embarazadas..."
+                    [class.input-error]="item.invalid && (item.dirty || item.touched || submitted)">
               <button type="button" class="btn btn-delete-item" (click)="eliminarNoAptoPara(i)">✕</button>
               <div *ngIf="item.hasError('required') && (item.dirty || item.touched || submitted)" class="error-message">Campo requerido</div>
               <div *ngIf="item.hasError('maxlength')" class="error-message">Máx. 500 caracteres</div>

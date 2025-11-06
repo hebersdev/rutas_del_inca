@@ -15,6 +15,11 @@
             <span>Servicios</span>
           </a>
         </li>
+        <li *ngIf="isTrabajador()">
+          <a routerLink="/trabajador/verificar-comprobante" target="_blank">
+            <span>Verificar comprobante</span>
+          </a>
+        </li>
 
         <li class="profile"
             [class.open]="isProfileMenuOpen"
@@ -30,7 +35,6 @@
           <ul class="profile-menu" *ngIf="isProfileMenuOpen">
             <span class="title-profile-menu">Perfil</span>
             <ng-container *ngIf="!isLoggedIn(); else loggedInMenu">
-              <!-- NO LOGUEADO -->
               <li>
                 <i class="fa-solid fa-arrow-right-to-bracket"></i>
                 <a routerLink="/login">
@@ -40,7 +44,6 @@
             </ng-container>
 
             <ng-template #loggedInMenu>
-              <!-- LOGUEADO - INFO DEL USUARIO -->
               <li class="user-info">
                 <i class="fa-regular fa-user"></i>
                 <div>

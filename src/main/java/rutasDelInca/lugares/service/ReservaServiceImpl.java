@@ -18,11 +18,11 @@ public class ReservaServiceImpl implements ReservaService {
     private final UsuarioRepository usuarioRepository;
 
     public ReservaServiceImpl(ReservaRepository reservaRepository,
-                              LugarRepository lugarRepository,
-                              UsuarioRepository usuarioRepository) {
+            LugarRepository lugarRepository,
+            UsuarioRepository usuarioRepository) {
         this.reservaRepository = reservaRepository;
         this.lugarRepository = lugarRepository;
-        this.usuarioRepository = usuarioRepository; 
+        this.usuarioRepository = usuarioRepository;
     }
 
     @Override
@@ -58,7 +58,8 @@ public class ReservaServiceImpl implements ReservaService {
                 lugar.setStockNino(lugar.getStockNino() - reserva.getCantidadNinos());
                 lugarRepository.save(lugar);
                 reserva.setFechaPago(java.time.LocalDateTime.now());
-                String codigo = "ORD-" + java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
+                String codigo = "ORD-"
+                        + java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
                         + "-" + java.util.UUID.randomUUID().toString().substring(0, 8);
                 reserva.setCodigoTransaccion(codigo);
             } else {
@@ -76,10 +77,9 @@ public class ReservaServiceImpl implements ReservaService {
         }
     }
 
-
     @Transactional
-    public Reserva pagarReserva(Long idReserva) {
-        Reserva reserva = reservaRepository.findById(idReserva)
+    public Reserva pagarReserva(Long id_reserv) {
+        Reserva reserva = reservaRepository.findById(id_reserv)
                 .orElseThrow(() -> new RuntimeException("Reserva no encontrada"));
 
         if (reserva.getEstadoPago() == EstadoPago.PAGADO) {
@@ -112,8 +112,8 @@ public class ReservaServiceImpl implements ReservaService {
     }
 
     @Transactional
-    public Reserva cancelarReserva(Long idReserva) {
-        Reserva reserva = reservaRepository.findById(idReserva)
+    public Reserva cancelarReserva(Long id_reserv) {
+        Reserva reserva = reservaRepository.findById(id_reserv)
                 .orElseThrow(() -> new RuntimeException("Reserva no encontrada"));
 
         if (reserva.getEstadoPago() == EstadoPago.CANCELADO) {

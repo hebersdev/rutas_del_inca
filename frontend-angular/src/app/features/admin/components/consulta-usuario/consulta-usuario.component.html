@@ -18,6 +18,7 @@
             <option value="">Todos los roles</option>
             <option value="ROLE_ADMIN">Administrador</option>
             <option value="ROLE_USUARIO">Usuario</option>
+            <option value="ROLE_TRABAJADOR">Trabajador</option>
           </select>
         </div>
 
@@ -39,7 +40,12 @@
       <h4 class="stat-number">{{ contarAdministradores() }}</h4>
       <p class="stat-label">Administradores</p>
     </div>
-    <div class="stat-card stat-user">
+    <div class="stat-card stat-trabajador">
+      <h4 class="stat-number">{{ contarTrabajadores() }}</h4>
+      <p class="stat-label">Trabajadores</p>
+    </div>
+
+    <div class="stat-card stat-usuario">
       <h4 class="stat-number">{{ contarUsuarios() }}</h4>
       <p class="stat-label">Usuarios Normales</p>
     </div>

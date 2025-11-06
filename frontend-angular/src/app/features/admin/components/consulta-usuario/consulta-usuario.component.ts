@@ -14,12 +14,14 @@ import { FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './consulta-usuario.component.css'
 })
 export class ConsultaUsuarioComponent {
- usuarios: Usuario[] = [];
+  usuarios: Usuario[] = [];
   usuariosFiltrados: Usuario[] = [];
   cargando: boolean = false;
   
   filtroBusqueda: string = '';
   filtroRol: string = '';
+
+  rolesDisponibles: string[] = ['ROLE_ADMIN', 'ROLE_TRABAJADOR', 'ROLE_USUARIO'];
 
   constructor(
     private usuarioService: UsuariosService,
@@ -96,16 +98,38 @@ export class ConsultaUsuarioComponent {
   }
 
   getRolDisplayName(roleName: string): string {
-    return roleName === 'ROLE_ADMIN' ? 'Administrador' : 'Usuario';
+    switch(roleName) {
+      case 'ROLE_ADMIN':
+        return 'Administrador';
+      case 'ROLE_TRABAJADOR':
+        return 'Trabajador';
+      case 'ROLE_USUARIO':
+      default:
+        return 'Usuario';
+    }
   }
 
   getBadgeClass(roleName: string): string {
-    return roleName === 'ROLE_ADMIN' ? 'bg-danger' : 'bg-primary';
+    switch(roleName) {
+      case 'ROLE_ADMIN':
+        return 'bg-danger';
+      case 'ROLE_TRABAJADOR':
+        return 'bg-warning text-dark';
+      case 'ROLE_USUARIO':
+      default:
+        return 'bg-primary';
+    }
   }
 
   contarAdministradores(): number {
     return this.usuariosFiltrados.filter(u => 
       u.roles.some((role: Role) => role.name === 'ROLE_ADMIN')
+    ).length;
+  }
+
+  contarTrabajadores(): number {
+    return this.usuariosFiltrados.filter(u => 
+      u.roles.some((role: Role) => role.name === 'ROLE_TRABAJADOR')
     ).length;
   }
 
@@ -115,7 +139,25 @@ export class ConsultaUsuarioComponent {
     ).length;
   }
 
+  contarTotal(): number {
+    return this.usuariosFiltrados.length;
+  }
+
   getRolesTexto(usuario: Usuario): string {
     return usuario.roles.map((role: Role) => this.getRolDisplayName(role.name)).join(', ');
+  }
+
+  getRolPrincipal(usuario: Usuario): string {
+    const roles = usuario.roles.map((role: Role) => role.name);
+    if (roles.includes('ROLE_ADMIN')) return 'Administrador';
+    if (roles.includes('ROLE_TRABAJADOR')) return 'Trabajador';
+    return 'Usuario';
+  }
+
+  getRolPrincipalClass(usuario: Usuario): string {
+    const roles = usuario.roles.map((role: Role) => role.name);
+    if (roles.includes('ROLE_ADMIN')) return 'text-danger';
+    if (roles.includes('ROLE_TRABAJADOR')) return 'text-warning';
+    return 'text-primary';
   }
 }

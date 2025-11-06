@@ -1,5 +1,6 @@
 package rutasDelInca.lugares.controller;
 
+import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.Usuario;
 import rutasDelInca.lugares.service.RoleService;
 import rutasDelInca.lugares.service.UsuarioService;
@@ -10,9 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequestMapping("/admin/usuarios")
@@ -87,6 +86,18 @@ public class UsuarioRestAdminController {
                 return ResponseEntity.badRequest().body(errors);
             }
 
+            // ✅ SOLUCIÓN: Reemplazar los roles recibidos por roles gestionados de la BD
+            if (usuario.getRoles() != null && !usuario.getRoles().isEmpty()) {
+                Set<UserRole> managedRoles = new HashSet<>();
+                for (UserRole role : usuario.getRoles()) {
+                    // Buscar el rol persistido en la BD por su nombre
+                    UserRole managedRole = roleService.obtenerRolPorNombre(role.getName())
+                            .orElseThrow(() -> new RuntimeException("Rol no encontrado: " + role.getName()));
+                    managedRoles.add(managedRole);
+                }
+                usuario.setRoles(managedRoles);
+            }
+
             usuarioService.guardarUsuario(usuario);
 
             Usuario usuarioGuardado = usuarioService.buscarPorUsername(usuario.getUsername());
@@ -97,7 +108,6 @@ public class UsuarioRestAdminController {
                     .body("Error al registrar usuario: " + e.getMessage());
         }
     }
-
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @Valid @RequestBody Usuario usuarioRequest) {
         try {
@@ -130,8 +140,15 @@ public class UsuarioRestAdminController {
                 usuarioExistente.setPassword(usuarioRequest.getPassword());
             }
 
+            // ✅ SOLUCIÓN: Actualizar también los roles con entidades gestionadas
             if (usuarioRequest.getRoles() != null && !usuarioRequest.getRoles().isEmpty()) {
-                usuarioExistente.setRoles(usuarioRequest.getRoles());
+                Set<UserRole> managedRoles = new HashSet<>();
+                for (UserRole role : usuarioRequest.getRoles()) {
+                    UserRole managedRole = roleService.obtenerRolPorNombre(role.getName())
+                            .orElseThrow(() -> new RuntimeException("Rol no encontrado: " + role.getName()));
+                    managedRoles.add(managedRole);
+                }
+                usuarioExistente.setRoles(managedRoles);
             }
 
             usuarioService.guardarUsuario(usuarioExistente);
@@ -148,7 +165,6 @@ public class UsuarioRestAdminController {
                     .body("Error al actualizar usuario: " + e.getMessage());
         }
     }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarUsuario(@PathVariable Long id) {
         try {

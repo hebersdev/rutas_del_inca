@@ -10,12 +10,19 @@ import { DetalleLugarComponent } from './public/pages/detalle-lugar/detalle-luga
 import { AdminGuard } from './features/auth/admin.guard';
 import { LoginComponent } from './features/auth/login/login.component';
 import { ReservaPagoComponent } from './features/reserva-pago/reserva-pago.component';
+import { VerificarComprobanteComponent } from './features/comprobantes/verificar-comprobante/verificar-comprobante.component';
+import { TrabajadorGuard } from './features/auth/trabajador.guard';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
   { path: 'lugares/:id', component: DetalleLugarComponent },
   { path: 'reserva-pago', component: ReservaPagoComponent},
+
+  { 
+    path: 'trabajador/verificar-comprobante', 
+    component: VerificarComprobanteComponent, canActivate: [TrabajadorGuard]  
+  },
 
   { 
     path: 'administracion', 
@@ -28,6 +35,8 @@ export const routes: Routes = [
       { path: 'lugaresRegistrados', component: ConsultaLugarComponent },
       { path: 'registroUsuario', component: RegistroUsuarioComponent },
       { path: 'usuariosRegistrados', component: ConsultaUsuarioComponent },
+      { path: 'verificar-comprobante', component: VerificarComprobanteComponent },
+
 
     ]
   }

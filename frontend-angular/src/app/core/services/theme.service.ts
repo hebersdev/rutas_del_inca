@@ -36,6 +36,7 @@ export class ThemeService {
     localStorage.setItem('theme', this.currentTheme);
     this.applyTheme();
   }
+  
 
   applyTheme(): void {
     document.body.classList.remove('light-theme', 'dark-theme');

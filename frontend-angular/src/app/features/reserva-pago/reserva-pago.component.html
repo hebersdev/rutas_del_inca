@@ -9,14 +9,14 @@
 
       <app-fase-metodo-pago 
         *ngIf="fase === 2"
-        (pagoExitoso)="cambiarFase(3)"
-        (pagoPendiente)="cambiarFase(3)">
+        (pagoExitoso)="onPagoExitoso($event)"   
+        (pagoPendiente)="onPagoPendiente()">  
       </app-fase-metodo-pago>
 
-      <app-fase-confirmacion 
+      <app-fase-confirmacion
         *ngIf="fase === 3"
-        [reserva]="reserva"
-        [exito]="true">
+        [id_reserva]="id_reservaConfirmada"
+        [exito]="exito">
       </app-fase-confirmacion>
     </div>
   </div>
@@ -25,8 +25,8 @@
     <div class="tarjeta-lugar">
       <div class="imagen-container">
         <img [src]="reservaDataService.lugarSeleccionado.imagenUrl" 
-             [alt]="reservaDataService.lugarSeleccionado.nombre" 
-             class="imagen-lugar" />
+            [alt]="reservaDataService.lugarSeleccionado.nombre" 
+            class="imagen-lugar" />
         <div class="etiqueta-precio">
           {{ reservaDataService.lugarSeleccionado.precio | currency:'S/ ' }} 
           <span>por persona</span>

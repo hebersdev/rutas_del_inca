@@ -2,7 +2,8 @@ package rutasDelInca.lugares.model;
 
 public enum RoleName {
     ROLE_ADMIN,
-    ROLE_USUARIO;
+    ROLE_USUARIO,
+    ROLE_TRABAJADOR;
 
     public static RoleName fromString(String role) {
         try {

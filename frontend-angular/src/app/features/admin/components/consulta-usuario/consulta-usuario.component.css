@@ -71,11 +71,16 @@
 }
 
 .stat-admin {
+  background-color: #1f9c3c;
+  
+}
+
+.stat-trabajador {
   background-color: #ed5b24;
 }
 
-.stat-user {
-  background-color: #1f9c3c;
+.stat-usuario {
+  background-color: rgb(189, 0, 0);
 }
 
 .stat-number {

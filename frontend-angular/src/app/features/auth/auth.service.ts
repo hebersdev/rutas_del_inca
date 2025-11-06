@@ -78,6 +78,10 @@ export class AuthService {
     return this.getUserRoles().includes('ROLE_USUARIO');
   }
 
+  isTrabajador(): boolean {
+    return this.getUserRoles().includes('ROLE_TRABAJADOR');
+  }
+
   hasRole(role: string): boolean {
     return this.getUserRoles().includes(role);
   }
@@ -85,6 +89,10 @@ export class AuthService {
   getUsername(): string | null {
     const token = this.getToken();
     return token ? this.decodeToken(token)?.sub : null;
+  }
+  isTrabajadorOrAdmin(): boolean {
+    const roles = this.getUserRoles();
+    return roles.includes('ROLE_TRABAJADOR') || roles.includes('ROLE_ADMIN');
   }
 
   isTokenValid(): boolean {

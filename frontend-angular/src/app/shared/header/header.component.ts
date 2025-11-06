@@ -33,6 +33,10 @@ export class HeaderComponent {
     return this.authService.isAdmin();
   }
 
+  isTrabajador(): boolean {
+    return this.authService.isTrabajador();
+  }
+
   isUsuario(): boolean {
     return this.authService.isUsuario();
   }

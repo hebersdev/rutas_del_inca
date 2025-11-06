@@ -10,11 +10,12 @@ import { AuthService } from '../../features/auth/auth.service';
 export class ReservaService {
 
   private apiReservaUrl = 'http://localhost:8080/reservas';
+  private apiComprobanteUrl = 'http://localhost:8080/comprobantes/reserva';
 
   constructor(
     private http: HttpClient,
     private authService: AuthService
-  ) { }
+  ) {}
 
   private getHeaders(): HttpHeaders {
     const token = this.authService.getToken();
@@ -36,17 +37,21 @@ export class ReservaService {
     });
   }
 
-  // Listar reservas por usuario
   listarPorUsuario(id_usuario: number): Observable<Reserva[]> {
     return this.http.get<Reserva[]>(`${this.apiReservaUrl}/usuario/${id_usuario}`, { 
       headers: this.getHeaders() 
     });
   }
 
-  // Pagar reserva (simulación de pago)
   pagarReserva(id: number): Observable<Reserva> {
     return this.http.put<Reserva>(`${this.apiReservaUrl}/${id}/pagar`, {}, { 
       headers: this.getHeaders() 
+    });
+  }
+
+  generarComprobante(id: number): Observable<Blob> {
+    return this.http.get(`${this.apiComprobanteUrl}/${id}`, { 
+      responseType: 'blob' 
     });
   }
 }

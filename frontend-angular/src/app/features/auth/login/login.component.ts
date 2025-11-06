@@ -90,12 +90,10 @@ export class LoginComponent {
   private redirigirSegunRol() {
     if (this.authService.isAdmin()) {
       this.router.navigate(['/administracion/dashboard']);
-    } else if (this.authService.isUsuario()) {
-      this.router.navigate(['/usuario/dashboard']);
     } else {
-      this.router.navigate(['/dashboard']);
+      this.router.navigate(['/']);
     }
-  }
+}
 
   get formularioValido(): boolean {
     if (this.modo === 'login') {
