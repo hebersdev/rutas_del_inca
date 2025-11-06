@@ -1,16 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
 import { Lugar } from '../../../models/lugar';
 import { LugaresService } from '../../../core/services/lugares.service';
-import { ReservaDataService } from '../../../core/services/reserva-data.service';
-
 import { HeaderComponent } from '../../../shared/header/header.component';
 import { FooterComponent } from '../../../shared/footer/footer.component';
 import { EnumFormatPipe } from '../../../shared/pipes/enum-format.pipe';
 import { ArrayToStringPipe } from '../../../shared/pipes/array-to-string.pipe';
-import { ReservaFormComponent } from '../../../features/reserva-form/reserva-form.component';
+import { BoletoDataService } from '../../../core/services/boleto-data.service';
+import { BoletoFormComponent } from '../../../features/boleto-form/boleto-form.component';
 
 @Component({
   selector: 'app-detalle-lugar',
@@ -21,7 +19,7 @@ import { ReservaFormComponent } from '../../../features/reserva-form/reserva-for
     FooterComponent,
     EnumFormatPipe,
     ArrayToStringPipe,
-    ReservaFormComponent
+    BoletoFormComponent
   ],
   templateUrl: './detalle-lugar.component.html',
   styleUrls: ['./detalle-lugar.component.css']
@@ -35,7 +33,7 @@ export class DetalleLugarComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private lugaresService: LugaresService,
-    private reservaDataService: ReservaDataService
+    private BoletoDataService: BoletoDataService
   ) {}
 
   ngOnInit(): void {
@@ -50,7 +48,7 @@ export class DetalleLugarComponent implements OnInit {
       next: (data) => {
         this.lugar = data;
         console.log('Lugar cargado en detalle:', data);
-        console.log('ID del lugar:', data.id_lugar);  
+        console.log('ID del lugar:', data.id_lugar);
       },
       error: (err) => console.error('Error al cargar detalle del lugar', err),
     });
@@ -60,20 +58,20 @@ export class DetalleLugarComponent implements OnInit {
     this.acordeonActivo = this.acordeonActivo === seccion ? '' : seccion;
   }
 
-  recibirDatos(datos: { 
-    fechaReserva: string; 
-    cantidadAdultos: number; 
+  recibirDatos(datos: {
+    fechaBoleto: string;
+    cantidadAdultos: number;
     cantidadNinos: number;
     idiomaTour: string;
   }) {
     console.log('Datos recibidos del formulario:', datos);
     if (this.lugar) {
-      this.reservaDataService.lugarSeleccionado = this.lugar;
-      this.reservaDataService.reservaTemporal = {
+      this.BoletoDataService.lugarSeleccionado = this.lugar;
+      this.BoletoDataService.BoletoTemporal = {
         ...datos,
         idiomaTour: datos.idiomaTour
       };
-      this.router.navigate(['/reserva-pago']);
+      this.router.navigate(['/boleto-pago']);
     }
   }
 }

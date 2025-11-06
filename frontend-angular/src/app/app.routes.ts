@@ -9,23 +9,23 @@ import { ConsultaUsuarioComponent } from './features/admin/components/consulta-u
 import { DetalleLugarComponent } from './public/pages/detalle-lugar/detalle-lugar.component';
 import { AdminGuard } from './features/auth/admin.guard';
 import { LoginComponent } from './features/auth/login/login.component';
-import { ReservaPagoComponent } from './features/reserva-pago/reserva-pago.component';
 import { VerificarComprobanteComponent } from './features/comprobantes/verificar-comprobante/verificar-comprobante.component';
 import { TrabajadorGuard } from './features/auth/trabajador.guard';
+import { BoletoPagoComponent } from './features/boleto-pago/boleto-pago.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
   { path: 'lugares/:id', component: DetalleLugarComponent },
-  { path: 'reserva-pago', component: ReservaPagoComponent},
+  { path: 'boleto-pago', component: BoletoPagoComponent },
 
-  { 
-    path: 'trabajador/verificar-comprobante', 
-    component: VerificarComprobanteComponent, canActivate: [TrabajadorGuard]  
+  {
+    path: 'verificar-comprobante',
+    component: VerificarComprobanteComponent, canActivate: [TrabajadorGuard]
   },
 
-  { 
-    path: 'administracion', 
+  {
+    path: 'administracion',
     component: PanelAdminComponent, canActivate: [AdminGuard],
     children: [
       { path: 'dashboard', component: DashboardComponent },
@@ -36,7 +36,6 @@ export const routes: Routes = [
       { path: 'registroUsuario', component: RegistroUsuarioComponent },
       { path: 'usuariosRegistrados', component: ConsultaUsuarioComponent },
       { path: 'verificar-comprobante', component: VerificarComprobanteComponent },
-
 
     ]
   }

@@ -1,7 +1,9 @@
 <div class="fase-datos">
   <div class="lado-izquierdo">
     <h2>Introduce tus datos personales</h2>
-    <span class="subtitulo"> <i class="fa-solid fa-lock"></i> Reserva rápida y segura</span>
+    <span class="subtitulo">
+      <i class="fa-solid fa-lock"></i> Boleto rápido y seguro</span
+    >
     <p-iftalabel>
       <input pInputText id="nombre" [(ngModel)]="nombre" />
       <label for="nombre">Nombres y apellidos*</label>
@@ -21,7 +23,11 @@
       </p-iftalabel>
 
       <p-iftalabel>
-        <input pInputText id="apellidos{{ i }}" [(ngModel)]="persona.apellidos" />
+        <input
+          pInputText
+          id="apellidos{{ i }}"
+          [(ngModel)]="persona.apellidos"
+        />
         <label for="apellidos{{ i }}">Apellidos completos</label>
       </p-iftalabel>
 
@@ -29,14 +35,18 @@
         <p-calendar
           id="fecha{{ i }}"
           [(ngModel)]="persona.fechaNacimiento"
-          dateFormat="dd/mm/yy">
+          dateFormat="dd/mm/yy"
+        >
         </p-calendar>
         <label for="fecha{{ i }}">Fecha de nacimiento</label>
       </p-iftalabel>
     </div>
 
-    <button pButton type="button" label="Continuar con el pago" (click)="continuarAPago()"></button>
+    <button
+      pButton
+      type="button"
+      label="Continuar con el pago"
+      (click)="continuarAPago()"
+    ></button>
   </div>
-
-
 </div>

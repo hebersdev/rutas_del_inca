@@ -1,15 +1,15 @@
-.reserva-form {
+.boleto-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.reserva-titulo {
+.boleto-titulo {
   font-weight: 650;
   font-size: 1.1rem;
 }
 
-.reserva-contenido {
+.boleto-contenido {
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -114,7 +114,7 @@
   border-radius: 5px;
 }
 
-.reservar-btn {
+.boleto-btn {
   height: 48px;
   border: none;
   color: #fff;
@@ -129,7 +129,7 @@
   min-width: 160px;
 }
 
-.reservar-btn:hover {
+.boleto-btn:hover {
   color: #fff;
   border: none;
   background-color: var(--button-limpiar-bg) !important;
@@ -150,7 +150,7 @@
 }
 
 @media (min-width: 1025px) {
-  .reserva-contenido {
+  .boleto-contenido {
     flex-direction: row;
     flex-wrap: nowrap;
   }
@@ -160,14 +160,14 @@
     min-width: 0;
   }
   
-  .reservar-btn {
+  .boleto-btn {
     min-width: 160px;
     flex: 0 0 auto;
   }
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-  .reserva-contenido {
+  .boleto-contenido {
     flex-direction: row;
     flex-wrap: wrap;
   }
@@ -177,7 +177,7 @@
     min-width: 160px;
   }
   
-  .reservar-btn {
+  .boleto-btn {
     min-width: 140px;
     flex: 1;
     margin-top: 0;
@@ -185,13 +185,13 @@
 }
 
 @media (max-width: 768px) {
-  .reserva-contenido {
+  .boleto-contenido {
     flex-direction: column;
     align-items: stretch;
     gap: 0.8rem;
   }
   
-  .reserva-titulo {
+  .boleto-titulo {
     text-align: center;
   }
   
@@ -200,7 +200,7 @@
     min-width: auto;
   }
   
-  .reservar-btn {
+  .boleto-btn {
     width: 100%;
     min-width: auto;
     margin-top: 0.5rem;

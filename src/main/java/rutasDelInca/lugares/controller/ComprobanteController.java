@@ -4,9 +4,9 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
-import rutasDelInca.lugares.model.Reserva;
+import rutasDelInca.lugares.model.Boleto;
 import rutasDelInca.lugares.model.EstadoPago;
-import rutasDelInca.lugares.repository.ReservaRepository;
+import rutasDelInca.lugares.repository.BoletoRepository;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -17,15 +17,15 @@ import java.util.Optional;
 
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.*;
-import rutasDelInca.lugares.service.ReservaService;
+import rutasDelInca.lugares.service.BoletoService;
 
 @RestController
 @RequestMapping("/comprobantes")
 @CrossOrigin(origins = "http://localhost:4200")
-public class ReservaComprobanteController {
+public class ComprobanteController {
 
-    private final ReservaRepository reservaRepository;
-    private final ReservaService reservaService;
+    private final BoletoRepository BoletoRepository;
+    private final BoletoService boletoService;
 
     private static final BaseColor COLOR_PRINCIPAL = new BaseColor(250, 126, 49);
     private static final BaseColor COLOR_TEXTO = new BaseColor(26, 43, 73);
@@ -33,33 +33,33 @@ public class ReservaComprobanteController {
     private static final BaseColor COLOR_FONDO_SUAVE = new BaseColor(248, 249, 250);
 
     // CONSTRUCTOR ACTUALIZADO
-    public ReservaComprobanteController(ReservaRepository reservaRepository, ReservaService reservaService) {
-        this.reservaRepository = reservaRepository;
-        this.reservaService = reservaService;
+    public ComprobanteController(BoletoRepository BoletoRepository, BoletoService boletoService) {
+        this.BoletoRepository = BoletoRepository;
+        this.boletoService = boletoService;
     }
 
     // ✅ ENDPOINT PRINCIPAL DE VERIFICACIÓN
     @GetMapping("/verificar/{codigoTransaccion}")
     public ResponseEntity<?> verificarComprobante(@PathVariable String codigoTransaccion) {
         try {
-            Optional<Reserva> reservaOpt = reservaRepository.findByCodigoTransaccion(codigoTransaccion);
+            Optional<Boleto> BoletoOpt = BoletoRepository.findByCodigoTransaccion(codigoTransaccion);
 
-            if (reservaOpt.isEmpty()) {
+            if (BoletoOpt.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(new VerificacionResponse(false, "Comprobante no encontrado", null));
             }
 
-            Reserva reserva = reservaOpt.get();
+            Boleto boleto = BoletoOpt.get();
 
-            // Verificar que la reserva esté pagada
-            if (reserva.getEstadoPago() != EstadoPago.PAGADO) {
+            // Verificar que la boleto esté pagada
+            if (boleto.getEstadoPago() != EstadoPago.PAGADO) {
                 return ResponseEntity.ok()
-                        .body(new VerificacionResponse(false, "Reserva pendiente de pago", reserva));
+                        .body(new VerificacionResponse(false, "Boleto pendiente de pago", boleto));
             }
 
             // Comprobante válido
             return ResponseEntity.ok()
-                    .body(new VerificacionResponse(true, "Comprobante válido y verificado", reserva));
+                    .body(new VerificacionResponse(true, "Comprobante válido y verificado", boleto));
 
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -71,17 +71,17 @@ public class ReservaComprobanteController {
     @GetMapping("/buscar")
     public ResponseEntity<?> buscarComprobante(@RequestParam String codigo) {
         try {
-            Optional<Reserva> reservaOpt = reservaRepository.findByCodigoTransaccion(codigo);
+            Optional<Boleto> BoletoOpt = BoletoRepository.findByCodigoTransaccion(codigo);
 
-            if (reservaOpt.isPresent()) {
-                Reserva reserva = reservaOpt.get();
+            if (BoletoOpt.isPresent()) {
+                Boleto boleto = BoletoOpt.get();
                 Map<String, Object> response = new HashMap<>();
                 response.put("encontrado", true);
-                response.put("valido", reserva.getEstadoPago() == EstadoPago.PAGADO);
-                response.put("reserva", reserva);
-                response.put("estado", reserva.getEstadoPago().name());
-                response.put("mensaje", reserva.getEstadoPago() == EstadoPago.PAGADO ?
-                        "Comprobante válido" : "Reserva pendiente de pago");
+                response.put("valido", boleto.getEstadoPago() == EstadoPago.PAGADO);
+                response.put("boleto", boleto);
+                response.put("estado", boleto.getEstadoPago().name());
+                response.put("mensaje", boleto.getEstadoPago() == EstadoPago.PAGADO ? "Comprobante válido"
+                        : "Boleto pendiente de pago");
                 return ResponseEntity.ok(response);
             } else {
                 Map<String, Object> response = new HashMap<>();
@@ -102,33 +102,48 @@ public class ReservaComprobanteController {
     public static class VerificacionResponse {
         private boolean valido;
         private String mensaje;
-        private Reserva reserva;
+        private Boleto boleto;
 
         public VerificacionResponse() {
         }
 
-        public VerificacionResponse(boolean valido, String mensaje, Reserva reserva) {
+        public VerificacionResponse(boolean valido, String mensaje, Boleto boleto) {
             this.valido = valido;
             this.mensaje = mensaje;
-            this.reserva = reserva;
+            this.boleto = boleto;
         }
 
         // Getters y Setters
-        public boolean isValido() { return valido; }
-        public void setValido(boolean valido) { this.valido = valido; }
+        public boolean isValido() {
+            return valido;
+        }
 
-        public String getMensaje() { return mensaje; }
-        public void setMensaje(String mensaje) { this.mensaje = mensaje; }
+        public void setValido(boolean valido) {
+            this.valido = valido;
+        }
 
-        public Reserva getReserva() { return reserva; }
-        public void setReserva(Reserva reserva) { this.reserva = reserva; }
+        public String getMensaje() {
+            return mensaje;
+        }
+
+        public void setMensaje(String mensaje) {
+            this.mensaje = mensaje;
+        }
+
+        public Boleto getBoleto() {
+            return boleto;
+        }
+
+        public void setBoleto(Boleto boleto) {
+            this.boleto = boleto;
+        }
     }
 
     // 🎫 MÉTODO EXISTENTE GENERAR PDF (MODIFICADO EL QR)
-    @GetMapping("/reserva/{id_reserva}")
-    public ResponseEntity<ByteArrayResource> generarComprobantePdf(@PathVariable Long id_reserva) {
-        Reserva reserva = reservaRepository.findById(id_reserva)
-                .orElseThrow(() -> new RuntimeException("No se encontró la reserva con ID: " + id_reserva));
+    @GetMapping("/boleto/{id_Boleto}")
+    public ResponseEntity<ByteArrayResource> generarComprobantePdf(@PathVariable Long id_Boleto) {
+        Boleto boleto = BoletoRepository.findById(id_Boleto)
+                .orElseThrow(() -> new RuntimeException("No se encontró la boleto con ID: " + id_Boleto));
 
         try {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -146,7 +161,7 @@ public class ReservaComprobanteController {
 
             PdfPTable headerTable = new PdfPTable(2);
             headerTable.setWidthPercentage(100);
-            headerTable.setWidths(new float[]{1, 1.5f});
+            headerTable.setWidths(new float[] { 1, 1.5f });
             headerTable.setSpacingAfter(10f);
 
             PdfPCell logoCell;
@@ -186,7 +201,7 @@ public class ReservaComprobanteController {
             headerTable.addCell(empresaCell);
             documento.add(headerTable);
 
-            PdfPCell tituloCell = new PdfPCell(new Paragraph("COMPROBANTE DE RESERVA", fontTituloPrincipal));
+            PdfPCell tituloCell = new PdfPCell(new Paragraph("COMPROBANTE DE COMPRA", fontTituloPrincipal));
             tituloCell.setBackgroundColor(COLOR_PRINCIPAL);
             tituloCell.setBorder(Rectangle.NO_BORDER);
             tituloCell.setHorizontalAlignment(Element.ALIGN_CENTER);
@@ -200,25 +215,25 @@ public class ReservaComprobanteController {
 
             PdfPTable infoTable = new PdfPTable(2);
             infoTable.setWidthPercentage(100);
-            infoTable.setWidths(new float[]{1, 1});
+            infoTable.setWidths(new float[] { 1, 1 });
             infoTable.setSpacingAfter(10f);
 
-            addInfoCellCompacta(infoTable, "Código:", reserva.getCodigoTransaccion(), fontNormalBold, fontNormal);
+            addInfoCellCompacta(infoTable, "Código:", boleto.getCodigoTransaccion(), fontNormalBold, fontNormal);
             addInfoCellCompacta(infoTable, "Emisión:",
                     java.time.LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
                     fontNormalBold, fontNormal);
-            addInfoCellCompacta(infoTable, "Reserva:",
-                    reserva.getFechaReserva().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+            addInfoCellCompacta(infoTable, "Fecha de visita:",
+                    boleto.getFechaBoleto().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
                     fontNormalBold, fontNormal);
-            addInfoCellCompacta(infoTable, "Lugar a visitar:", reserva.getNombreLugar(), fontNormalBold, fontNormal);
+            addInfoCellCompacta(infoTable, "Lugar a visitar:", boleto.getNombreLugar(), fontNormalBold, fontNormal);
 
-            String idiomaTour = reserva.getIdiomaTour() != null
-                    ? formatEnumName(reserva.getIdiomaTour().name())
+            String idiomaTour = boleto.getIdiomaTour() != null
+                    ? formatEnumName(boleto.getIdiomaTour().name())
                     : "No especificado";
             addInfoCellCompacta(infoTable, "Idioma del guía:", idiomaTour, fontNormalBold, fontNormal);
             documento.add(infoTable);
 
-            Paragraph detalleTitle = new Paragraph("DETALLE DE LA RESERVA", fontSubtitulo);
+            Paragraph detalleTitle = new Paragraph("DETALLE DE LA COMPRA", fontSubtitulo);
             detalleTitle.setSpacingBefore(8f);
             detalleTitle.setSpacingAfter(5f);
             detalleTitle.setAlignment(Element.ALIGN_CENTER);
@@ -226,7 +241,7 @@ public class ReservaComprobanteController {
 
             PdfPTable detalleTable = new PdfPTable(5);
             detalleTable.setWidthPercentage(100);
-            detalleTable.setWidths(new float[]{0.6f, 2.5f, 1f, 1.2f, 1.4f});
+            detalleTable.setWidths(new float[] { 0.6f, 2.5f, 1f, 1.2f, 1.4f });
             detalleTable.setSpacingAfter(10f);
 
             addTableHeaderCompacta(detalleTable, "ITEM", fontNormalBold);
@@ -235,22 +250,23 @@ public class ReservaComprobanteController {
             addTableHeaderCompacta(detalleTable, "P. UNITARIO", fontNormalBold);
             addTableHeaderCompacta(detalleTable, "IMPORTE", fontNormalBold);
 
-            double precioAdulto = reserva.getLugar().getPrecio();
+            double precioAdulto = boleto.getLugar().getPrecio();
             double precioNino = precioAdulto;
-            double subtotalAdultos = reserva.getCantidadAdultos() * precioAdulto;
-            double subtotalNinos = reserva.getCantidadNinos() * precioNino;
+            double subtotalAdultos = boleto.getCantidadAdultos() * precioAdulto;
+            double subtotalNinos = boleto.getCantidadNinos() * precioNino;
             double total = subtotalAdultos + subtotalNinos;
 
             addTableCellCompacta(detalleTable, "1", fontNormal);
-            addTableCellCompacta(detalleTable, "Adultos - " + reserva.getNombreLugar(), Element.ALIGN_LEFT, fontNormal);
-            addTableCellCompacta(detalleTable, String.valueOf(reserva.getCantidadAdultos()), fontNormal);
+            addTableCellCompacta(detalleTable, "Adultos - " + boleto.getNombreLugar(), Element.ALIGN_LEFT, fontNormal);
+            addTableCellCompacta(detalleTable, String.valueOf(boleto.getCantidadAdultos()), fontNormal);
             addTableCellCompacta(detalleTable, "S/ " + String.format("%.2f", precioAdulto), fontNormal);
             addTableCellCompacta(detalleTable, "S/ " + String.format("%.2f", subtotalAdultos), fontNormal);
 
-            if (reserva.getCantidadNinos() > 0) {
+            if (boleto.getCantidadNinos() > 0) {
                 addTableCellCompacta(detalleTable, "2", fontNormal);
-                addTableCellCompacta(detalleTable, "Niños - " + reserva.getNombreLugar(), Element.ALIGN_LEFT, fontNormal);
-                addTableCellCompacta(detalleTable, String.valueOf(reserva.getCantidadNinos()), fontNormal);
+                addTableCellCompacta(detalleTable, "Niños - " + boleto.getNombreLugar(), Element.ALIGN_LEFT,
+                        fontNormal);
+                addTableCellCompacta(detalleTable, String.valueOf(boleto.getCantidadNinos()), fontNormal);
                 addTableCellCompacta(detalleTable, "S/ " + String.format("%.2f", precioNino), fontNormal);
                 addTableCellCompacta(detalleTable, "S/ " + String.format("%.2f", subtotalNinos), fontNormal);
             }
@@ -260,11 +276,12 @@ public class ReservaComprobanteController {
             PdfPTable totalTable = new PdfPTable(2);
             totalTable.setWidthPercentage(40);
             totalTable.setHorizontalAlignment(Element.ALIGN_RIGHT);
-            totalTable.setWidths(new float[]{1.2f, 1.2f});
+            totalTable.setWidths(new float[] { 1.2f, 1.2f });
             totalTable.setSpacingBefore(8f);
             totalTable.setSpacingAfter(15f);
 
-            addTotalCellDerecha(totalTable, "Subtotal:", "S/ " + String.format("%.2f", total), fontNormalBold, fontNormal);
+            addTotalCellDerecha(totalTable, "Subtotal:", "S/ " + String.format("%.2f", total), fontNormalBold,
+                    fontNormal);
 
             PdfPCell totalLabel = new PdfPCell(new Paragraph("TOTAL:",
                     new Font(baseFont, 12, Font.BOLD, COLOR_TEXTO)));
@@ -287,7 +304,7 @@ public class ReservaComprobanteController {
 
             PdfPTable finalTable = new PdfPTable(2);
             finalTable.setWidthPercentage(100);
-            finalTable.setWidths(new float[]{1f, 1.2f});
+            finalTable.setWidths(new float[] { 1f, 1.2f });
             finalTable.setSpacingBefore(25f);
 
             PdfPCell qrCell = new PdfPCell();
@@ -299,7 +316,7 @@ public class ReservaComprobanteController {
 
             try {
                 // 🎯 QR MODIFICADO - SOLO EL CÓDIGO DE TRANSACCIÓN
-                String qrText = reserva.getCodigoTransaccion();
+                String qrText = boleto.getCodigoTransaccion();
 
                 BarcodeQRCode qrCode = new BarcodeQRCode(qrText, 200, 200, null);
                 Image qrImage = qrCode.getImage();
@@ -325,7 +342,8 @@ public class ReservaComprobanteController {
 
             Paragraph infoCentral = new Paragraph();
             infoCentral.setAlignment(Element.ALIGN_RIGHT);
-            infoCentral.add(new Chunk("¡Gracias por su reserva!\n\n", new Font(baseFont, 14, Font.BOLD, COLOR_PRINCIPAL)));
+            infoCentral
+                    .add(new Chunk("¡Gracias por su compra!\n\n", new Font(baseFont, 14, Font.BOLD, COLOR_PRINCIPAL)));
             infoCentral.add(new Chunk("Para consultas:\n", new Font(baseFont, 11, Font.BOLD, COLOR_TEXTO)));
             infoCentral.add(new Chunk("+51 984 123 456\ninfo@rutasdelinca.com\n\n",
                     new Font(baseFont, 10, Font.NORMAL, COLOR_TEXTO)));
@@ -350,7 +368,7 @@ public class ReservaComprobanteController {
 
             return ResponseEntity.ok()
                     .header(HttpHeaders.CONTENT_DISPOSITION,
-                            "attachment; filename=comprobante_reserva_" + reserva.getId_reserva() + ".pdf")
+                            "attachment; filename=comprobante_Boleto_" + boleto.getId_Boleto() + ".pdf")
                     .contentType(MediaType.APPLICATION_PDF)
                     .contentLength(pdfBytes.length)
                     .body(new ByteArrayResource(pdfBytes));

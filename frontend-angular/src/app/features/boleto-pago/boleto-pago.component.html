@@ -1,0 +1,74 @@
+  <div class="proceso-boleto">
+    <div class="lado-izquierdo">
+      <div class="contenedor-fases">
+        <app-fase-datos
+          *ngIf="fase === 1"
+          [lugar]="BoletoDataService.lugarSeleccionado"
+          (continuar)="cambiarFase(2)"
+        >
+        </app-fase-datos>
+
+        <app-fase-metodo-pago
+          *ngIf="fase === 2"
+          (pagoExitoso)="onPagoExitoso($event)"
+          (pagoPendiente)="onPagoPendiente()"
+        >
+        </app-fase-metodo-pago>
+
+        <app-fase-confirmacion
+          *ngIf="fase === 3"
+          [id_Boleto]="id_BoletoConfirmada"
+          [exito]="exito"
+        >
+        </app-fase-confirmacion>
+      </div>
+    </div>
+
+    <div class="lado-derecho" *ngIf="BoletoDataService.lugarSeleccionado">
+      <div class="tarjeta-lugar">
+        <div class="imagen-container">
+          <img
+            [src]="BoletoDataService.lugarSeleccionado.imagenUrl"
+            [alt]="BoletoDataService.lugarSeleccionado.nombre"
+            class="imagen-lugar"
+          />
+          <div class="etiqueta-precio">
+            {{ BoletoDataService.lugarSeleccionado.precio | currency : "S/ " }}
+            <span>por persona</span>
+          </div>
+        </div>
+
+        <div class="contenido-lugar">
+          <h2>{{ BoletoDataService.lugarSeleccionado.nombre }}</h2>
+          <p class="descripcion">
+            {{ BoletoDataService.lugarSeleccionado.descripcion }}
+          </p>
+
+          <p class="cantidadAdultos" *ngIf="cantidadAdultos >= 1">
+            <i class="fa-solid fa-person"></i>
+            {{ cantidadAdultos }}
+            {{ cantidadAdultos === 1 ? "adulto" : "adultos" }}
+            (Edad 18-90)
+          </p>
+          <p class="cantidadNinos" *ngIf="cantidadNinos >= 1">
+            <i class="fa-solid fa-child"></i>
+            {{ cantidadNinos }}
+            {{ cantidadNinos === 1 ? "niño" : "niños" }}
+            (Edad 5-17)
+          </p>
+          <p
+            class="fechaBoleto"
+            *ngIf="BoletoDataService.BoletoTemporal?.fechaBoleto"
+          >
+            <i class="fa-solid fa-calendar-days"></i>
+            {{ BoletoDataService.BoletoTemporal?.fechaBoleto }}
+          </p>
+
+          <div class="detalle-total">
+            <span>Total a pagar:</span>
+            <strong>{{ calcularTotalBoleto() | currency : "S/ " }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

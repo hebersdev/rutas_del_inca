@@ -78,24 +78,20 @@
 
 .btn-primario {
   background: var(--primary-color);
-  color: white;
+  color: #fff;
 }
 
 .btn-primario:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .btn-secundario {
-  background: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  background: var(--button-registrar-bg);
+  color: #fff;
 }
 
 .btn-secundario:hover {
-  background: #e5e7eb;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 768px) {

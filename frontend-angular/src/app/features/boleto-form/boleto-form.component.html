@@ -1,19 +1,22 @@
-<div class="reserva-form">
-  <span class="reserva-titulo">Selecciona la fecha, participantes y el idioma</span>
+<div class="boleto-form">
+  <span class="boleto-titulo"
+    >Selecciona la fecha, participantes y el idioma</span
+  >
 
-  <div class="reserva-contenido">
+  <div class="boleto-contenido">
     <div class="box-input fecha-container">
       <i class="fas fa-calendar-alt icono"></i>
       <p-calendar
-    [(ngModel)]="fechaReserva"
-    [minDate]="minDate"
-    [locale]="es"
-    dateFormat="dd M yy"
-    placeholder="Seleccionar fecha"
-    inputId="fecha"
-    styleClass="calendar-custom"
-    required>
-</p-calendar>
+        [(ngModel)]="fechaBoleto"
+        [minDate]="minDate"
+        [locale]="es"
+        dateFormat="dd M yy"
+        placeholder="Seleccionar fecha"
+        inputId="fecha"
+        styleClass="calendar-custom"
+        required
+      >
+      </p-calendar>
     </div>
 
     <div class="box-input participantes" (click)="toggleSelector()">
@@ -48,21 +51,22 @@
 
     <div class="box-input idioma-container">
       <i class="fas fa-globe icono"></i>
-      <p-dropdown 
-        [options]="idiomas" 
+      <p-dropdown
+        [options]="idiomas"
         [(ngModel)]="idiomaSeleccionado"
         placeholder="Selecciona un idioma"
         [showClear]="false"
         optionLabel="label"
         optionValue="value"
         styleClass="dropdown-custom"
-        required>
+        required
+      >
       </p-dropdown>
     </div>
 
-    <button pButton type="button" (click)="enviarReserva()" class="reservar-btn">
-      <i class="fa-solid fa-briefcase"></i>
-      Reservar lugar
+    <button pButton type="button" (click)="enviarBoleto()" class="boleto-btn">
+      <i class="fa-solid fa-ticket"></i>
+      Adquirir boleto
     </button>
   </div>
 </div>

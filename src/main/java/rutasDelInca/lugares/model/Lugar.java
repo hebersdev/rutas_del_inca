@@ -110,10 +110,9 @@ public class Lugar {
     @Column(name = "stock_nino", nullable = false)
     private Integer stockNino;
 
-    @OneToMany(mappedBy = "lugar", fetch = FetchType.LAZY ,cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "lugar", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
-    private List<Reserva> reservas = new ArrayList<>();
-
+    private List<Boleto> boletos = new ArrayList<>();
 
     public Lugar() {
     }
@@ -158,12 +157,12 @@ public class Lugar {
         this.stockNino = stockNino;
     }
 
-    public List<Reserva> getReservas() {
-        return reservas;
+    public List<Boleto> getBoletos() {
+        return boletos;
     }
 
-    public void setReservas(List<Reserva> reservas) {
-        this.reservas = reservas;
+    public void setBoletos(List<Boleto> boletos) {
+        this.boletos = boletos;
     }
 
     public String getDescripcion() {

@@ -5,28 +5,28 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-import rutasDelInca.lugares.model.Reserva;
+import rutasDelInca.lugares.model.Boleto;
 import rutasDelInca.lugares.model.Usuario;
 import rutasDelInca.lugares.repository.UsuarioRepository;
-import rutasDelInca.lugares.service.ReservaServiceImpl;
+import rutasDelInca.lugares.service.BoletoServiceImpl;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/reservas")
+@RequestMapping("/boletos")
 @CrossOrigin(origins = "http://localhost:4200")
-public class ReservaController {
+public class VentaController {
 
-    private final ReservaServiceImpl reservaService;
+    private final BoletoServiceImpl BoletoService;
     private final UsuarioRepository usuarioRepository;
 
-    public ReservaController(ReservaServiceImpl reservaService, UsuarioRepository usuarioRepository) {
-        this.reservaService = reservaService;
+    public VentaController(BoletoServiceImpl BoletoService, UsuarioRepository usuarioRepository) {
+        this.BoletoService = BoletoService;
         this.usuarioRepository = usuarioRepository;
     }
 
     @PostMapping
-    public ResponseEntity<?> crearReserva(@RequestBody Reserva reserva) {
+    public ResponseEntity<?> crearBoleto(@RequestBody Boleto boleto) {
         try {
             // Obtener el usuario autenticado del contexto de seguridad
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -36,12 +36,12 @@ public class ReservaController {
             Usuario usuario = usuarioRepository.findByUsername(username)
                     .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + username));
 
-            // Asignar el usuario completo a la reserva
-            reserva.setUsuario(usuario);
+            // Asignar el usuario completo a la boleto
+            boleto.setUsuario(usuario);
 
-            // Crear la reserva
-            Reserva nuevaReserva = reservaService.crearReserva(reserva);
-            return ResponseEntity.status(HttpStatus.CREATED).body(nuevaReserva);
+            // Crear la boleto
+            Boleto nuevaBoleto = BoletoService.crearBoleto(boleto);
+            return ResponseEntity.status(HttpStatus.CREATED).body(nuevaBoleto);
 
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -53,24 +53,24 @@ public class ReservaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Reserva>> listarReservas() {
-        return ResponseEntity.ok(reservaService.listarReservas());
+    public ResponseEntity<List<Boleto>> listarBoletos() {
+        return ResponseEntity.ok(BoletoService.listarBoletos());
     }
 
     @PutMapping("/{id}/pagar")
-    public ResponseEntity<Reserva> pagarReserva(@PathVariable Long id) {
-        Reserva pagada = reservaService.pagarReserva(id);
+    public ResponseEntity<Boleto> pagarBoleto(@PathVariable Long id) {
+        Boleto pagada = BoletoService.pagarBoleto(id);
         return ResponseEntity.ok(pagada);
     }
 
     @PutMapping("/{id}/cancelar")
-    public ResponseEntity<Reserva> cancelarReserva(@PathVariable Long id) {
-        Reserva cancelada = reservaService.cancelarReserva(id);
+    public ResponseEntity<Boleto> cancelarBoleto(@PathVariable Long id) {
+        Boleto cancelada = BoletoService.cancelarBoleto(id);
         return ResponseEntity.ok(cancelada);
     }
 
     @GetMapping("/usuario/{id_usuario}")
-    public ResponseEntity<List<Reserva>> listarPorUsuario(@PathVariable Long id_usuario) {
-        return ResponseEntity.ok(reservaService.listarPorUsuario(id_usuario));
+    public ResponseEntity<List<Boleto>> listarPorUsuario(@PathVariable Long id_usuario) {
+        return ResponseEntity.ok(BoletoService.listarPorUsuario(id_usuario));
     }
 }

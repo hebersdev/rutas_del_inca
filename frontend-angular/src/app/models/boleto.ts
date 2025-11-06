@@ -1,10 +1,10 @@
-export interface Reserva {
-  id_reserva: number;
+export interface Boleto {
+  id_Boleto: number;
   usuario: any;
   lugar: any;
   cantidadAdultos: number;
   cantidadNinos: number;
-  fechaReserva: string;
+  fechaBoleto: string;
   idiomaTour : string;
   total?: number;
   estadoPago?: string;

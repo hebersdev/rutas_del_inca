@@ -5,13 +5,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "reservas")
-public class Reserva {
+@Table(name = "Boletos")
+public class Boleto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_reserva")
-    private Long id_reserva;
+    @Column(name = "id_Boleto")
+    private Long id_Boleto;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_usuario")
@@ -34,8 +34,8 @@ public class Reserva {
     @Column(name = "cantidad_ninos", nullable = false)
     private int cantidadNinos;
 
-    @Column(name = "fecha_reserva", nullable = false)
-    private LocalDate fechaReserva;
+    @Column(name = "fecha_Boleto", nullable = false)
+    private LocalDate fechaBoleto;
 
     @Column(nullable = false)
     private double total;
@@ -50,15 +50,15 @@ public class Reserva {
     @Column(name = "codigo_transaccion", length = 500)
     private String codigoTransaccion;
 
-    public Reserva() {
+    public Boleto() {
     }
 
-    public Long getId_reserva() {
-        return id_reserva;
+    public Long getId_Boleto() {
+        return id_Boleto;
     }
 
-    public void setId_reserva(Long id_reserva) {
-        this.id_reserva = id_reserva;
+    public void setId_Boleto(Long id_Boleto) {
+        this.id_Boleto = id_Boleto;
     }
 
     public Usuario getUsuario() {
@@ -109,12 +109,12 @@ public class Reserva {
         this.cantidadNinos = cantidadNinos;
     }
 
-    public LocalDate getFechaReserva() {
-        return fechaReserva;
+    public LocalDate getFechaBoleto() {
+        return fechaBoleto;
     }
 
-    public void setFechaReserva(LocalDate fechaReserva) {
-        this.fechaReserva = fechaReserva;
+    public void setFechaBoleto(LocalDate fechaBoleto) {
+        this.fechaBoleto = fechaBoleto;
     }
 
     public double getTotal() {

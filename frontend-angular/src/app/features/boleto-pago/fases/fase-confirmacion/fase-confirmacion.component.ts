@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { ReservaService } from '../../../../core/services/reserva.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { BoletoService } from '../../../../core/services/boleto.service';
 
 @Component({
   selector: 'app-fase-confirmacion',
@@ -11,13 +11,13 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./fase-confirmacion.component.css']
 })
 export class FaseConfirmacionComponent implements OnChanges {
-  @Input() id_reserva?: number;
+  @Input() id_Boleto?: number;
   @Input() exito: boolean = false;
 
-  constructor(private reservaService: ReservaService) {}
+  constructor(private boletoService: BoletoService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['id_reserva']) {
+    if (changes['id_Boleto']) {
     }
   }
 
@@ -25,13 +25,13 @@ export class FaseConfirmacionComponent implements OnChanges {
   }
 
   descargarComprobante() {
-    if (this.id_reserva) {
-      this.reservaService.generarComprobante(this.id_reserva).subscribe({
+    if (this.id_Boleto) {
+      this.boletoService.generarComprobante(this.id_Boleto).subscribe({
         next: (pdfBlob) => {
           const url = window.URL.createObjectURL(pdfBlob);
           const link = document.createElement('a');
           link.href = url;
-          link.download = `comprobante_reserva_${this.id_reserva}.pdf`;
+          link.download = `comprobante_Boleto_${this.id_Boleto}.pdf`;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -42,7 +42,7 @@ export class FaseConfirmacionComponent implements OnChanges {
         }
       });
     } else {
-      alert('No se encontró información de la reserva para descargar.');
+      alert('No se encontró información de la boleto para descargar.');
     }
   }
 }

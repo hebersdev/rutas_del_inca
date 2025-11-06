@@ -20,15 +20,20 @@
               <i class="fa-regular fa-calendar-check icono"></i>
               <div class="contenido-texto">
                 <dt>Cancelación gratuita</dt>
-                <dd>Cancela con hasta 24 horas de antelación y recibe un reembolso completo</dd>
+                <dd>
+                  Cancela con hasta 24 horas de antelación y recibe un reembolso
+                  completo
+                </dd>
               </div>
             </div>
 
             <div class="fila-item">
               <i class="fa-regular fa-credit-card icono"></i>
               <div class="contenido-texto">
-                <dt>Reservar ahora y pagar después</dt>
-                <dd>Planes flexibles: reserva tu plaza de inmediato, sin que se te haga el cargo hoy.</dd>
+                <dt>Compra instantánea</dt>
+                <dd>
+                  Obtén tu boleto al instante, sin necesidad de realizar una reserva previa.
+                </dd>
               </div>
             </div>
 
@@ -36,7 +41,10 @@
               <i class="fa-solid fa-clock-rotate-left icono"></i>
               <div class="contenido-texto">
                 <dt>Duración {{ lugar.duracionTour }} horas</dt>
-                <dd>Suele estar disponible por la mañana. Comprueba la disponibilidad para ver los horarios de inicio</dd>
+                <dd>
+                  Suele estar disponible por la mañana. Comprueba la
+                  disponibilidad para ver los horarios de inicio
+                </dd>
               </div>
             </div>
 
@@ -44,13 +52,15 @@
               <i class="fa-solid fa-user-tie icono"></i>
               <div class="contenido-texto">
                 <dt>Guía</dt>
-                <dd>{{ lugar.idiomasTour | arrayToString | enumFormat }} </dd>
+                <dd>{{ lugar.idiomasTour | arrayToString | enumFormat }}</dd>
               </div>
             </div>
-<app-reserva-form 
-    [lugarId]="lugar.id_lugar"
-    (reservaDatos)="recibirDatos($event)">
-</app-reserva-form>          </dl>
+            <app-boleto-form
+              [lugarId]="lugar.id_lugar"
+              (BoletoDatos)="recibirDatos($event)"
+            >
+            </app-boleto-form>
+          </dl>
         </section>
 
         <div class="secciones-contenedor">
@@ -67,7 +77,7 @@
             </div>
           </section>
 
-          <hr class="separator">
+          <hr class="separator" />
 
           <section class="seccion-dos-columnas">
             <div class="seccion-titulo">
@@ -75,26 +85,32 @@
             </div>
             <div class="seccion-contenido">
               <div class="informacion-general-detalle-wrapper">
-                <p [class.texto-recortado]="!mostrarDetalleCompleto && lugar.detalle.length > 200">
+                <p
+                  [class.texto-recortado]="
+                    !mostrarDetalleCompleto && lugar.detalle.length > 200
+                  "
+                >
                   {{ lugar.detalle }}
                 </p>
-                <span 
-                  class="ver-mas-link" 
-                  *ngIf="lugar.detalle.length > 200 && !mostrarDetalleCompleto" 
-                  (click)="mostrarDetalleCompleto = true">
+                <span
+                  class="ver-mas-link"
+                  *ngIf="lugar.detalle.length > 200 && !mostrarDetalleCompleto"
+                  (click)="mostrarDetalleCompleto = true"
+                >
                   Ver más
                 </span>
-                <span 
-                  class="ver-menos-link" 
-                  *ngIf="mostrarDetalleCompleto" 
-                  (click)="mostrarDetalleCompleto = false">
+                <span
+                  class="ver-menos-link"
+                  *ngIf="mostrarDetalleCompleto"
+                  (click)="mostrarDetalleCompleto = false"
+                >
                   Ver menos
                 </span>
               </div>
             </div>
           </section>
 
-          <hr class="separator">
+          <hr class="separator" />
 
           <section class="seccion-dos-columnas">
             <div class="seccion-titulo">
@@ -103,13 +119,14 @@
             <div class="seccion-contenido">
               <ul>
                 <li *ngFor="let item of lugar.incluye">
-                  <i class="fa-solid fa-check" style="color: #35b71c;"></i> {{ item }}
+                  <i class="fa-solid fa-check" style="color: #35b71c"></i>
+                  {{ item }}
                 </li>
               </ul>
             </div>
           </section>
 
-          <hr class="separator">
+          <hr class="separator" />
 
           <section class="seccion-dos-columnas seccion-disc">
             <div class="seccion-titulo">
@@ -124,20 +141,27 @@
             </div>
           </section>
 
-          <hr class="separator">
+          <hr class="separator" />
           <section class="seccion-dos-columnas">
             <div class="seccion-titulo">
               <h3>Punto de encuentro</h3>
             </div>
-            <div class="seccion-contenido" style="display: flex; gap: 0.5rem; align-items: end;">
-              <a [href]="lugar.linkDireccion" target="_blank" class="google-maps-link">
+            <div
+              class="seccion-contenido"
+              style="display: flex; gap: 0.5rem; align-items: end"
+            >
+              <a
+                [href]="lugar.linkDireccion"
+                target="_blank"
+                class="google-maps-link"
+              >
                 Abrir en Google Maps
               </a>
               <i class="fa-solid fa-arrow-right"></i>
             </div>
           </section>
 
-          <hr class="separator">
+          <hr class="separator" />
 
           <section class="seccion-dos-columnas">
             <div class="seccion-titulo">
@@ -146,12 +170,14 @@
             <div class="seccion-contenido">
               <ul>
                 <li *ngFor="let item of lugar.permitido">
-                  <i class="fa-solid fa-check" style="color: #35b71c;"></i> {{ item }}
+                  <i class="fa-solid fa-check" style="color: #35b71c"></i>
+                  {{ item }}
                 </li>
               </ul>
               <ul>
                 <li *ngFor="let item of lugar.noPermitido">
-                  <i class="fa-solid fa-xmark" style="color: #f50f32;"></i> {{ item }}
+                  <i class="fa-solid fa-xmark" style="color: #f50f32"></i>
+                  {{ item }}
                 </li>
               </ul>
             </div>
@@ -167,16 +193,14 @@
             <span>por persona</span>
           </div>
           <div class="btn-compra">
-            <button>Ver disponibilidad</button>
+            <button>Comprar ahora</button>
           </div>
-      </div>
-          <div class="informacion-compra">
-          <span>Reserva ahora y paga después para asegurar tu plaza sin que se realice ningún cargo hoy.</span>
         </div>
-        </div>
-
+        <div class="informacion-compra">
+          <span>Tu compra se confirma al instante. Recibe tu boleto de inmediato.</span>
       </div>
     </div>
   </div>
+</div>
 
 <app-footer></app-footer>

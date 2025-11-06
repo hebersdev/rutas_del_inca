@@ -2,9 +2,9 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { MetodoPago } from '../../../../models/metodoPago';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ReservaService } from '../../../../core/services/reserva.service';
-import { ReservaDataService } from '../../../../core/services/reserva-data.service';
 import { FaseConfirmacionComponent } from '../fase-confirmacion/fase-confirmacion.component';
+import { BoletoDataService } from '../../../../core/services/boleto-data.service';
+import { BoletoService } from '../../../../core/services/boleto.service';
 
 @Component({
   selector: 'app-fase-metodo-pago',
@@ -41,7 +41,7 @@ export class FaseMetodoPagoComponent {
     { id: 'tarjeta-credito-debito', nombre: 'Tarjeta de crédito o débito', imagen: '<i class="fa-regular fa-credit-card"></i>', descripcion: 'Paga de forma segura con tu tarjeta de crédito o débito.', textoBoton: 'Pagar con' }
   ];
 
-  constructor(private reservaService: ReservaService, public reservaDataService: ReservaDataService) {}
+  constructor(private boletoService: BoletoService, public BoletoDataService: BoletoDataService) {}
 
   esIcono(imagen: string): boolean {
     return imagen?.includes('</i>') || imagen?.startsWith('<i');
@@ -141,25 +141,25 @@ export class FaseMetodoPagoComponent {
   }
 
   procesarPago(metodoPagoId: string) {
-    const lugar = this.reservaDataService.lugarSeleccionado;
-    const reserva = this.reservaDataService.reservaTemporal;
+    const lugar = this.BoletoDataService.lugarSeleccionado;
+    const boleto = this.BoletoDataService.BoletoTemporal;
 
-    if (!lugar || !reserva) {
-      this.mensaje = 'Faltan datos para procesar la reserva.';
+    if (!lugar || !boleto) {
+      this.mensaje = 'Faltan datos para procesar la boleto.';
       return;
     }
 
     this.cargando = true;
     this.mensaje = 'Procesando pago...';
 
-    const payloadReserva = {
+    const payloadBoleto = {
       lugar: { id_lugar: lugar.id_lugar },
       nombreLugar: lugar.nombre,
-      cantidadAdultos: reserva.cantidadAdultos,
-      cantidadNinos: reserva.cantidadNinos,
-      fechaReserva: reserva.fechaReserva,
-      idiomaTour: reserva.idiomaTour,
-      total: this.calcularTotal(reserva),
+      cantidadAdultos: boleto.cantidadAdultos,
+      cantidadNinos: boleto.cantidadNinos,
+      fechaBoleto: boleto.fechaBoleto,
+      idiomaTour: boleto.idiomaTour,
+      total: this.calcularTotal(boleto),
       estadoPago: 'PAGADO',
       metodoPago: metodoPagoId,
       ...(metodoPagoId === 'tarjeta-credito-debito' && {
@@ -170,29 +170,29 @@ export class FaseMetodoPagoComponent {
       })
     };
 
-    this.reservaService.crearReserva(payloadReserva).subscribe({
-      next: (reservaCreada) => {
+    this.boletoService.crearBoleto(payloadBoleto).subscribe({
+      next: (BoletoCreada) => {
         this.cargando = false;
-        this.mensaje = 'Reserva completada exitosamente.';
-        this.reservaDataService.reservaTemporal = reservaCreada;
+        this.mensaje = 'Boleto adquirido exitosamente.';
+        this.BoletoDataService.BoletoTemporal = BoletoCreada;
 
-        if (reservaCreada && reservaCreada.id_reserva) {
-          this.pagoExitoso.emit(reservaCreada.id_reserva);
+        if (BoletoCreada && BoletoCreada.id_Boleto) {
+          this.pagoExitoso.emit(BoletoCreada.id_Boleto);
         } else {
-          this.mensaje = 'Error: No se pudo obtener el ID de la reserva.';
+          this.mensaje = 'Error: No se pudo obtener el ID del boleto.';
         }
       },
       error: (err) => {
         this.cargando = false;
-        this.mensaje = 'No se pudo completar la reserva: ' + (err.error?.message || err.message);
+        this.mensaje = 'No se pudo completar la compra del boleto: ' + (err.error?.message || err.message);
         this.pagoPendiente.emit();
       }
     });
   }
 
-  calcularTotal(reserva: any): number {
+  calcularTotal(boleto: any): number {
     const baseAdulto = 50;
     const baseNino = 25;
-    return (reserva.cantidadAdultos || 0) * baseAdulto + (reserva.cantidadNinos || 0) * baseNino;
+    return (boleto.cantidadAdultos || 0) * baseAdulto + (boleto.cantidadNinos || 0) * baseNino;
   }
 }

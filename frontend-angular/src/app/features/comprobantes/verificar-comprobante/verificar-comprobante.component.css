@@ -177,7 +177,7 @@
 .tarjeta--exito { border-left: 6px solid var(--button-registrar-bg); }
 .tarjeta--error { border-left: 6px solid var(--button-limpiar-bg); }
 
-.detalle-reserva .fila-detalle {
+.detalle-boleto .fila-detalle {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

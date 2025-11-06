@@ -14,10 +14,10 @@ import java.util.stream.Collectors;
 @Table(name = "usuario")
 public class Usuario implements UserDetails {
 
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        @Column(name = "id_usuario")
-        private Long idUsuario;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_usuario")
+    private Long idUsuario;
 
     @NotBlank(message = "El nombre de usuario es obligatorio")
     @Size(min = 4, max = 20, message = "El nombre de usuario debe tener entre 4 y 20 caracteres")
@@ -46,7 +46,7 @@ public class Usuario implements UserDetails {
 
     @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
     @JsonIgnore
-    private List<Reserva> reservas = new ArrayList<>();
+    private List<Boleto> boletos = new ArrayList<>();
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -106,12 +106,12 @@ public class Usuario implements UserDetails {
         this.idUsuario = idUsuario;
     }
 
-    public List<Reserva> getReservas() {
-        return reservas;
+    public List<Boleto> getBoletos() {
+        return boletos;
     }
 
-    public void setReservas(List<Reserva> reservas) {
-        this.reservas = reservas;
+    public void setBoletos(List<Boleto> boletos) {
+        this.boletos = boletos;
     }
 
     public void setUsername(String username) {

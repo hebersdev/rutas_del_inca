@@ -6,9 +6,9 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { DividerModule } from 'primeng/divider';
 import { CardModule } from 'primeng/card';
-import { ReservaDataService } from '../../../../core/services/reserva-data.service';
 import { IftaLabelModule } from 'primeng/iftalabel';
 import { AuthService } from '../../../auth/auth.service';
+import { BoletoDataService } from '../../../../core/services/boleto-data.service';
 
 @Component({
   selector: 'app-fase-datos',
@@ -20,7 +20,7 @@ import { AuthService } from '../../../auth/auth.service';
     ButtonModule,
     InputTextModule,
     DividerModule,
-    CardModule, 
+    CardModule,
     IftaLabelModule
   ],
   templateUrl: './fase-datos.component.html',
@@ -36,8 +36,8 @@ export class FaseDatosComponent implements OnInit {
   precioTotal: number = 0;
 
   constructor(
-    private reservaDataService: ReservaDataService, 
-    private authService: AuthService 
+    private BoletoDataService: BoletoDataService,
+    private authService: AuthService
   ) {}
 
   ngOnInit() {
@@ -48,7 +48,7 @@ export class FaseDatosComponent implements OnInit {
 
   cargarDatosUsuario() {
     const userData = this.authService.getUserData();
-    
+
     if (userData) {
       this.nombre = userData.nombre || '';
       this.correo = userData.email || userData.username || '';
@@ -62,7 +62,7 @@ export class FaseDatosComponent implements OnInit {
   }
 
   actualizarAcompanantes() {
-    const totalPersonas = (this.reservaDataService.reservaTemporal?.cantidadAdultos || 1) - 1;
+    const totalPersonas = (this.BoletoDataService.BoletoTemporal?.cantidadAdultos || 1) - 1;
     this.personas = Array.from({ length: Math.max(0, totalPersonas) }, () => ({
       nombres: '',
       apellidos: '',
@@ -71,9 +71,9 @@ export class FaseDatosComponent implements OnInit {
   }
 
   calcularPrecioTotal() {
-    if (this.lugar && this.reservaDataService.reservaTemporal) {
-      const cantidadAdultos = this.reservaDataService.reservaTemporal.cantidadAdultos || 0;
-      const cantidadNinos = this.reservaDataService.reservaTemporal.cantidadNinos || 0;
+    if (this.lugar && this.BoletoDataService.BoletoTemporal) {
+      const cantidadAdultos = this.BoletoDataService.BoletoTemporal.cantidadAdultos || 0;
+      const cantidadNinos = this.BoletoDataService.BoletoTemporal.cantidadNinos || 0;
 
       this.precioTotal = (cantidadAdultos * this.lugar.precio) + (cantidadNinos * this.lugar.precio * 0.5);
     }

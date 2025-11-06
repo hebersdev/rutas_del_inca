@@ -4,26 +4,25 @@ import { FormsModule } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LugaresService } from '../../core/services/lugares.service';
 
 @Component({
-  selector: 'app-reserva-form',
+  selector: 'app-boleto-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, CalendarModule, ButtonModule, DropdownModule, HttpClientModule],
-  templateUrl: './reserva-form.component.html',
-  styleUrls: ['./reserva-form.component.css']
+  imports: [CommonModule, FormsModule, CalendarModule, ButtonModule, DropdownModule],
+  templateUrl: './boleto-form.component.html',
+  styleUrls: ['./boleto-form.component.css']
 })
-export class ReservaFormComponent implements OnInit {
+export class BoletoFormComponent implements OnInit {
   @Input() lugarId?: number;
-  @Output() reservaDatos = new EventEmitter<{
-    fechaReserva: string;
+  @Output() BoletoDatos = new EventEmitter<{
+    fechaBoleto: string;
     cantidadAdultos: number;
     cantidadNinos: number;
     idiomaTour: string;
   }>();
 
-  fechaReserva!: Date;
+  fechaBoleto!: Date;
   cantidadAdultos = 1;
   cantidadNinos = 0;
   mostrarSelector = false;
@@ -68,13 +67,13 @@ export class ReservaFormComponent implements OnInit {
         if (lugar.idiomasTour && Array.isArray(lugar.idiomasTour)) {
           this.idiomas = lugar.idiomasTour.map((idioma: any) => {
             const valorIdioma = typeof idioma === 'string' ? idioma : idioma.value || idioma;
-            
+
             return {
               label: this.formatearIdioma(valorIdioma),
               value: valorIdioma
             };
           });
-          
+
           if (this.idiomas.length > 0) {
             this.idiomaSeleccionado = this.idiomas[0].value;
           }
@@ -89,12 +88,12 @@ export class ReservaFormComponent implements OnInit {
   formatearIdioma(idioma: string): string {
     const formatos: { [key: string]: string } = {
       'ESPAÑOL': 'Español',
-      'INGLES': 'Inglés', 
+      'INGLES': 'Inglés',
       'FRANCES': 'Francés',
       'JAPONES': 'Japonés',
       'PORTUGUES': 'Portugués'
     };
-    
+
     return formatos[idioma] || idioma.charAt(0) + idioma.slice(1).toLowerCase();
   }
 
@@ -144,17 +143,17 @@ export class ReservaFormComponent implements OnInit {
     return 'Participantes';
   }
 
-  enviarReserva() {
-    if (!this.fechaReserva || !this.idiomaSeleccionado) {
+  enviarBoleto() {
+    if (!this.fechaBoleto || !this.idiomaSeleccionado) {
       alert('Por favor selecciona la fecha y el idioma del tour.');
       return;
     }
 
-    const fechaISO = this.fechaReserva.toISOString();
+    const fechaISO = this.fechaBoleto.toISOString();
     const fechaSolo = fechaISO.split('T')[0];
 
-    this.reservaDatos.emit({
-      fechaReserva: fechaSolo,
+    this.BoletoDatos.emit({
+      fechaBoleto: fechaSolo,
       cantidadAdultos: this.cantidadAdultos,
       cantidadNinos: this.cantidadNinos,
       idiomaTour: this.idiomaSeleccionado

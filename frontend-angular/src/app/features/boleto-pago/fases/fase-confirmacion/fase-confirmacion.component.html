@@ -1,19 +1,18 @@
 <div class="confirmacion-container">
   <div class="confirmacion-card">
-
     <div *ngIf="exito; else pendiente" class="estado-exito">
       <div class="icono-exito">
         <i class="fas fa-check-circle"></i>
       </div>
-      <h2 class="titulo-exito">¡Reserva Confirmada!</h2>
+      <h2 class="titulo-exito">¡Boleto Confirmado!</h2>
       <p class="mensaje-exito">
-        Tu pago ha sido procesado exitosamente y tu reserva está confirmada.
+        Tu pago ha sido procesado exitosamente y tu boleto está confirmado.
       </p>
 
       <button
         class="btn-secundario"
         (click)="descargarComprobante()"
-        [disabled]="!id_reserva"
+        [disabled]="!id_Boleto"
       >
         <i class="fas fa-file-pdf"></i>
         Descargar comprobante
@@ -27,11 +26,10 @@
         </div>
         <h2 class="titulo-pendiente">Pago en Proceso</h2>
         <p class="mensaje-pendiente">
-          Tu reserva ha sido creada y estamos procesando tu pago. Recibirás una
+          Tu boleto ha sido creada y estamos procesando tu pago. Recibirás una
           confirmación por correo electrónico pronto.
         </p>
       </div>
     </ng-template>
-
   </div>
 </div>

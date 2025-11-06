@@ -4,16 +4,16 @@ import { Lugar } from '../../models/lugar';
 @Injectable({
   providedIn: 'root'
 })
-export class ReservaDataService {
+export class BoletoDataService {
 
   lugarSeleccionado: Lugar | null = null;
-  reservaTemporal: { fechaReserva: string; idiomaTour : string; cantidadAdultos: number; cantidadNinos: number } | null = null;
+  BoletoTemporal: { fechaBoleto: string; idiomaTour : string; cantidadAdultos: number; cantidadNinos: number } | null = null;
 
   constructor() { }
 
   limpiarDatos() {
     this.lugarSeleccionado = null;
-    this.reservaTemporal = null;
+    this.BoletoTemporal = null;
   }
   
 }

@@ -1,4 +1,4 @@
-.proceso-reserva {
+.proceso-boleto {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -79,7 +79,7 @@
 }
 .cantidadAdultos,
 .cantidadNinos,
-.fechaReserva {
+.fechaBoleto {
   font-size: 14px;
   font-weight: 600;
   color: var(--label-secondary);
@@ -92,7 +92,7 @@
 
 .cantidadAdultos i,
 .cantidadNinos i,
-.fechaReserva i {
+.fechaBoleto i {
   color: var(--primary-color);
   width: 16px;
 }
@@ -116,7 +116,7 @@
 }
 
 @media (max-width: 900px) {
-  .proceso-reserva {
+  .proceso-boleto {
     flex-wrap: wrap;
     gap: 1rem;
   }
