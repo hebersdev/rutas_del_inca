@@ -40,12 +40,10 @@ public class UsuarioService {
 
     @Transactional
     public Usuario registrarUsuario(Usuario usuario) {
-        if (usuarioRegisterRepository.existsByUsername(usuario.getUsername())) {
-            throw new RuntimeException("El nombre de usuario ya está en uso");
-        }
-        if (usuarioRegisterRepository.existsByEmail(usuario.getEmail())) {
+        if (usuarioRegisterRepository.existsByEmail(usuario.getUsername())) {
             throw new RuntimeException("El email ya está registrado");
         }
+
 
         return guardarUsuario(usuario);
     }
@@ -54,12 +52,13 @@ public class UsuarioService {
         return usuarioRegisterRepository.findAll();
     }
 
-    public boolean existeEmail(String email) {
-        return usuarioRegisterRepository.existsByEmail(email);
+    public Usuario buscarPorEmail(String email) {
+        return usuarioRegisterRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado con email: " + email));
     }
 
-    public boolean existeUsername(String username) {
-        return usuarioRegisterRepository.existsByUsername(username);
+    public boolean existeEmail(String email) {
+        return usuarioRegisterRepository.existsByEmail(email);
     }
 
     public void eliminarUsuario(Long id) {
@@ -70,18 +69,9 @@ public class UsuarioService {
         return usuarioRegisterRepository.findById(id);
     }
 
-    public Usuario buscarPorUsername(String username) {
-        return usuarioRegisterRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
-    }
-
-    public Optional<Usuario> buscarPorEmail(String email) {
-        return usuarioRegisterRepository.findByEmail(email);
-    }
-
-    public boolean esAdmin(String username) {
+    public boolean esAdmin(String email) {
         try {
-            Usuario usuario = buscarPorUsername(username);
+            Usuario usuario = buscarPorEmail(email);
             return usuario.getRoles().stream()
                     .anyMatch(rol -> RoleName.ROLE_ADMIN.equals(rol.getName()));
         } catch (UsernameNotFoundException e) {
@@ -89,9 +79,9 @@ public class UsuarioService {
         }
     }
 
-    public boolean tieneRol(String username, RoleName rol) {
+    public boolean tieneRol(String email, RoleName rol) {
         try {
-            Usuario usuario = buscarPorUsername(username);
+            Usuario usuario = buscarPorEmail(email);
             return usuario.getRoles().stream()
                     .anyMatch(userRol -> rol.equals(userRol.getName()));
         } catch (UsernameNotFoundException e) {

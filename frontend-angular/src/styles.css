@@ -34,9 +34,10 @@ body {
   --hover-bg: #E0E0E5;
   --border-color: #BDBDBE;
   --input-bg: #FAFAFA;
-  --button-registrar-bg:#1F9C3C;
+  --button-registrar-bg:#1bb03e;
   --button-limpiar-bg: #ED5B24;
   --separator-primary: #EBEEF1;
+  --text-error: #BD2E0D;
 }
 
 .dark-theme {
@@ -50,5 +51,6 @@ body {
   --button-registrar-bg:#1F9C3C;
   --button-limpiar-bg: #ED5B24;
   --separator-primary: #494D58;
+  --text-error: #D4320D;
 
 }

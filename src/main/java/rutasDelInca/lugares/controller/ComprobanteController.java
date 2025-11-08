@@ -335,7 +335,7 @@ public class ComprobanteController {
 
             return ResponseEntity.ok()
                     .header(HttpHeaders.CONTENT_DISPOSITION,
-                            "attachment; filename=comprobante_Boleto_" + boleto.getId_Boleto() + ".pdf")
+                            "attachment; filename=" + boleto.getUsuario() + " COMPROBANTE DEL BOLETO " + boleto.getId_Boleto() + ".pdf")
                     .contentType(MediaType.APPLICATION_PDF)
                     .contentLength(pdfBytes.length)
                     .body(new ByteArrayResource(pdfBytes));

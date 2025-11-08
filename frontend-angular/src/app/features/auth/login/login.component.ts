@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Usuario } from '../../../models/usuario';
 import { Router } from '@angular/router';
 
 @Component({
@@ -14,13 +13,9 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   modo: 'login' | 'register' = 'login';
   showPassword = false;
-  usuario: Usuario = { 
-    username: '', 
-    nombre: '', 
-    email: '', 
-    password: '', 
-    roles: [] 
-  };
+  email = '';
+  nombre = '';
+  password = '';
   mensaje = '';
   loading = false;
 
@@ -29,7 +24,9 @@ export class LoginComponent {
   toggleModo(nuevoModo: 'login' | 'register') {
     this.modo = nuevoModo;
     this.mensaje = '';
-    this.usuario = { username: '', nombre: '', email: '', password: '', roles: [] };
+    this.email = '';
+    this.nombre = '';
+    this.password = '';
   }
 
   togglePassword() {
@@ -48,14 +45,20 @@ export class LoginComponent {
   }
 
   private registrar() {
-    this.authService.register(this.usuario).subscribe({
+    
+    const usuario = {
+      email: this.email,
+      nombre: this.nombre,
+      password: this.password
+    };
+     console.log('Registrando usuario:', usuario);
+
+    this.authService.register(usuario).subscribe({
       next: (res: any) => {
         this.mensaje = res.mensaje || 'Registro exitoso';
         this.loading = false;
-        
-        setTimeout(() => {
-          this.toggleModo('login');
-        }, 2000);
+
+        setTimeout(() => this.toggleModo('login'), 2000);
       },
       error: (err) => {
         this.mensaje = err.error?.error || err.error || 'Error en el registro';
@@ -66,18 +69,12 @@ export class LoginComponent {
 
   private login() {
     this.authService.login({
-      username: this.usuario.username,
-      password: this.usuario.password!
+      email: this.email,
+      password: this.password
     }).subscribe({
-      next: (res: any) => {
+      next: () => {
         this.mensaje = 'Login exitoso';
         this.loading = false;
-        
-        if (res.token) {
-          localStorage.setItem('token', res.token);
-          localStorage.setItem('user', JSON.stringify(res));
-        }
-
         this.redirigirSegunRol();
       },
       error: (err) => {
@@ -93,16 +90,13 @@ export class LoginComponent {
     } else {
       this.router.navigate(['/']);
     }
-}
+  }
 
   get formularioValido(): boolean {
     if (this.modo === 'login') {
-      return !!this.usuario.username && !!this.usuario.password;
+      return !!this.email && !!this.password;
     } else {
-      return !!this.usuario.username && 
-            !!this.usuario.password && 
-            !!this.usuario.email && 
-            !!this.usuario.nombre;
+      return !!this.email && !!this.password && !!this.nombre;
     }
   }
 }

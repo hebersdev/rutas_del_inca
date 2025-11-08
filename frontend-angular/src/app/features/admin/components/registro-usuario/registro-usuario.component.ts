@@ -4,7 +4,7 @@ import { Usuario } from '../../../../models/usuario';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UsuariosService } from '../../../../core/services/usuarios.service';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Role } from '../../../../models/role';
 
@@ -22,22 +22,58 @@ export class RegistroUsuarioComponent {
   errores: ErrorResponse = {};
   cargando: boolean = false;
   fuerzaPassword: string = '';
+  esEdicion: boolean = false;
+  usuarioId?: number;
 
   constructor(
     private fb: FormBuilder,
     private usuarioService: UsuariosService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.usuarioForm = this.createForm();
   }
 
   ngOnInit(): void {
     this.cargarRoles();
+    this.verificarEdicion();
+  }
+
+  verificarEdicion(): void {
+    this.route.params.subscribe(params => {
+      if (params['id']) {
+        this.esEdicion = true;
+        this.usuarioId = +params['id'];
+        this.cargarUsuario(this.usuarioId);
+      }
+    });
+  }
+
+  cargarUsuario(id: number): void {
+    this.usuarioService.obtenerUsuario(id).subscribe({
+      next: (response) => {
+        const usuario = response.usuario;
+        this.usuarioForm.patchValue({
+          email: usuario.email,
+          nombre: usuario.nombre,
+          roles: usuario.roles
+        });
+
+        if (this.esEdicion) {
+          this.usuarioForm.get('email')?.disable();
+          this.usuarioForm.get('nombre')?.disable();
+          // Remover completamente el campo password en edición
+          this.usuarioForm.removeControl('password');
+        }
+      },
+      error: (error) => {
+        this.mostrarError('Error al cargar usuario');
+      }
+    });
   }
 
   createForm(): FormGroup {
     return this.fb.group({
-      username: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(20)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       nombre: ['', [Validators.required, Validators.maxLength(50)]],
@@ -46,15 +82,11 @@ export class RegistroUsuarioComponent {
   }
 
   cargarRoles(): void {
-    console.log('🔄 Cargando roles...');
-    
     this.usuarioService.listarRoles().subscribe({
       next: (roles) => {
-        console.log('✅ Roles cargados del backend:', roles);
         this.rolesDisponibles = roles;
       },
       error: (error) => {
-        console.error('❌ Error al cargar roles:', error);
         this.rolesDisponibles = [
           { id: 1, name: 'ROLE_ADMIN' },
           { id: 2, name: 'ROLE_USUARIO' },
@@ -67,7 +99,7 @@ export class RegistroUsuarioComponent {
   onSubmit(): void {
     if (this.usuarioForm.valid) {
       this.cargando = true;
-      const usuario: Usuario = this.usuarioForm.value;
+      let usuario: Usuario = this.usuarioForm.getRawValue();
 
       if (usuario.roles && usuario.roles.length > 0) {
         usuario.roles = usuario.roles.map(role => ({
@@ -76,39 +108,67 @@ export class RegistroUsuarioComponent {
         }));
       }
 
-      console.log('📤 Usuario a enviar:', usuario);
-      console.log('🎭 Roles limpios:', usuario.roles);
+      // En edición, eliminar el campo password del objeto
+      if (this.esEdicion) {
+        delete usuario.password;
+      }
 
-      this.usuarioService.crearUsuario(usuario).subscribe({
-        next: (response) => {
-          console.log('✅ Respuesta del servidor:', response);
-          
-          if (this.isErrorResponse(response)) {
-            this.errores = response;
-            console.log('❌ Errores en respuesta:', response);
-            this.mostrarError('Error al registrar usuario');
-          } else {
-            this.mostrarExito('Usuario TRABAJADOR registrado correctamente');
-            this.resetForm();
-          }
-          this.cargando = false;
-        },
-        error: (error) => {
-          console.error('Error', error);
-          
-          if (error.error && typeof error.error === 'object') {
-            this.errores = error.error;
-            this.mostrarError('Errores en el formulario');
-          } else {
-            this.mostrarError('Error al registrar usuario: ' + this.obtenerMensajeError(error));
-          }
-          this.cargando = false;
-        }
-      });
+      if (this.esEdicion && this.usuarioId) {
+        this.actualizarUsuario(this.usuarioId, usuario);
+      } else {
+        this.crearUsuario(usuario);
+      }
     } else {
-      console.log('❌ Formulario inválido');
-      this.marcarControlesComoSucios();
+      this.validarFormulario();
     }
+  }
+
+  private crearUsuario(usuario: Usuario): void {
+    this.usuarioService.crearUsuario(usuario).subscribe({
+      next: (response) => {
+        if (this.isErrorResponse(response)) {
+          this.errores = response;
+          this.mostrarError('Error al registrar usuario');
+        } else {
+          this.mostrarExito('Usuario registrado correctamente');
+          this.resetForm();
+        }
+        this.cargando = false;
+      },
+      error: (error) => {
+        this.manejarError(error, 'registrar');
+      }
+    });
+  }
+
+  private actualizarUsuario(id: number, usuario: Usuario): void {
+    this.usuarioService.actualizarUsuario(id, usuario).subscribe({
+      next: (response) => {
+        if (this.isErrorResponse(response)) {
+          this.errores = response;
+          this.mostrarError('Error al actualizar usuario');
+        } else {
+          this.mostrarExito('Usuario actualizado correctamente');
+          setTimeout(() => {
+            this.router.navigate(['/administracion/consultaUsuario']);
+          }, 2000);
+        }
+        this.cargando = false;
+      },
+      error: (error) => {
+        this.manejarError(error, 'actualizar');
+      }
+    });
+  }
+
+  private manejarError(error: any, accion: string): void {
+    if (error.error && typeof error.error === 'object') {
+      this.errores = error.error;
+      this.mostrarError(`Errores en el formulario al ${accion} usuario`);
+    } else {
+      this.mostrarError(`Error al ${accion} usuario: ` + this.obtenerMensajeError(error));
+    }
+    this.cargando = false;
   }
 
   onRoleChange(event: any, role: Role): void {
@@ -129,8 +189,6 @@ export class RegistroUsuarioComponent {
       
       rolesControl.setValue(currentRoles);
       rolesControl.markAsDirty();
-      
-      console.log('🔘 Roles actualizados:', currentRoles);
     }
   }
 
@@ -199,7 +257,7 @@ export class RegistroUsuarioComponent {
   }
 
   private isErrorResponse(response: any): response is ErrorResponse {
-    if (response && (response.idUsuario || response.username)) {
+    if (response && (response.idUsuario || response.email)) {
       return false; 
     }
     
@@ -210,7 +268,7 @@ export class RegistroUsuarioComponent {
     );
   }
 
-  private marcarControlesComoSucios(): void {
+  private validarFormulario(): void {
     Object.keys(this.usuarioForm.controls).forEach(key => {
       this.usuarioForm.get(key)?.markAsDirty();
     });

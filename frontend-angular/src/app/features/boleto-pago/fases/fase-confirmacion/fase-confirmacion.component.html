@@ -12,8 +12,7 @@
       <button
         class="btn-secundario"
         (click)="descargarComprobante()"
-        [disabled]="!id_Boleto"
-      >
+        [disabled]="!id_Boleto">
         <i class="fas fa-file-pdf"></i>
         Descargar comprobante
       </button>
@@ -24,10 +23,11 @@
         <div class="icono-pendiente">
           <i class="fas fa-clock"></i>
         </div>
-        <h2 class="titulo-pendiente">Pago en Proceso</h2>
+        <h2 class="titulo-pendiente">No hay vacantes disponibles</h2>
         <p class="mensaje-pendiente">
-          Tu boleto ha sido creada y estamos procesando tu pago. Recibirás una
-          confirmación por correo electrónico pronto.
+          En este momento no contamos con vacantes disponibles para visitar el lugar. 
+          Te notificaremos por correo electrónico en cuanto se habiliten nuevos espacios.
+          Agradecemos tu comprensión y tu interés.
         </p>
       </div>
     </ng-template>

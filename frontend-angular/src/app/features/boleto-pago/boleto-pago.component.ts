@@ -26,7 +26,7 @@ export class BoletoPagoComponent implements OnInit {
   boleto: any;
   BoletoCreada?: Boleto;
   exito = false;
-  id_BoletoConfirmada?: number;
+  id_BoletoConfirmado?: number;
 
   @ViewChild(FaseConfirmacionComponent) faseConfirmacion!: FaseConfirmacionComponent;
 
@@ -47,7 +47,7 @@ export class BoletoPagoComponent implements OnInit {
     const adultos = boleto.cantidadAdultos || 0;
     const ninos = boleto.cantidadNinos || 0;
 
-    return (adultos * lugar.precio) + (ninos * lugar.precio * 0.5);
+    return (adultos * lugar.precio) + (ninos * lugar.precio);
   }
 
   cambiarFase(nuevaFase: number) {
@@ -56,7 +56,7 @@ export class BoletoPagoComponent implements OnInit {
 
   onPagoExitoso(id_Boleto: number) {
 
-    this.id_BoletoConfirmada = id_Boleto;
+    this.id_BoletoConfirmado = id_Boleto;
     this.exito = true;
     this.cambiarFase(3);
 }

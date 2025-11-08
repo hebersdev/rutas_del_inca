@@ -1,7 +1,7 @@
 <div class="container-general">
 
   <div class="container-imagen">
-    <img src="assets/imagenes/login-rutasDelInca.webp" class="imagen-edunova">
+    <img src="assets/imagenes/login-rutasDelInca.webp" alt="Imagen de Rutas del Inca">
   </div>
 
   <div class="container-form">
@@ -16,78 +16,63 @@
     </div>
 
     <div *ngIf="mensaje" class="alerta" 
-         [ngClass]="{
-           'error': mensaje.includes('❌') || mensaje.includes('Error') || mensaje.includes('incorrectos'),
-           'exito': mensaje.includes('✅') || mensaje.includes('exitoso')
-         }">
+        [ngClass]="{
+          'error': mensaje.includes('Error') || mensaje.includes('incorrectos'),
+          'exito': mensaje.includes('exitoso')
+        }">
       {{ mensaje }}
     </div>
 
     <form *ngIf="modo === 'login'" (ngSubmit)="submit()" class="formulario">
       <div class="form-group">
-        <label for="username"><i class="fa-solid fa-user"></i> Usuario</label>
-        <input type="text" id="username" [(ngModel)]="usuario.username" name="username" 
-               placeholder="Ingresa tu usuario" required autofocus/>
+        <label for="email"><i class="fa-solid fa-envelope"></i> Correo</label>
+        <input type="email" id="email" [(ngModel)]="email" name="email" 
+              placeholder="Ingresa tu correo" required autofocus/>
       </div>
 
       <div class="form-group">
         <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
         <div class="password-wrapper">
           <input [type]="showPassword ? 'text' : 'password'" id="password" 
-                 [(ngModel)]="usuario.password" name="password" 
-                 placeholder="Ingresa tu contraseña" required />
+                [(ngModel)]="password" name="password" 
+                placeholder="Ingresa tu contraseña" required />
           <button type="button" class="toggle-password" (click)="togglePassword()">
             <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
           </button>
         </div>
       </div>
 
-      <div class="remember">
-        <input type="checkbox" id="remember-me" name="remember-me"/>
-        <label for="remember-me">Recordar mi sesión</label>
-      </div>
-
       <button type="submit" class="btn" [disabled]="!formularioValido || loading">
         <span *ngIf="!loading">Ingresar</span>
-        <span *ngIf="loading">Procesando...</span>
+        <span *ngIf="loading">Cargando</span>
       </button>
     </form>
 
     <form *ngIf="modo === 'register'" (ngSubmit)="submit()" class="formulario">
       <div class="form-group">
-        <label for="usernameRegister">Usuario</label>
-        <input type="text" id="usernameRegister" [(ngModel)]="usuario.username" 
-               name="usernameRegister" placeholder="Crea tu usuario" required/>
-      </div>
-
-      <div class="form-group">
-        <label for="passwordRegister">Contraseña</label>
-        <div class="password-wrapper">
-          <input [type]="showPassword ? 'text' : 'password'" id="passwordRegister" 
-                 [(ngModel)]="usuario.password" name="passwordRegister" 
-                 placeholder="Crea una contraseña" required />
-          <button type="button" class="toggle-password" (click)="togglePassword()">
-            <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
-          </button>
-        </div>
-        <span class="password-hint">mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.</span>
-      </div>
-
-      <div class="form-group">
         <label for="nombre">Nombre completo</label>
-        <input type="text" id="nombre" [(ngModel)]="usuario.nombre" name="nombre" 
-               placeholder="Ingresa tu nombre completo" required />
+        <input type="text" id="nombre" [(ngModel)]="nombre" name="nombre" placeholder="Ingresa tu nombre completo" required />
       </div>
 
       <div class="form-group">
         <label for="emailRegister">Correo</label>
-        <input type="email" id="emailRegister" [(ngModel)]="usuario.email" 
-               name="emailRegister" placeholder="Ingresa tu correo" required/>
+        <input type="email" id="emailRegister" [(ngModel)]="email" name="email" placeholder="Ingresa tu correo" required/>
+      </div>
+
+      <div class="form-group">
+        <label for="passwordRegister">Contraseña</label>
+      <div class="password-wrapper">
+        <input [type]="showPassword ? 'text' : 'password'" id="passwordRegister" [(ngModel)]="password" name="password" placeholder="Crea una contraseña" required />
+        <button type="button" class="toggle-password" (click)="togglePassword()">
+          <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+        </button>
+        </div>
+        <span class="password-hint">mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.</span>
       </div>
 
       <button type="submit" class="btn" [disabled]="!formularioValido || loading">
         <span *ngIf="!loading">Registrarse</span>
-        <span *ngIf="loading">Creando cuenta...</span>
+        <span *ngIf="loading">Creando cuenta</span>
       </button>
     </form>
   </div>

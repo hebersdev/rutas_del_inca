@@ -12,13 +12,7 @@ import java.util.Optional;
 
 public interface UsuarioRegisterRepository extends JpaRepository<Usuario, Long> {
     Boolean existsByEmail(String email);
-
     Optional<Usuario> findByEmail(String email);
-
-    boolean existsByUsername(String username);
-    @EntityGraph(attributePaths = "roles")
-    Optional<Usuario> findByUsername(String username);
-
     @Query("SELECT u FROM Usuario u JOIN u.roles r WHERE r.name = :rol")
     List<Usuario> findUsuariosByRol(@Param("rol") RoleName rol);
 

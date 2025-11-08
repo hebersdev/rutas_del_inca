@@ -1,7 +1,10 @@
 package rutasDelInca.lugares.controller;
 
+import org.springframework.validation.annotation.Validated;
 import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.Usuario;
+import rutasDelInca.lugares.repository.ValidacionActualizacion;
+import rutasDelInca.lugares.repository.ValidacionCreacion;
 import rutasDelInca.lugares.service.RoleService;
 import rutasDelInca.lugares.service.UsuarioService;
 import jakarta.persistence.EntityNotFoundException;
@@ -59,7 +62,7 @@ public class UsuarioRestAdminController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crearUsuario(@Valid @RequestBody Usuario usuario) {
+    public ResponseEntity<?> crearUsuario(@Validated(ValidacionCreacion.class) @RequestBody Usuario usuario) {
         Map<String, Object> errors = new HashMap<>();
 
         usuario.setIdUsuario(null);
@@ -68,10 +71,7 @@ public class UsuarioRestAdminController {
             errors.put("roles", "Seleccione al menos un rol.");
         }
 
-        if (usuarioService.existeUsername(usuario.getUsername())) {
-            errors.put("username", "El nombre de usuario ya está ocupado.");
-        }
-
+        // CORREGIDO: Cambiar getUsername() por getEmail()
         if (usuarioService.existeEmail(usuario.getEmail())) {
             errors.put("email", "El correo electrónico ya está registrado.");
         }
@@ -98,7 +98,8 @@ public class UsuarioRestAdminController {
 
             usuarioService.guardarUsuario(usuario);
 
-            Usuario usuarioGuardado = usuarioService.buscarPorUsername(usuario.getUsername());
+            // CORREGIDO: Cambiar buscarPorEmail para usar getEmail()
+            Usuario usuarioGuardado = usuarioService.buscarPorEmail(usuario.getEmail());
 
             return ResponseEntity.status(HttpStatus.CREATED).body(usuarioGuardado);
         } catch (Exception e) {
@@ -106,19 +107,16 @@ public class UsuarioRestAdminController {
                     .body("Error al registrar usuario: " + e.getMessage());
         }
     }
+
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @Valid @RequestBody Usuario usuarioRequest) {
+    public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @Validated(ValidacionActualizacion.class) @RequestBody Usuario usuarioRequest) {
         try {
             Usuario usuarioExistente = usuarioService.obtenerUsuarioPorId(id)
                     .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
 
             Map<String, Object> errors = new HashMap<>();
 
-            if (!usuarioExistente.getUsername().equals(usuarioRequest.getUsername()) &&
-                    usuarioService.existeUsername(usuarioRequest.getUsername())) {
-                errors.put("username", "El nombre de usuario ya está ocupado.");
-            }
-
+            // CORREGIDO: Cambiar getUsername() por getEmail()
             if (!usuarioExistente.getEmail().equals(usuarioRequest.getEmail()) &&
                     usuarioService.existeEmail(usuarioRequest.getEmail())) {
                 errors.put("email", "El correo electrónico ya está registrado.");
@@ -128,7 +126,7 @@ public class UsuarioRestAdminController {
                 return ResponseEntity.badRequest().body(errors);
             }
 
-            usuarioExistente.setUsername(usuarioRequest.getUsername());
+            // CORREGIDO: Cambiar setEmail() para usar getEmail()
             usuarioExistente.setEmail(usuarioRequest.getEmail());
             usuarioExistente.setNombre(usuarioRequest.getNombre());
 
@@ -162,6 +160,7 @@ public class UsuarioRestAdminController {
                     .body("Error al actualizar usuario: " + e.getMessage());
         }
     }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarUsuario(@PathVariable Long id) {
         try {

@@ -129,7 +129,7 @@ export class FaseMetodoPagoComponent {
   }
 
   obtenerTextoBoton(metodo: MetodoPago): string {
-    return this.cargando ? 'Procesando...' : metodo.textoBoton;
+    return this.cargando ? 'Procesando' : metodo.textoBoton;
   }
 
   mostrarIconoBoton(metodo: MetodoPago): boolean {
@@ -150,7 +150,7 @@ export class FaseMetodoPagoComponent {
     }
 
     this.cargando = true;
-    this.mensaje = 'Procesando pago...';
+    this.mensaje = 'Procesando pago';
 
     const payloadBoleto = {
       lugar: { id_lugar: lugar.id_lugar },

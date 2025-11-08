@@ -7,20 +7,18 @@ import { Usuario } from '../../models/usuario';
 import { ErrorResponse } from '../../models/errorResponse';
 import { Role } from '../../models/role';
 import { environment } from '../../../environments/environment';
+
 @Injectable({
   providedIn: 'root'
 })
-
 export class UsuariosService {
-
-
   private apiUrl = `${environment.apiUrl}/admin/usuarios`
 
-  constructor(private http : HttpClient) { }
-    listarUsuarios(): Observable<UsuarioResponse> {
+  constructor(private http: HttpClient) { }
+
+  listarUsuarios(): Observable<UsuarioResponse> {
     return this.http.get<UsuarioResponse>(this.apiUrl);
   }
-
 
   obtenerUsuario(id: number): Observable<any> {
     return this.http.get(`${this.apiUrl}/${id}`);
@@ -35,7 +33,9 @@ export class UsuariosService {
   }
 
   eliminarUsuario(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/${id}`);
+    return this.http.delete(`${this.apiUrl}/${id}`, { 
+      responseType: 'text' as 'json' 
+    });
   }
 
   listarRoles(): Observable<Role[]> {

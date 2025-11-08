@@ -29,12 +29,14 @@ public class BoletoController {
     public ResponseEntity<?> crearBoleto(@RequestBody Boleto boleto) {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            String username = authentication.getName();
+            String email = authentication.getName();
 
-            Usuario usuario = usuarioRepository.findByUsername(username)
-                    .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + username));
+            Usuario usuario = usuarioRepository.findByEmail(email)
+                    .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + email));
 
             boleto.setUsuario(usuario);
+
+
 
             Boleto nuevaBoleto = BoletoService.crearBoleto(boleto);
             return ResponseEntity.status(HttpStatus.CREATED).body(nuevaBoleto);

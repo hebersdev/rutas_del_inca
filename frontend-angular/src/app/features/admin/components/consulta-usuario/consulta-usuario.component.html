@@ -9,7 +9,7 @@
         <div class="filtro-item">
           <label class="filtro-label">Buscar usuario</label>
           <input type="text" class="filtro-input" [(ngModel)]="filtroBusqueda"
-                 (input)="onFiltroChange()" placeholder="Buscar por nombre, username o email...">
+                 (input)="onFiltroChange()" placeholder="Buscar por nombre o email">
         </div>
 
         <div class="filtro-item">
@@ -61,7 +61,6 @@
       <table class="tabla-usuarios">
         <thead>
           <tr>
-            <th>Username</th>
             <th>Email</th>
             <th>Nombre</th>
             <th>Roles</th>
@@ -70,27 +69,25 @@
         </thead>
         <tbody>
           <tr *ngFor="let usuario of usuariosFiltrados">
-            <td>{{ usuario.username }}</td>
-            <td>{{ usuario.email }}</td>
-            <td>{{ usuario.nombre }}</td>
-            <td>
-              <span *ngFor="let role of usuario.roles"
-                    class="rol-badge"
-                    [class]="getBadgeClass(role.name)">
-                {{ getRolDisplayName(role.name) }}
-              </span>
-            </td>
-            <td class="acciones">
-              <button class="btn btn-edit" (click)="editarUsuario(usuario)">
-                <i class="fa solid fa-pencil"></i>
-              </button>
-              <button class="btn btn-delete" (click)="eliminarUsuario(usuario.id_usuario!)">
-                <i class="fa solid fa-trash"></i>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  <td>{{ usuario.email }}</td>
+  <td>{{ usuario.nombre }}</td>
+  <td>
+    <span *ngFor="let role of usuario.roles"
+      class="rol-badge"
+      [class]="'rol-' + role.name.toLowerCase()">
+      {{ getRolDisplayName(role.name) }}
+    </span>
+  </td>
+  <td class="acciones">
+    <button class="btn btn-edit" (click)="editarUsuario(usuario)">
+      <i class="fa-solid fa-pencil"></i>    
+    </button>
+    <button class="btn btn-delete" (click)="eliminarUsuario(usuario.idUsuario!)">
+      <i class="fa-solid fa-trash"></i>    </button>
+  </td>
+  </tr>
+      </tbody>
+    </table>
 
       <div *ngIf="usuariosFiltrados.length === 0 && !cargando" class="no-resultados">
         <i class="bi bi-people icono-no-resultados"></i>

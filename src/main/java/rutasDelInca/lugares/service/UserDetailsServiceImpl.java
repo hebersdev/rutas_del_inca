@@ -17,16 +17,17 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     private UsuarioRegisterRepository usuarioRegisterRepository;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Usuario usuario = usuarioRegisterRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        Usuario usuario = usuarioRegisterRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + email));
 
         if (usuario.getRoles() == null || usuario.getRoles().isEmpty()) {
-            System.err.println(" Error");
+            System.err.println("Error: el usuario no tiene roles asignados");
         }
 
         return usuario;
     }
+
     public UserDetails loadUserByEmail(String email) throws UsernameNotFoundException {
         Usuario usuario = usuarioRegisterRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado con email: " + email));

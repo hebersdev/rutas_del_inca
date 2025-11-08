@@ -42,7 +42,6 @@ export class FaseDatosComponent implements OnInit {
 
   ngOnInit() {
     this.cargarDatosUsuario();
-    this.actualizarAcompanantes();
     this.calcularPrecioTotal();
   }
 
@@ -61,21 +60,13 @@ export class FaseDatosComponent implements OnInit {
     }
   }
 
-  actualizarAcompanantes() {
-    const totalPersonas = (this.BoletoDataService.BoletoTemporal?.cantidadAdultos || 1) - 1;
-    this.personas = Array.from({ length: Math.max(0, totalPersonas) }, () => ({
-      nombres: '',
-      apellidos: '',
-      fechaNacimiento: null
-    }));
-  }
 
   calcularPrecioTotal() {
     if (this.lugar && this.BoletoDataService.BoletoTemporal) {
       const cantidadAdultos = this.BoletoDataService.BoletoTemporal.cantidadAdultos || 0;
       const cantidadNinos = this.BoletoDataService.BoletoTemporal.cantidadNinos || 0;
 
-      this.precioTotal = (cantidadAdultos * this.lugar.precio) + (cantidadNinos * this.lugar.precio * 0.5);
+      this.precioTotal = (cantidadAdultos * this.lugar.precio) + (cantidadNinos * this.lugar.precio);
     }
   }
 

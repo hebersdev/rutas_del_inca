@@ -27,23 +27,17 @@
 }
 
 .icono-exito {
-  color: var(--primary-color);
+  color: var(--button-registrar-bg);
 }
 
 .icono-pendiente {
-  color: #f59e0b;
+  color: var(--primary-color);
 }
 
-.titulo-exito,
-.titulo-pendiente {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin: 0;
-  color: #1f2937;
-}
+
 
 .titulo-exito {
-  color: var(--primary-color);
+  color: var(--button-registrar-bg);
 }
 
 .titulo-pendiente {
@@ -86,7 +80,7 @@
 }
 
 .btn-secundario {
-  background: var(--button-registrar-bg);
+  background: var(--primary-color);
   color: #fff;
 }
 

@@ -10,7 +10,7 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  login(credentials: { username: string; password: string }): Observable<any> {
+  login(credentials: { email: string; password: string }): Observable<any> {
     return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
       tap((res: any) => {
         if (res.token) {
@@ -48,8 +48,8 @@ export class AuthService {
     if (userData?.nombre) {
       return userData.nombre.split(' ')[0];
     }
-    const username = this.getUsername();
-    return username ? username.charAt(0).toUpperCase() + username.slice(1) : 'Usuario';
+    const email = this.getUsername();
+    return email ? email.charAt(0).toUpperCase() + email.slice(1) : 'Usuario';
   }
 
   getFullName(): string {

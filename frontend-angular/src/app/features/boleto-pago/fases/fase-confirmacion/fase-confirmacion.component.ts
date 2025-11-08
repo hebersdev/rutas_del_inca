@@ -31,7 +31,7 @@ export class FaseConfirmacionComponent implements OnChanges {
           const url = window.URL.createObjectURL(pdfBlob);
           const link = document.createElement('a');
           link.href = url;
-          link.download = `comprobante_Boleto_${this.id_Boleto}.pdf`;
+          link.download = `COMPROBANTE DEL BOLETO ${this.id_Boleto}.pdf`;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);

@@ -6,6 +6,8 @@ import jakarta.validation.constraints.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import rutasDelInca.lugares.repository.ValidacionActualizacion;
+import rutasDelInca.lugares.repository.ValidacionCreacion;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -19,29 +21,29 @@ public class Usuario implements UserDetails {
     @Column(name = "id_usuario")
     private Long idUsuario;
 
-    @NotBlank(message = "El nombre de usuario es obligatorio")
-    @Size(min = 4, max = 20, message = "El nombre de usuario debe tener entre 4 y 20 caracteres")
-    @Column(unique = true, nullable = false)
-    private String username;
-
-    @NotBlank(message = "La contraseña es obligatoria")
+    @NotBlank(message = "La contraseña es obligatoria", groups = ValidacionCreacion.class)
     @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres")
     @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$", message = "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un carácter especial")
     @Column(nullable = false)
     private String password;
 
-    @NotBlank(message = "El nombre es obligatorio")
-    @Size(max = 50, message = "El nombre no puede exceder 50 caracteres")
+    @NotBlank(message = "El nombre es obligatorio", groups = {ValidacionCreacion.class, ValidacionActualizacion.class})    @Size(max = 50, message = "El nombre no puede exceder 50 caracteres")
+    @Size(max = 50, message = "El nombre no puede exceder 50 caracteres", groups = {ValidacionCreacion.class, ValidacionActualizacion.class})
     @Column(nullable = false)
     private String nombre;
 
     @NotBlank(message = "El email es obligatorio")
     @Email(message = "Formato de email inválido")
-    @Column(nullable = false)
+    @Column(unique = true, nullable = false)
     private String email;
 
+    @NotNull(message = "Los roles son obligatorios", groups = {ValidacionCreacion.class, ValidacionActualizacion.class})
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(name = "usuario_roles", joinColumns = @JoinColumn(name = "id_usuario"), inverseJoinColumns = @JoinColumn(name = "role_id"))
+    @JoinTable(
+            name = "usuario_roles",
+            joinColumns = @JoinColumn(name = "id_usuario"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
     private Set<UserRole> roles = new HashSet<>();
 
     @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
@@ -49,15 +51,15 @@ public class Usuario implements UserDetails {
     private List<Boleto> boletos = new ArrayList<>();
 
     @Override
+    @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return this.roles.stream()
                 .map(role -> new SimpleGrantedAuthority(role.getName().name()))
                 .collect(Collectors.toList());
     }
 
-    @Override
     public String getUsername() {
-        return this.username;
+        return this.email;
     }
 
     @Override
@@ -88,10 +90,9 @@ public class Usuario implements UserDetails {
     public Usuario() {
     }
 
-    public Usuario(Long idUsuario, String username, String password, String nombre, String email,
+    public Usuario(Long idUsuario, String password, String nombre, String email,
             Set<UserRole> roles) {
         this.idUsuario = idUsuario;
-        this.username = username;
         this.password = password;
         this.nombre = nombre;
         this.email = email;
@@ -114,10 +115,6 @@ public class Usuario implements UserDetails {
         this.boletos = boletos;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
     public void setPassword(String password) {
         this.password = password;
     }
@@ -130,9 +127,6 @@ public class Usuario implements UserDetails {
         this.nombre = nombre;
     }
 
-    public String getEmail() {
-        return email;
-    }
 
     public void setEmail(String email) {
         this.email = email;
@@ -144,5 +138,9 @@ public class Usuario implements UserDetails {
 
     public void setRoles(Set<UserRole> roles) {
         this.roles = roles;
+    }
+
+    public String getEmail() {
+        return email;
     }
 }

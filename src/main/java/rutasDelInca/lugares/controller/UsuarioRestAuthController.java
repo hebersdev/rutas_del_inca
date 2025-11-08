@@ -29,9 +29,9 @@ public class UsuarioRestAuthController {
 
     @Autowired
     public UsuarioRestAuthController(UsuarioService usuarioService,
-                                    RoleService roleService,
-                                    AuthenticationManager authenticationManager,
-                                    JwtUtil jwtUtil) {
+            RoleService roleService,
+            AuthenticationManager authenticationManager,
+            JwtUtil jwtUtil) {
         this.usuarioService = usuarioService;
         this.roleService = roleService;
         this.authenticationManager = authenticationManager;
@@ -44,20 +44,14 @@ public class UsuarioRestAuthController {
 
         try {
             if (usuario.getUsername() == null || usuario.getUsername().trim().isEmpty()) {
-                return ResponseEntity.badRequest().body(Map.of("error", "El nombre de usuario es requerido"));
-            }
-            if (usuario.getPassword() == null || usuario.getPassword().trim().isEmpty()) {
-                return ResponseEntity.badRequest().body(Map.of("error", "La contraseña es requerida"));
-            }
-            if (usuario.getEmail() == null || usuario.getEmail().trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of("error", "El email es requerido"));
             }
 
-            if (usuarioService.existeUsername(usuario.getUsername())) {
-                return ResponseEntity.badRequest().body(Map.of("error", "El nombre de usuario ya está en uso"));
+            if (usuario.getPassword() == null || usuario.getPassword().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "La contraseña es requerida"));
             }
 
-            if (usuarioService.existeEmail(usuario.getEmail())) {
+            if (usuarioService.existeEmail(usuario.getUsername())) {
                 return ResponseEntity.badRequest().body(Map.of("error", "El correo electrónico ya está registrado"));
             }
 
@@ -72,8 +66,7 @@ public class UsuarioRestAuthController {
 
             response.put("mensaje", "Usuario registrado exitosamente");
             response.put("idUsuario", usuario.getIdUsuario());
-            response.put("username", usuarioGuardado.getUsername());
-            response.put("email", usuarioGuardado.getEmail());
+            response.put("email", usuarioGuardado.getUsername());
             response.put("status", "OK");
 
             return ResponseEntity.ok(response);
@@ -87,34 +80,34 @@ public class UsuarioRestAuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> loginRequest) {
         try {
-            String username = loginRequest.get("username");
+            String email = loginRequest.get("email");
             String password = loginRequest.get("password");
-
-            if (username == null || username.trim().isEmpty()) {
-                return ResponseEntity.badRequest().body(Map.of("error", "El username es requerido"));
+            if (email == null || email.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "El correo electrónico es requerido"));
             }
+
             if (password == null || password.trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of("error", "La contraseña es requerida"));
             }
 
+            Usuario usuario = usuarioService.buscarPorEmail(email);
+            if (usuario == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(Map.of("error", "Correo no registrado"));
+            }
+
             Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(username.trim(), password.trim())
-            );
+                    new UsernamePasswordAuthenticationToken(usuario.getUsername(), password.trim()));
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
             String token = jwtUtil.generateJwtToken(authentication);
-            Usuario usuario = usuarioService.buscarPorUsername(username);
 
             Map<String, Object> response = new HashMap<>();
             response.put("idUsuario", usuario.getIdUsuario());
             response.put("token", token);
-            response.put("username", username);
-            response.put("email", usuario.getEmail());
+            response.put("email", usuario.getUsername());
             response.put("nombre", usuario.getNombre());
             response.put("roles", usuario.getAuthorities());
-            response.put("type", "Bearer");
-            response.put("mensaje", "Login exitoso");
-
             return ResponseEntity.ok(response);
 
         } catch (BadCredentialsException e) {
@@ -131,14 +124,13 @@ public class UsuarioRestAuthController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.isAuthenticated() && !"anonymousUser".equals(auth.getPrincipal())) {
             try {
-                String username = auth.getName();
-                Usuario usuario = usuarioService.buscarPorUsername(username);
+                String email = auth.getName();
+                Usuario usuario = usuarioService.buscarPorEmail(email);
 
                 Map<String, Object> response = new HashMap<>();
                 response.put("authenticated", true);
                 response.put("idUsuario", usuario.getIdUsuario());
-                response.put("username", username);
-                response.put("email", usuario.getEmail());
+                response.put("email", usuario.getUsername());
                 response.put("nombre", usuario.getNombre());
                 response.put("roles", usuario.getAuthorities());
 
