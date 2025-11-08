@@ -71,7 +71,6 @@ public class UsuarioRestAdminController {
             errors.put("roles", "Seleccione al menos un rol.");
         }
 
-        // CORREGIDO: Cambiar getUsername() por getEmail()
         if (usuarioService.existeEmail(usuario.getEmail())) {
             errors.put("email", "El correo electrónico ya está registrado.");
         }
@@ -98,7 +97,6 @@ public class UsuarioRestAdminController {
 
             usuarioService.guardarUsuario(usuario);
 
-            // CORREGIDO: Cambiar buscarPorEmail para usar getEmail()
             Usuario usuarioGuardado = usuarioService.buscarPorEmail(usuario.getEmail());
 
             return ResponseEntity.status(HttpStatus.CREATED).body(usuarioGuardado);
@@ -116,7 +114,6 @@ public class UsuarioRestAdminController {
 
             Map<String, Object> errors = new HashMap<>();
 
-            // CORREGIDO: Cambiar getUsername() por getEmail()
             if (!usuarioExistente.getEmail().equals(usuarioRequest.getEmail()) &&
                     usuarioService.existeEmail(usuarioRequest.getEmail())) {
                 errors.put("email", "El correo electrónico ya está registrado.");
@@ -126,7 +123,6 @@ public class UsuarioRestAdminController {
                 return ResponseEntity.badRequest().body(errors);
             }
 
-            // CORREGIDO: Cambiar setEmail() para usar getEmail()
             usuarioExistente.setEmail(usuarioRequest.getEmail());
             usuarioExistente.setNombre(usuarioRequest.getNombre());
 

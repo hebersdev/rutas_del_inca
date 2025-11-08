@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
+import { OAuth2Service } from '../oAuth2.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,7 +20,11 @@ export class LoginComponent {
   mensaje = '';
   loading = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private authService: AuthService, 
+    private oauthService: OAuth2Service,
+    private router: Router
+  ) {}
 
   toggleModo(nuevoModo: 'login' | 'register') {
     this.modo = nuevoModo;
@@ -45,19 +50,16 @@ export class LoginComponent {
   }
 
   private registrar() {
-    
     const usuario = {
       email: this.email,
       nombre: this.nombre,
       password: this.password
     };
-     console.log('Registrando usuario:', usuario);
 
     this.authService.register(usuario).subscribe({
       next: (res: any) => {
         this.mensaje = res.mensaje || 'Registro exitoso';
         this.loading = false;
-
         setTimeout(() => this.toggleModo('login'), 2000);
       },
       error: (err) => {
@@ -82,6 +84,10 @@ export class LoginComponent {
         this.loading = false;
       }
     });
+  }
+
+  loginConGoogle() {
+    this.oauthService.iniciarConGoogle();
   }
 
   private redirigirSegunRol() {

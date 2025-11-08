@@ -14,11 +14,15 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
       tap((res: any) => {
         if (res.token) {
-          localStorage.setItem('token', res.token);
+          this.setToken(res.token);
           localStorage.setItem('user', JSON.stringify(res));
         }
       })
     );
+  }
+
+  setToken(token: string): void {
+    localStorage.setItem('token', token);
   }
 
   register(usuario: any): Observable<any> {
@@ -90,6 +94,7 @@ export class AuthService {
     const token = this.getToken();
     return token ? this.decodeToken(token)?.sub : null;
   }
+
   isTrabajadorOrAdmin(): boolean {
     const roles = this.getUserRoles();
     return roles.includes('ROLE_TRABAJADOR') || roles.includes('ROLE_ADMIN');

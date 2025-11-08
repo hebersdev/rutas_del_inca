@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
+import rutasDelInca.lugares.model.Usuario;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -46,6 +47,32 @@ public class JwtUtil {
                 .compact();
     }
 
+    public String generarToken(String email) {
+        List<String> defaultRoles = List.of("ROLE_USER", "ROLE_OAUTH_USER");
+
+        return Jwts.builder()
+                .setSubject(email)
+                .claim("email", email)
+                .claim("roles", defaultRoles)
+                .claim("auth_provider", "oauth2")
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
+                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
+                .compact();
+    }
+
+    public String generarToken(String email, List<String> roles) {
+        return Jwts.builder()
+                .setSubject(email)
+                .claim("email", email)
+                .claim("roles", roles != null ? roles : List.of("ROLE_USER", "ROLE_OAUTH_USER"))
+                .claim("auth_provider", "oauth2")
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
+                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
+                .compact();
+    }
+
     public String getUsernameFromToken(String token) {
         return getClaims(token).getSubject();
     }
@@ -54,6 +81,26 @@ public class JwtUtil {
     public List<String> getRolesFromToken(String token) {
         Claims claims = getClaims(token);
         return claims.get("roles", List.class);
+    }
+
+    public String getAuthProviderFromToken(String token) {
+        Claims claims = getClaims(token);
+        return claims.get("auth_provider", String.class);
+    }
+
+    public String generarTokenDesdeUsuario(Usuario usuario) {
+        List<String> roles = usuario.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.toList());
+
+        return Jwts.builder()
+                .setSubject(usuario.getEmail())
+                .claim("roles", roles)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
+                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
+                .compact();
     }
 
     public boolean validateToken(String token, UserDetails userDetails) {
@@ -70,7 +117,7 @@ public class JwtUtil {
         return getClaims(token).getExpiration().before(new Date());
     }
 
-    private Claims getClaims(String token) {
+    public Claims getClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
                 .build()

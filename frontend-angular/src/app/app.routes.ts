@@ -12,10 +12,12 @@ import { LoginComponent } from './features/auth/login/login.component';
 import { VerificarComprobanteComponent } from './features/comprobantes/verificar-comprobante/verificar-comprobante.component';
 import { TrabajadorGuard } from './features/auth/trabajador.guard';
 import { BoletoPagoComponent } from './features/boleto-pago/boleto-pago.component';
+import { AutenticacionExternaComponent } from './features/auth/login/autenticacion-externa/autenticacion-externa.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'auth/externa', component: AutenticacionExternaComponent},
   { path: 'lugares/:id', component: DetalleLugarComponent },
   { path: 'boleto-pago', component: BoletoPagoComponent },
 

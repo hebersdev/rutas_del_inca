@@ -100,7 +100,6 @@ public class BoletoServiceImpl implements BoletoService {
             lugarRepository.save(lugar);
         }
 
-        // Generar código de transacción
         String codigo = "ORD-" + java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
                 + "-" + java.util.UUID.randomUUID().toString().substring(0, 8);
 

@@ -1,0 +1,26 @@
+<div class="success-container">
+  <div class="success-content">
+    
+    <div *ngIf="cargando" class="loading-state">
+      <div class="spinner"></div>
+      <h2>Completando autenticación</h2>
+      <p>Estamos procesando tu información...</p>
+    </div>
+
+    <div *ngIf="!cargando && !error" class="success-state">
+      <div class="success-icon">✓</div>
+      <h2>¡Autenticación exitosa!</h2>
+      <p>Serás redirigido automáticamente...</p>
+    </div>
+
+    <div *ngIf="error" class="error-state">
+      <div class="error-icon">⚠</div>
+      <h2>Error en autenticación</h2>
+      <p>{{ error }}</p>
+      <button (click)="volverALogin()" class="btn btn-primary">
+        Volver al Login
+      </button>
+    </div>
+
+  </div>
+</div>

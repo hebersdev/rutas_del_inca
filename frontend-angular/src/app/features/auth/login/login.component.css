@@ -226,3 +226,56 @@ body {
     color: var(--text-error);
     margin-top:4px;
 }
+/* Separador */
+.separador {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.linea {
+  flex: 1;
+  height: 1px;
+  background-color: #e0e0e0;
+}
+
+.texto {
+  padding: 0 15px;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Botón Google */
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background: white;
+  color: #3c4043;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.btn-google:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.btn-google:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-google svg {
+  width: 18px;
+  height: 18px;
+}
