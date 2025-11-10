@@ -11,7 +11,7 @@ export class AdminGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
   canActivate(): boolean {
-    const token = this.authService.getToken();
+    const token = this.authService.obtenerToken();
 
     if (!token) {
       this.router.navigate(['/login']);

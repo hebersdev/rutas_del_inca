@@ -22,31 +22,31 @@ export class HeaderComponent {
   ) {}
 
   getFirstName(): string {
-    return this.authService.getFirstName();
+    return this.authService.obtenerPrimerNombre();
   }
 
   getFullName(): string {
-    return this.authService.getFullName();
+    return this.authService.obtenerNombreCompleto();
   }
 
   isAdmin(): boolean {
-    return this.authService.isAdmin();
+    return this.authService.esAdministrador();
   }
 
   isTrabajador(): boolean {
-    return this.authService.isTrabajador();
+    return this.authService.esTrabajador();
   }
 
   isUsuario(): boolean {
-    return this.authService.isUsuario();
+    return this.authService.esUsuario();
   }
 
   isLoggedIn(): boolean {
-    return this.authService.isAuthenticated();
+    return this.authService.estaAutenticado();
   }
 
   logout() {
-    this.authService.logout();
+    this.authService.cerrarSesion();
     window.location.href = '/login';
   }
 

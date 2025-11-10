@@ -10,13 +10,11 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 })
 export class PanelAdminComponent {
   
-  
   isCollapsed = false;
   toggleSidebar() {
     this.isCollapsed = !this.isCollapsed;
   }
 
   constructor(public themeService: ThemeService) {}
-  
     
 }

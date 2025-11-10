@@ -13,7 +13,7 @@ import { EnumFormatPipe } from '../../../../shared/pipes/enum-format.pipe';
   styleUrl: './consulta-lugar.component.css'
 })
 export class ConsultaLugarComponent {
- lugares: Lugar[] = [];
+  lugares: Lugar[] = [];
   loading = false;
   errorMessage = '';
   searchTerm: string = '';
@@ -28,6 +28,7 @@ export class ConsultaLugarComponent {
     this.cargarLugares();
 
   }
+  
   onSearchInput(event: Event) {
     const inputElement = event.target as HTMLInputElement;
     this.searchTerm = inputElement.value.trim();
@@ -49,11 +50,13 @@ export class ConsultaLugarComponent {
       );
     }
   }
+
   actualizarLugaresFiltrados() {
     if(this.searchTerm){
     this.filtrarLugares();
-  }
+    }
   }  
+
   cargarLugares(): void {
     this.loading = true;
     this.lugaresService.listarLugares().subscribe({
@@ -86,7 +89,6 @@ export class ConsultaLugarComponent {
       });
     }
   }
-
 
   getCategoriasString(categorias: any[]): string {
     return categorias?.join(', ') || '';

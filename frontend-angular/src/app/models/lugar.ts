@@ -42,5 +42,4 @@ export interface CreateLugarRequest {
   controlCupos? : boolean;
   stockAdulto? : number;
   stockNino? : number;
-
 }

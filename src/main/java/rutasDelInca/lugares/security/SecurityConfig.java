@@ -16,7 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.cors.CorsConfiguration;
 import rutasDelInca.lugares.service.CustomOAuth2UserService;
 import rutasDelInca.lugares.service.CustomOidcUserService;
-
 import java.util.List;
 
 @Configuration
@@ -53,21 +52,18 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/oauth2/**", "/login/**", "/error").permitAll()
-                        .requestMatchers("/api/public/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/api/lugares/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/lugares/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/lugares/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/lugares/**").hasRole("ADMIN")
-                        .requestMatchers("/api/usuarios/**").hasRole("ADMIN")
-                        .requestMatchers("/api/boletos/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/lugares/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/lugares/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2
                         .loginPage("http://localhost:4200/login")
                         .userInfoEndpoint(userInfo -> userInfo
-                                .userService(customOAuth2UserService) // Para OAuth2 normal
-                                .oidcUserService(customOidcUserService) // Para OIDC (Google)
+                                .userService(customOAuth2UserService)
+                                .oidcUserService(customOidcUserService)
                         )
                         .successHandler(oauth2SuccessHandler)
                         .failureUrl("http://localhost:4200/login?error=true")

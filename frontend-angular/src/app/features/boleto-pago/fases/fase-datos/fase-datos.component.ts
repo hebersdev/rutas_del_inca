@@ -46,13 +46,13 @@ export class FaseDatosComponent implements OnInit {
   }
 
   cargarDatosUsuario() {
-    const userData = this.authService.getUserData();
+    const userData = this.authService.obtenerDatosUsuario();
 
     if (userData) {
       this.nombre = userData.nombre || '';
       this.correo = userData.email || userData.username || '';
     } else {
-      const username = this.authService.getUsername();
+      const username = this.authService.obtenerNombreCompleto();
       if (username) {
         this.correo = username;
         this.nombre = username.split('@')[0];

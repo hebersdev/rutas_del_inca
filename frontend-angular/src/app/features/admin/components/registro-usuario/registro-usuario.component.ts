@@ -58,15 +58,13 @@ export class RegistroUsuarioComponent {
           nombre: usuario.nombre,
           roles: usuario.roles
         });
-
         if (this.esEdicion) {
           this.usuarioForm.get('email')?.disable();
           this.usuarioForm.get('nombre')?.disable();
-          // Remover completamente el campo password en edición
           this.usuarioForm.removeControl('password');
         }
       },
-      error: (error) => {
+      error: () => {
         this.mostrarError('Error al cargar usuario');
       }
     });
@@ -86,7 +84,7 @@ export class RegistroUsuarioComponent {
       next: (roles) => {
         this.rolesDisponibles = roles;
       },
-      error: (error) => {
+      error: () => {
         this.rolesDisponibles = [
           { id: 1, name: 'ROLE_ADMIN' },
           { id: 2, name: 'ROLE_USUARIO' },
@@ -100,19 +98,13 @@ export class RegistroUsuarioComponent {
     if (this.usuarioForm.valid) {
       this.cargando = true;
       let usuario: Usuario = this.usuarioForm.getRawValue();
-
       if (usuario.roles && usuario.roles.length > 0) {
         usuario.roles = usuario.roles.map(role => ({
           id: role.id,
           name: role.name
         }));
       }
-
-      // En edición, eliminar el campo password del objeto
-      if (this.esEdicion) {
-        delete usuario.password;
-      }
-
+      if (this.esEdicion) delete usuario.password;
       if (this.esEdicion && this.usuarioId) {
         this.actualizarUsuario(this.usuarioId, usuario);
       } else {
@@ -175,18 +167,12 @@ export class RegistroUsuarioComponent {
     const rolesControl = this.usuarioForm.get('roles');
     if (rolesControl) {
       const currentRoles: Role[] = rolesControl.value || [];
-      
       if (event.target.checked) {
-        if (!currentRoles.some(r => r.id === role.id)) {
-          currentRoles.push(role);
-        }
+        if (!currentRoles.some(r => r.id === role.id)) currentRoles.push(role);
       } else {
         const index = currentRoles.findIndex(r => r.id === role.id);
-        if (index > -1) {
-          currentRoles.splice(index, 1);
-        }
+        if (index > -1) currentRoles.splice(index, 1);
       }
-      
       rolesControl.setValue(currentRoles);
       rolesControl.markAsDirty();
     }
@@ -199,13 +185,9 @@ export class RegistroUsuarioComponent {
 
   getRolDisplayName(roleName: string): string {
     switch(roleName) {
-      case 'ROLE_ADMIN':
-        return 'Administrador';
-      case 'ROLE_TRABAJADOR':
-        return 'Trabajador';
-      case 'ROLE_USUARIO':
-      default:
-        return 'Usuario';
+      case 'ROLE_ADMIN': return 'Administrador';
+      case 'ROLE_TRABAJADOR': return 'Trabajador';
+      default: return 'Usuario';
     }
   }
 
@@ -218,7 +200,6 @@ export class RegistroUsuarioComponent {
 
   verificarFuerzaPassword(): void {
     const password = this.usuarioForm.get('password')?.value || '';
-    
     this.requirements.passwordMinLength = password.length >= 6;
     this.requirements.passwordMayuscula = /[A-Z]/.test(password);
     this.requirements.passwordNumero = /[0-9]/.test(password);
@@ -244,23 +225,14 @@ export class RegistroUsuarioComponent {
   }
 
   private obtenerMensajeError(error: any): string {
-    if (error.error?.message) {
-      return error.error.message;
-    }
-    if (typeof error.error === 'string') {
-      return error.error;
-    }
-    if (error.error && typeof error.error === 'object') {
-      return 'Revise los errores en el formulario';
-    }
+    if (error.error?.message) return error.error.message;
+    if (typeof error.error === 'string') return error.error;
+    if (error.error && typeof error.error === 'object') return 'Revise los errores en el formulario';
     return error.message || 'Error desconocido';
   }
 
   private isErrorResponse(response: any): response is ErrorResponse {
-    if (response && (response.idUsuario || response.email)) {
-      return false; 
-    }
-    
+    if (response && (response.idUsuario || response.email)) return false;
     return response && (
       response.message !== undefined || 
       response.errors !== undefined ||

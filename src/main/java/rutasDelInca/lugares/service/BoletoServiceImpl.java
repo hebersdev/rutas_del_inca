@@ -33,7 +33,6 @@ public class BoletoServiceImpl implements BoletoService {
             Lugar lugar = lugarRepository.findById(boleto.getLugar().getId_lugar())
                     .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
-            // Validar fecha
             if (boleto.getFechaBoleto() == null || boleto.getFechaBoleto().isBefore(LocalDate.now())) {
                 throw new RuntimeException("Fecha de boleto inválida");
             }
@@ -52,7 +51,6 @@ public class BoletoServiceImpl implements BoletoService {
             double total = (boleto.getCantidadAdultos() + boleto.getCantidadNinos()) * lugar.getPrecio();
             boleto.setTotal(total);
 
-            // Si el pago viene marcado como PAGADO, descontar stock
             if (boleto.getEstadoPago() == EstadoPago.PAGADO && lugar.isControlCupos()) {
                 lugar.setStockAdulto(lugar.getStockAdulto() - boleto.getCantidadAdultos());
                 lugar.setStockNino(lugar.getStockNino() - boleto.getCantidadNinos());

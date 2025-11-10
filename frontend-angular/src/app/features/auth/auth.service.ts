@@ -10,57 +10,80 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  login(credentials: { email: string; password: string }): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
+  registrarUsuario(usuario: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/registrar`, usuario);
+  }
+
+  verificarEmail(email: string, codigo: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/verificar-email`, { email, codigo }).pipe(
       tap((res: any) => {
         if (res.token) {
-          this.setToken(res.token);
-          localStorage.setItem('user', JSON.stringify(res));
+          this.guardarToken(res.token);
+          localStorage.setItem('usuario', JSON.stringify(res));
         }
       })
     );
   }
 
-  setToken(token: string): void {
+  login(credenciales: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, credenciales).pipe(
+      tap((res: any) => {
+        if (res.token) {
+          this.guardarToken(res.token);
+          localStorage.setItem('usuario', JSON.stringify(res));
+        }
+      })
+    );
+  }
+
+  reenviarCodigo(email: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/reenviar-codigo`, { email });
+  }
+
+  solicitarCodigo(email: string): Observable<any> {
+    return this.reenviarCodigo(email);
+  }
+
+  verificarCodigo(email: string, codigo: string): Observable<any> {
+    return this.verificarEmail(email, codigo);
+  }
+
+  guardarToken(token: string): void {
     localStorage.setItem('token', token);
   }
 
-  register(usuario: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, usuario);
-  }
-
-  logout() {
+  cerrarSesion() {
     localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    localStorage.removeItem('usuario');
   }
 
-  getToken(): string | null {
+  obtenerToken(): string | null {
     return localStorage.getItem('token');
   }
 
-  isAuthenticated(): boolean {
-    return !!this.getToken();
+  estaAutenticado(): boolean {
+    return !!this.obtenerToken();
   }
 
-  getUserData(): any {
-    const userData = localStorage.getItem('user');
-    return userData ? JSON.parse(userData) : null;
+  obtenerDatosUsuario(): any {
+    const usuarioData = localStorage.getItem('usuario');
+    return usuarioData ? JSON.parse(usuarioData) : null;
   }
 
-  getFirstName(): string {
-    const userData = this.getUserData();
-    if (userData?.nombre) {
-      return userData.nombre.split(' ')[0];
+  obtenerPrimerNombre(): string {
+    const datosUsuario = this.obtenerDatosUsuario();
+    if (datosUsuario?.nombre) {
+      return datosUsuario.nombre.split(' ')[0];
     }
-    const email = this.getUsername();
+    const email = this.obtenerEmail();
     return email ? email.charAt(0).toUpperCase() + email.slice(1) : 'Usuario';
   }
 
-  getFullName(): string {
-    return this.getUserData()?.nombre || this.getUsername() || 'Usuario';
+  obtenerNombreCompleto(): string {
+    return this.obtenerDatosUsuario()?.nombre || this.obtenerEmail() || 'Usuario';
   }
 
-  private decodeToken(token: string): any {
+  private decodificarToken(token: string): any {
     try {
       const payload = token.split('.')[1];
       return JSON.parse(atob(payload));
@@ -69,42 +92,25 @@ export class AuthService {
     }
   }
 
-  getUserRoles(): string[] {
-    const token = this.getToken();
-    return token ? this.decodeToken(token)?.roles || [] : [];
+  obtenerRolesUsuario(): string[] {
+    const token = this.obtenerToken();
+    return token ? this.decodificarToken(token)?.roles || [] : [];
   }
 
-  isAdmin(): boolean {
-    return this.getUserRoles().includes('ROLE_ADMIN');
+  esAdministrador(): boolean {
+    return this.obtenerRolesUsuario().includes('ROLE_ADMIN');
   }
 
-  isUsuario(): boolean {
-    return this.getUserRoles().includes('ROLE_USUARIO');
+  esTrabajador(): boolean {
+  return this.obtenerRolesUsuario().includes('ROLE_TRABAJADOR');
+}
+
+  esUsuario(): boolean {
+    return this.obtenerRolesUsuario().includes('ROLE_USUARIO');
   }
 
-  isTrabajador(): boolean {
-    return this.getUserRoles().includes('ROLE_TRABAJADOR');
-  }
-
-  hasRole(role: string): boolean {
-    return this.getUserRoles().includes(role);
-  }
-
-  getUsername(): string | null {
-    const token = this.getToken();
-    return token ? this.decodeToken(token)?.sub : null;
-  }
-
-  isTrabajadorOrAdmin(): boolean {
-    const roles = this.getUserRoles();
-    return roles.includes('ROLE_TRABAJADOR') || roles.includes('ROLE_ADMIN');
-  }
-
-  isTokenValid(): boolean {
-    const token = this.getToken();
-    if (!token) return false;
-    
-    const decoded = this.decodeToken(token);
-    return decoded ? new Date(decoded.exp * 1000) > new Date() : false;
+  obtenerEmail(): string | null {
+    const token = this.obtenerToken();
+    return token ? this.decodificarToken(token)?.sub : null;
   }
 }

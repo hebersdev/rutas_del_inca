@@ -1,95 +1,153 @@
-<div class="container-general">
-
-  <div class="container-imagen">
+<div class="contenedor-auth">
+  <div class="contenedor-imagen">
     <img src="assets/imagenes/login-rutasDelInca.webp" alt="Imagen de Rutas del Inca">
   </div>
 
-  <div class="container-form">
-    <div class="logo-form">
-      <img src="assets/logoRutasDelInca.webp" class="logo">
+  <div class="contenedor-formulario">
+    <div class="seccion-logo">
+      <img src="assets/logoRutasDelInca.webp" class="logo" alt="Logo de Rutas del Inca">
     </div>
 
-    <div class="tabs">
-      <div class="indicator" [style.transform]="modo === 'login' ? 'translateX(0%)' : 'translateX(100%)'"></div>
-      <button class="tab" [class.active]="modo === 'login'" (click)="toggleModo('login')">Iniciar Sesión</button>
-      <button class="tab" [class.active]="modo === 'register'" (click)="toggleModo('register')">Registrarse</button>
-    </div>
-
-    <div *ngIf="mensaje" class="alerta" 
-        [ngClass]="{
-          'error': mensaje.includes('Error') || mensaje.includes('incorrectos'),
-          'exito': mensaje.includes('exitoso')
-        }">
-      {{ mensaje }}
-    </div>
-
-    <form *ngIf="modo === 'login'" (ngSubmit)="submit()" class="formulario">
-      <div class="form-group">
-        <label for="email"><i class="fa-solid fa-envelope"></i> Correo</label>
-        <input type="email" id="email" [(ngModel)]="email" name="email" 
-              placeholder="Ingresa tu correo" required autofocus/>
+    <div *ngIf="modo === 'login'" class="flujo-login">
+      <h2>Inicia sesión</h2>
+      <div *ngIf="mensaje" class="alerta" 
+           [ngClass]="{
+             'error': mensaje.includes('error') || mensaje.includes('inválido'),
+           }">
+        {{ mensaje }}
       </div>
 
-      <div class="form-group">
-        <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
-        <div class="password-wrapper">
-          <input [type]="showPassword ? 'text' : 'password'" id="password" 
-                [(ngModel)]="password" name="password" 
-                placeholder="Ingresa tu contraseña" required />
-          <button type="button" class="toggle-password" (click)="togglePassword()">
-            <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
-          </button>
+      <div class="formulario-login">
+        <div class="grupo-formulario">
+          <label for="emailLogin">Correo electrónico</label>
+          <input type="email" id="emailLogin" [(ngModel)]="email" name="email" 
+                placeholder="Ingresa tu correo electrónico" required [disabled]="cargando"/>
         </div>
-      </div>
 
-      <button type="submit" class="btn" [disabled]="!formularioValido || loading">
-        <span *ngIf="!loading">Ingresar</span>
-        <span *ngIf="loading">Cargando</span>
-      </button>
+        <div class="grupo-formulario">
+          <label for="passwordLogin">Contraseña</label>
+          <input type="password" id="passwordLogin" [(ngModel)]="password" name="password" 
+                placeholder="Tu contraseña" required [disabled]="cargando"/>
+        </div>
+
+        <button type="button" class="btn btn-primario" 
+                (click)="login()" 
+                [disabled]="!formularioLoginValido || cargando">
+          <span *ngIf="!cargando">Iniciar Sesión</span>
+          <span *ngIf="cargando">Iniciando...</span>
+        </button>
+      </div>
 
       <div class="separador">
-        <span class="linea"></span>
-        <span class="texto">o</span>
-        <span class="linea"></span>
+        <span>o</span>
       </div>
 
-      <button type="button" class="btn-google" (click)="loginConGoogle()" [disabled]="loading">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-        </svg>
-        <span>Continuar con Google</span>
-      </button>
-    </form>
-
-    <form *ngIf="modo === 'register'" (ngSubmit)="submit()" class="formulario">
-      <div class="form-group">
-        <label for="nombre">Nombre completo</label>
-        <input type="text" id="nombre" [(ngModel)]="nombre" name="nombre" placeholder="Ingresa tu nombre completo" required />
-      </div>
-
-      <div class="form-group">
-        <label for="emailRegister">Correo</label>
-        <input type="email" id="emailRegister" [(ngModel)]="email" name="email" placeholder="Ingresa tu correo" required/>
-      </div>
-
-      <div class="form-group">
-        <label for="passwordRegister">Contraseña</label>
-      <div class="password-wrapper">
-        <input [type]="showPassword ? 'text' : 'password'" id="passwordRegister" [(ngModel)]="password" name="password" placeholder="Crea una contraseña" required />
-        <button type="button" class="toggle-password" (click)="togglePassword()">
-          <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+      <div class="botones-metodo-auth">
+        <button class="btn-metodo-auth btn-google" (click)="iniciarConGoogle()" [disabled]="cargando">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Inicia sesión con Google</span>
         </button>
-        </div>
-        <span class="password-hint">mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial.</span>
       </div>
 
-      <button type="submit" class="btn" [disabled]="!formularioValido || loading">
-        <span *ngIf="!loading">Registrarse</span>
-        <span *ngIf="loading">Creando cuenta</span>
+      <div class="opcion-registro">
+        <span>¿No tienes una cuenta? </span>
+        <a href="#" (click)="irARegistro($event)">Regístrate</a>
+      </div>
+    </div>
+
+    <div *ngIf="modo === 'registro'" class="flujo-registro">
+      <button class="btn-volver" (click)="volverAlLogin()">
+        <i class="fa-solid fa-arrow-left"></i> Volver
       </button>
-    </form>
+
+      <h2>Crear Cuenta</h2>
+
+      <div *ngIf="mensaje" class="alerta" 
+           [ngClass]="{
+             'error': mensaje.includes('Error'),
+             'exito': mensaje.includes('éxito')
+           }">
+        {{ mensaje }}
+      </div>
+
+      <div class="formulario-registro">
+        <div class="grupo-formulario">
+          <label for="nombreRegistro">Nombre completo</label>
+          <input type="text" id="nombreRegistro" [(ngModel)]="nombre" name="nombre" 
+                placeholder="Tu nombre completo" required [disabled]="cargando"/>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="emailRegistro"> Correo electrónico</label>
+          <input type="email" id="emailRegistro" [(ngModel)]="email" name="email" 
+                placeholder="Ingresa tu correo electrónico" required [disabled]="cargando"/>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="passwordRegistro">Contraseña</label>
+          <input type="password" id="passwordRegistro" [(ngModel)]="password" name="password" 
+                placeholder="Crea una contraseña segura" required [disabled]="cargando"/>
+          <span class="hint-contraseña">mínimo 8 caracteres, con mayúscula, minúscula, número y carácter especial</span>
+        </div>
+
+        <button type="button" class="btn btn-primario" 
+                (click)="registrar()" 
+                [disabled]="!formularioRegistroValido || cargando">
+          <span *ngIf="!cargando">Registrarse</span>
+          <span *ngIf="cargando">Registrando...</span>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="modo === 'verificacion'" class="flujo-verificacion">
+      <button class="btn-volver" (click)="volverAlLogin()">
+        <i class="fa-solid fa-arrow-left"></i> Volver
+      </button>
+
+      <h2>Revisa tu email</h2>
+
+      <div class="verificar-email">
+        <p class="instrucciones">
+          Te enviamos un código de 4 dígitos a <strong>{{ email }}</strong>
+        </p>
+
+        <div class="grupo-formulario" id="codigo-verificacion-container">
+          <label for="codigoVerificacion">Código de verificación</label>
+          <p-inputotp 
+            [(ngModel)]="codigo" 
+            id="codigoVerificacion"
+            name="codigo"
+            [length]="4"
+            [integerOnly]="true" 
+            [disabled]="cargando"
+            placeholder="0"/>
+        </div>
+
+        <div class="acciones-verificacion">
+          <button type="button" class="btn btn-primario" 
+                  (click)="verificarEmail()" 
+                  [disabled]="!codigoValido || cargando">
+            <span *ngIf="!cargando">Verificar Email</span>
+            <span *ngIf="cargando">Verificando...</span>
+          </button>
+
+          <button type="button" class="btn btn-secundario" 
+                  (click)="reenviarCodigo()" 
+                  [disabled]="countdown > 0 || cargando">
+            <span *ngIf="countdown === 0">Reenviar código</span>
+            <span *ngIf="countdown > 0">Reenviar en {{ countdown }}s</span>
+          </button>
+        </div>
+
+        <p class="info-verificacion">
+          El código expira en 10 minutos
+        </p>
+      </div>
+    </div>
   </div>
 </div>

@@ -40,9 +40,9 @@
       <div class="form-group">
         <label class="label">Nombre Completo <span class="text-danger">*</span></label>
         <input type="text" class="input"
-               formControlName="nombre"
-               [class.input-error]="f['nombre'].invalid && (f['nombre'].dirty || f['nombre'].touched)"
-               placeholder="Ingrese el nombre completo" />
+              formControlName="nombre"
+              [class.input-error]="f['nombre'].invalid && (f['nombre'].dirty || f['nombre'].touched)"
+              placeholder="Ingrese el nombre completo" />
         <div class="error-message" *ngIf="f['nombre'].errors?.['required']">
           Nombre es requerido
         </div>
@@ -51,10 +51,10 @@
       <div class="form-group" *ngIf="!esEdicion">
         <label class="label">Contraseña <span class="text-danger">*</span></label>
         <input type="password" class="input"
-               formControlName="password"
-               (input)="verificarFuerzaPassword()"
-               [class.input-error]="f['password'].invalid && (f['password'].dirty || f['password'].touched) || errores['password']"
-               placeholder="Mínimo 6 caracteres" />
+              formControlName="password"
+              [class.input-error]="f['password'].invalid && (f['password'].dirty || f['password'].touched) || errores['password']"
+              (input)="verificarFuerzaPassword()"
+              placeholder="Mínimo 6 caracteres" />
         <div class="password-requirements">
           <ul class="requirements-list">
             <li [class.requirement-met]="requirements.passwordMinLength">
@@ -85,10 +85,10 @@
         <div class="checkbox-group">
           <div class="checkbox-item" *ngFor="let role of rolesDisponibles">
             <input type="checkbox"
-                   class="checkbox"
-                   [id]="'role_' + role.id"
-                   (change)="onRoleChange($event, role)"
-                   [checked]="isRoleSelected(role)">
+                  class="checkbox"
+                  [id]="'role_' + role.id"
+                  (change)="onRoleChange($event, role)"
+                  [checked]="isRoleSelected(role)">
             <label class="checkbox-label" [for]="'role_' + role.id">
               {{ getRolDisplayName(role.name) }}
             </label>

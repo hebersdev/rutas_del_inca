@@ -30,9 +30,6 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         String email = oAuth2User.getAttribute("email");
         String nombre = oAuth2User.getAttribute("name");
 
-        System.out.println("🔍 OAuth2 User - Email: " + email);
-        System.out.println("🔍 OAuth2 User - Nombre: " + nombre);
-
         if (email == null) {
             throw new OAuth2AuthenticationException("Email no proporcionado");
         }
@@ -52,6 +49,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         usuario.setEmail(email);
         usuario.setNombre(nombre != null ? nombre : email.split("@")[0]);
         usuario.setPassword(UUID.randomUUID().toString() + "-OAUTH2");
+        usuario.setEmailVerificado(true);
 
         UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
                 .orElseThrow(() -> new RuntimeException("Rol ROLE_USUARIO no encontrado"));

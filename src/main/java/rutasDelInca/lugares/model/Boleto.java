@@ -52,10 +52,10 @@ public class Boleto {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_boleto", nullable = false)
-    private EstadoBoleto estadoBoleto = EstadoBoleto.DISPONIBLE; // Valor por defecto
+    private EstadoBoleto estadoBoleto = EstadoBoleto.DISPONIBLE;
 
     @Column(name = "fecha_uso")
-    private LocalDate fechaUso; // Fecha cuando se escaneó (sin hora)
+    private LocalDate fechaUso;
 
     public Boleto() {
     }

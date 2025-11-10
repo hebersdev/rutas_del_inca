@@ -8,12 +8,10 @@ import rutasDelInca.lugares.repository.ValidacionCreacion;
 import rutasDelInca.lugares.service.RoleService;
 import rutasDelInca.lugares.service.UsuarioService;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.*;
 
 @RestController
@@ -64,7 +62,6 @@ public class UsuarioRestAdminController {
     @PostMapping
     public ResponseEntity<?> crearUsuario(@Validated(ValidacionCreacion.class) @RequestBody Usuario usuario) {
         Map<String, Object> errors = new HashMap<>();
-
         usuario.setIdUsuario(null);
 
         if (usuario.getRoles() == null || usuario.getRoles().isEmpty()) {
@@ -96,9 +93,7 @@ public class UsuarioRestAdminController {
             }
 
             usuarioService.guardarUsuario(usuario);
-
             Usuario usuarioGuardado = usuarioService.buscarPorEmail(usuario.getEmail());
-
             return ResponseEntity.status(HttpStatus.CREATED).body(usuarioGuardado);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -111,7 +106,6 @@ public class UsuarioRestAdminController {
         try {
             Usuario usuarioExistente = usuarioService.obtenerUsuarioPorId(id)
                     .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
-
             Map<String, Object> errors = new HashMap<>();
 
             if (!usuarioExistente.getEmail().equals(usuarioRequest.getEmail()) &&
@@ -143,10 +137,8 @@ public class UsuarioRestAdminController {
             }
 
             usuarioService.guardarUsuario(usuarioExistente);
-
             Usuario usuarioActualizado = usuarioService.obtenerUsuarioPorId(id)
                     .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado después de actualizar"));
-
             return ResponseEntity.ok(usuarioActualizado);
 
         } catch (EntityNotFoundException e) {
@@ -182,3 +174,4 @@ public class UsuarioRestAdminController {
         }
     }
 }
+

@@ -4,21 +4,24 @@ import { OAuth2Service } from '../oAuth2.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-
+import { InputOtpModule } from 'primeng/inputotp';
 @Component({
   selector: 'app-auth',
+  imports: [CommonModule, FormsModule, InputOtpModule],
   templateUrl: './login.component.html',
-  imports: [CommonModule, FormsModule],
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  modo: 'login' | 'register' = 'login';
-  showPassword = false;
-  email = '';
-  nombre = '';
-  password = '';
-  mensaje = '';
-  loading = false;
+
+  modo: 'login' | 'registro' | 'verificacion' = 'login';
+  email: string = '';
+  password: string = '';
+  nombre: string = '';
+  codigo: string = '';
+  mensaje: string = '';
+  cargando: boolean = false;
+  countdown: number = 0;
+  intervaloCountdown: any;
 
   constructor(
     private authService: AuthService, 
@@ -26,83 +29,197 @@ export class LoginComponent {
     private router: Router
   ) {}
 
-  toggleModo(nuevoModo: 'login' | 'register') {
-    this.modo = nuevoModo;
-    this.mensaje = '';
-    this.email = '';
-    this.nombre = '';
-    this.password = '';
+  irARegistro(event: Event) {
+    event.preventDefault();
+    this.modo = 'registro';
+    this.limpiarFormularios();
   }
 
-  togglePassword() {
-    this.showPassword = !this.showPassword;
+  volverAlLogin() {
+    this.modo = 'login';
+    this.limpiarFormularios();
   }
 
-  submit() {
-    this.loading = true;
-    this.mensaje = '';
-
-    if (this.modo === 'register') {
-      this.registrar();
-    } else {
-      this.login();
+  registrar() {
+    if (!this.validarFormularioRegistro()) {
+      return;
     }
+
+    this.cargando = true;
+    this.mensaje = '';
+
+    const datosRegistro = {
+      email: this.email,
+      password: this.password,
+      nombre: this.nombre
+    };
+
+    this.authService.registrarUsuario(datosRegistro).subscribe({
+      next: (respuesta: any) => {
+        this.mensaje = respuesta.mensaje || 'Registro exitoso. Verifica tu email.'; 
+        this.cargando = false;
+        this.modo = 'verificacion';
+        this.iniciarCountdown();
+      },
+      error: (error) => {
+        this.mensaje = error.error?.error || 'Error en el registro';
+        this.cargando = false;
+      }
+    });
   }
 
-  private registrar() {
-    const usuario = {
+  verificarEmail() {
+    if (!this.codigo || this.codigo.length !== 4) {
+      this.mensaje = 'Ingresa el código de 4 dígitos';
+      return;
+    }
+
+    this.cargando = true;
+    this.mensaje = '';
+
+    this.authService.verificarEmail(this.email, this.codigo).subscribe({
+      next: () => {
+        this.mensaje = '¡Email verificado! Acceso concedido.';
+        this.cargando = false;
+        this.redirigirSegunRol();
+      },
+      error: (error) => {
+        this.mensaje = error.error?.error || 'Código inválido';
+        this.cargando = false;
+      }
+    });
+  }
+
+  login() {
+    if (!this.validarFormularioLogin()) {
+      return;
+    }
+
+    this.cargando = true;
+    this.mensaje = '';
+
+    const credenciales = {
       email: this.email,
-      nombre: this.nombre,
       password: this.password
     };
 
-    this.authService.register(usuario).subscribe({
-      next: (res: any) => {
-        this.mensaje = res.mensaje || 'Registro exitoso';
-        this.loading = false;
-        setTimeout(() => this.toggleModo('login'), 2000);
-      },
-      error: (err) => {
-        this.mensaje = err.error?.error || err.error || 'Error en el registro';
-        this.loading = false;
-      }
-    });
-  }
-
-  private login() {
-    this.authService.login({
-      email: this.email,
-      password: this.password
-    }).subscribe({
+    this.authService.login(credenciales).subscribe({
       next: () => {
         this.mensaje = 'Login exitoso';
-        this.loading = false;
+        this.cargando = false;
         this.redirigirSegunRol();
       },
-      error: (err) => {
-        this.mensaje = err.error?.error || 'Usuario o contraseña incorrectos';
-        this.loading = false;
+      error: (error) => {
+        this.mensaje = error.error?.error || 'Correo electrónico o contraseña es incorrecta';
+        this.cargando = false;
       }
     });
   }
 
-  loginConGoogle() {
+  reenviarCodigo() {
+    if (this.countdown > 0) {
+      this.mensaje = `Espera ${this.countdown} segundos para reenviar`;
+      return;
+    }
+
+    this.cargando = true;
+    this.mensaje = '';
+
+    this.authService.reenviarCodigo(this.email).subscribe({
+      next: (respuesta: any) => {
+        this.mensaje = respuesta.mensaje || 'Código reenviado';
+        this.cargando = false;
+        this.iniciarCountdown();
+      },
+      error: (error) => {
+        this.mensaje = error.error?.error || 'Error al reenviar código';
+        this.cargando = false;
+      }
+    });
+  }
+
+  private iniciarCountdown() {
+    this.countdown = 60;
+    this.intervaloCountdown = setInterval(() => {
+      this.countdown--;
+      if (this.countdown <= 0) {
+        clearInterval(this.intervaloCountdown);
+      }
+    }, 1000);
+  }
+
+  filtrarSoloNumeros() {
+    this.codigo = this.codigo.replace(/[^0-9]/g, '');
+  }
+
+  iniciarConGoogle() {
     this.oauthService.iniciarConGoogle();
   }
 
   private redirigirSegunRol() {
-    if (this.authService.isAdmin()) {
+    if (this.authService.esAdministrador()) {
       this.router.navigate(['/administracion/dashboard']);
     } else {
       this.router.navigate(['/']);
     }
   }
 
-  get formularioValido(): boolean {
-    if (this.modo === 'login') {
-      return !!this.email && !!this.password;
-    } else {
-      return !!this.email && !!this.password && !!this.nombre;
+  private validarFormularioRegistro(): boolean {
+    if (!this.email || !this.password || !this.nombre) {
+      this.mensaje = 'Todos los campos son requeridos';
+      return false;
+    }
+    if (!this.validarEmail(this.email)) {
+      this.mensaje = 'Email inválido';
+      return false;
+    }
+    if (this.password.length < 8) {
+      this.mensaje = 'La contraseña debe tener al menos 8 caracteres';
+      return false;
+    }
+    return true;
+  }
+
+  private validarFormularioLogin(): boolean {
+    if (!this.email || !this.password) {
+      this.mensaje = 'Email y contraseña son requeridos';
+      return false;
+    }
+    return true;
+  }
+
+  private validarEmail(email: string): boolean {
+    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    return regex.test(email);
+  }
+
+  get formularioRegistroValido(): boolean {
+    return !!this.email && !!this.password && !!this.nombre && this.validarEmail(this.email);
+  }
+
+  get formularioLoginValido(): boolean {
+    return !!this.email && !!this.password;
+  }
+
+  get codigoValido(): boolean {
+    return this.codigo.length === 4 && /^\d+$/.test(this.codigo);
+  }
+
+  private limpiarFormularios() {
+    this.email = '';
+    this.password = '';
+    this.nombre = '';
+    this.codigo = '';
+    this.mensaje = '';
+    this.cargando = false;
+    if (this.intervaloCountdown) {
+      clearInterval(this.intervaloCountdown);
+    }
+  }
+
+  ngOnDestroy() {
+    if (this.intervaloCountdown) {
+      clearInterval(this.intervaloCountdown);
     }
   }
 }

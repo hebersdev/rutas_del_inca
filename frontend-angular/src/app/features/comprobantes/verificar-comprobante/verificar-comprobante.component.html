@@ -77,29 +77,32 @@
         [ngClass]="{
           'tarjeta--exito': resultadoVerificacion.valido,
           'tarjeta--error': !resultadoVerificacion.valido
-        }"
-      >
+        }">
+
         <div
           class="tarjeta-encabezado"
           [ngClass]="{
             'fondo--exito': resultadoVerificacion.valido,
             'fondo--error': !resultadoVerificacion.valido
-          }"
-        >
+          }">
+          
           <h5>
             <i
               class="fas"
               [ngClass]="{
                 'fa-check-circle': resultadoVerificacion.valido,
                 'fa-times-circle': !resultadoVerificacion.valido
-              }"
-            ></i>
+              }">
+              </i>
+            
             {{
               resultadoVerificacion.valido
                 ? "COMPROBANTE VÁLIDO"
                 : "COMPROBANTE NO VÁLIDO"
             }}
+
           </h5>
+          
         </div>
         <div class="tarjeta-cuerpo">
           <div

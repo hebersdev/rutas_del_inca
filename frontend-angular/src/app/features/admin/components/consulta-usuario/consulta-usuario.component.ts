@@ -24,7 +24,7 @@ export class ConsultaUsuarioComponent {
     private usuarioService: UsuariosService,
     private router: Router,
     private route: ActivatedRoute
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.cargarUsuarios();
@@ -34,11 +34,11 @@ export class ConsultaUsuarioComponent {
     this.cargando = true;
     this.usuarioService.listarUsuarios().subscribe({
       next: (response: UsuarioResponse) => {
-        this.usuarios = response.usuarios;
+        this.usuarios = response.usuarios || [];
         this.usuariosFiltrados = [...this.usuarios];
         this.cargando = false;
       },
-      error: (error) => {
+      error: () => {
         this.cargando = false;
       }
     });
@@ -79,9 +79,7 @@ export class ConsultaUsuarioComponent {
   }
 
   eliminarUsuario(id: number): void {
-  if (!id || id <= 0) {
-    return;
-  }
+    if (!id || id <= 0) return;
 
     this.cargando = true;
     this.usuarioService.eliminarUsuario(id).subscribe({
@@ -93,7 +91,7 @@ export class ConsultaUsuarioComponent {
         this.cargando = false;
       }
     });
-}
+  }
 
   getRolDisplayName(roleName: string): string {
     switch(roleName) {

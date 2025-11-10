@@ -7,18 +7,18 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import rutasDelInca.lugares.repository.UsuarioRegisterRepository;
+import rutasDelInca.lugares.repository.UsuarioRepository;
 
 @Service
 @Transactional
 public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Autowired
-    private UsuarioRegisterRepository usuarioRegisterRepository;
+    private UsuarioRepository usuarioRepository;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Usuario usuario = usuarioRegisterRepository.findByEmail(email)
+        Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + email));
 
         if (usuario.getRoles() == null || usuario.getRoles().isEmpty()) {
@@ -29,8 +29,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     }
 
     public UserDetails loadUserByEmail(String email) throws UsernameNotFoundException {
-        Usuario usuario = usuarioRegisterRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado con email: " + email));
+        Usuario usuario = usuarioRepository.findByEmail(email) 
+                .orElseThrow(() -> new UsernameNotFoundException("Correo electrónico no registrado: " + email));
 
         return usuario;
     }

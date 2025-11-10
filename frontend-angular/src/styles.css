@@ -29,12 +29,12 @@ body {
 .light-theme {
   --bg-color: #FFFFFF;
   --text-color: #1A2B49;
-  --label-secondary: #63687a;
-  --primary-color: #fa7e31;
+  --label-secondary: #63687A;
+  --primary-color: #fA7E31;
   --hover-bg: #E0E0E5;
   --border-color: #BDBDBE;
   --input-bg: #FAFAFA;
-  --button-registrar-bg:#1bb03e;
+  --button-registrar-bg:#1BB03E;
   --button-limpiar-bg: #ED5B24;
   --separator-primary: #EBEEF1;
   --text-error: #BD2E0D;

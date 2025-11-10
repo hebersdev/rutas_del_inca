@@ -9,6 +9,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import rutasDelInca.lugares.repository.ValidacionActualizacion;
 import rutasDelInca.lugares.repository.ValidacionCreacion;
 
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -37,6 +38,15 @@ public class Usuario implements UserDetails {
     @Column(unique = true, nullable = false)
     private String email;
 
+    @Column(name = "email_verificado", nullable = false)
+    private Boolean emailVerificado = false;
+
+    @Column(name = "codigo_verificacion")
+    private String codigoVerificacion;
+
+    @Column(name = "expiracion_codigo")
+    private LocalDateTime expiracionCodigo;
+
     @NotNull(message = "Los roles son obligatorios", groups = {ValidacionCreacion.class, ValidacionActualizacion.class})
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -46,7 +56,7 @@ public class Usuario implements UserDetails {
     )
     private Set<UserRole> roles = new HashSet<>();
 
-    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Boleto> boletos = new ArrayList<>();
 
@@ -142,5 +152,28 @@ public class Usuario implements UserDetails {
 
     public String getEmail() {
         return email;
+    }
+
+    public Boolean getEmailVerificado() {
+        return emailVerificado;
+    }
+
+    public void setEmailVerificado(Boolean emailVerificado) {
+        this.emailVerificado = emailVerificado;
+    }
+
+    public String getCodigoVerificacion() {
+        return codigoVerificacion;
+    }
+
+    public void setCodigoVerificacion(String codigoVerificacion) {
+        this.codigoVerificacion = codigoVerificacion;
+    }
+
+    public LocalDateTime getExpiracionCodigo() {
+        return expiracionCodigo;
+    }
+    public void setExpiracionCodigo(LocalDateTime expiracionCodigo) {
+        this.expiracionCodigo = expiracionCodigo;
     }
 }

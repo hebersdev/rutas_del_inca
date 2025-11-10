@@ -47,9 +47,8 @@ export class AutenticacionExternaComponent implements OnInit {
   }
 
   private manejarExito(token: string, email: string, nombre: string): void {
-    // Guardar token en ambos servicios para consistencia
     this.oauthService.guardarToken(token);
-    this.authService.setToken(token); // Ahora este método existe
+    this.authService.guardarToken(token); // Cambiado
 
     const usuario = {
       email: email,

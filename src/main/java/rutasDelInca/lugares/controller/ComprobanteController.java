@@ -161,7 +161,7 @@ public class ComprobanteController {
             empresaInfo.setAlignment(Element.ALIGN_RIGHT);
             empresaInfo.add(new Chunk("Rutas del Inca S.A.C.\n",
                     new Font(baseFont, 12, Font.BOLD, COLOR_PRINCIPAL)));
-            empresaInfo.add(new Chunk("Lima, Perú\n", fontNormal));
+            empresaInfo.add(new Chunk("Av. José Pardo, Miraflores, Lima, Perú\n", fontNormal));
             empresaInfo.add(new Chunk("RUC: 20123456789\n", fontNormalBold));
             empresaInfo.add(new Chunk("+51 984 123 456 | info@rutasdelinca.com\n", fontPequeño));
 

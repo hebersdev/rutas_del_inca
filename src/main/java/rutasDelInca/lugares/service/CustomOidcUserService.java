@@ -59,20 +59,17 @@ public class CustomOidcUserService extends OidcUserService {
         }
 
         usuario.setPassword(UUID.randomUUID().toString() + "-OAUTH2");
+        usuario.setEmailVerificado(true);
 
         UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
                 .orElseGet(() -> {
-                    System.out.println("⚠️ Rol ROLE_USUARIO no encontrado, creando...");
                     return roleService.crearRolSiNoExiste(RoleName.ROLE_USUARIO);
                 });
 
         usuario.setRoles(Set.of(rolUsuario));
-        System.out.println("🔍 Rol asignado: " + rolUsuario.getName());
 
         try {
-            System.out.println("💾 Intentando guardar usuario en BD...");
             Usuario usuarioGuardado = usuarioService.guardarUsuario(usuario);
-
             return usuarioGuardado;
         } catch (Exception e) {
             throw new RuntimeException("No se pudo crear el usuario OIDC: " + e.getMessage(), e);

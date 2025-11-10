@@ -15,11 +15,13 @@
             <span>Servicios</span>
           </a>
         </li>
-        <li *ngIf="isTrabajador()">
+        
+        <li *ngIf="isTrabajador() || isAdmin()">
           <a routerLink="/verificar-comprobante" target="_blank">
             <span>Verificar comprobante</span>
           </a>
         </li>
+
 
         <li class="profile"
             [class.open]="isProfileMenuOpen"
