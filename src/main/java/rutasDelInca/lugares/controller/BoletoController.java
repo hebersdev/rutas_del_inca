@@ -25,6 +25,19 @@ public class BoletoController {
         this.usuarioRepository = usuarioRepository;
     }
 
+    @GetMapping("/mis-boletos")
+    public ResponseEntity<?> listarMisBoletos() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado"));
+
+        List<Boleto> boletos = BoletoService.listarPorUsuario(usuario.getIdUsuario());
+
+        return ResponseEntity.ok(boletos);
+    }
+
     @PostMapping
     public ResponseEntity<?> crearBoleto(@RequestBody Boleto boleto) {
         try {
@@ -71,4 +84,16 @@ public class BoletoController {
     public ResponseEntity<List<Boleto>> listarPorUsuario(@PathVariable Long id_usuario) {
         return ResponseEntity.ok(BoletoService.listarPorUsuario(id_usuario));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminarBoleto(@PathVariable Long id) {
+        try {
+            BoletoService.eliminarBoleto(id);
+            return ResponseEntity.ok("Boleto eliminado correctamente");
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
+
+
 }

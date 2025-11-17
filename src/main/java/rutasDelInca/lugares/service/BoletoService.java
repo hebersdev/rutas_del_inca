@@ -10,4 +10,6 @@ public interface BoletoService {
     Boleto pagarBoleto(Long id);
     List<Boleto> listarPorUsuario(Long id_usuario);
     Boleto validarBoleto(Long idBoleto);
+    void eliminarBoleto(Long id);
+
 }

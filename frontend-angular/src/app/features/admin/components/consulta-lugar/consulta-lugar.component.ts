@@ -1,39 +1,55 @@
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { LugaresService } from '../../../../core/services/lugares.service';
 import { Router } from '@angular/router';
 import { Lugar } from '../../../../models/lugar';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { EnumFormatPipe } from '../../../../shared/pipes/enum-format.pipe';
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
+import { TagModule } from 'primeng/tag';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'app-consulta-lugar',
-  imports: [CommonModule, FormsModule, EnumFormatPipe],
+  imports: [
+    CommonModule, 
+    FormsModule, 
+    EnumFormatPipe,
+    TableModule,
+    ButtonModule,
+    TagModule,
+    IconFieldModule,
+    InputIconModule,
+    InputTextModule
+  ],
   templateUrl: './consulta-lugar.component.html',
-  styleUrl: './consulta-lugar.component.css'
+  styleUrl: './consulta-lugar.component.css',
+  encapsulation: ViewEncapsulation.None
 })
 export class ConsultaLugarComponent {
   lugares: Lugar[] = [];
-  loading = false;
-  errorMessage = '';
-  searchTerm: string = '';
+  cargando: boolean = false;
+  mensajeError: string = '';
+  terminoBusqueda: string = '';
   lugaresFiltrados: any[] = [];
 
   constructor(
-    private lugaresService: LugaresService,
-    private router: Router
+    private servicioLugares: LugaresService,
+    private enrutador: Router
   ) { }
 
   ngOnInit(): void {
     this.cargarLugares();
-
   }
   
-  onSearchInput(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    this.searchTerm = inputElement.value.trim();
+  onSearchInput(evento: Event) {
+    const elementoInput = evento.target as HTMLInputElement;
+    this.terminoBusqueda = elementoInput.value.trim();
     
-    if (this.searchTerm === '') {
+    if (this.terminoBusqueda === '') {
       return;
     }
     
@@ -41,64 +57,64 @@ export class ConsultaLugarComponent {
   }
 
   filtrarLugares() {
-    if (!this.searchTerm.trim()) {
+    if (!this.terminoBusqueda.trim()) {
       this.lugaresFiltrados = [...this.lugares];
     } else {
-      const term = this.searchTerm.toLowerCase().trim();
+      const termino = this.terminoBusqueda.toLowerCase().trim();
       this.lugaresFiltrados = this.lugares.filter(lugar => 
-        lugar.nombre.toLowerCase().includes(term)
+        lugar.nombre.toLowerCase().includes(termino)
       );
     }
   }
 
   actualizarLugaresFiltrados() {
-    if(this.searchTerm){
-    this.filtrarLugares();
+    if(this.terminoBusqueda){
+      this.filtrarLugares();
     }
   }  
 
   cargarLugares(): void {
-    this.loading = true;
-    this.lugaresService.listarLugares().subscribe({
+    this.cargando = true;
+    this.servicioLugares.listarLugares().subscribe({
       next: (lugares) => {
         this.lugares = lugares;
-        this.loading = false;
+        this.cargando = false;
       },
       error: (error) => {
-        this.errorMessage = 'Error al cargar los lugares: ' + error.message;
-        this.loading = false;
+        this.mensajeError = 'Error al cargar los lugares: ' + error.message;
+        this.cargando = false;
         console.error('Error:', error);
       }
     });
   }
 
   editarLugar(lugar: Lugar): void {
-    this.router.navigate(['/administracion/registroLugar', lugar.id_lugar]);
+    this.enrutador.navigate(['/administracion/registroLugar', lugar.id_lugar]);
   }
 
   eliminarLugar(id: number): void {
     if (confirm('¿Estás seguro de que quieres eliminar este lugar?')) {
-      this.lugaresService.eliminarLugar(id).subscribe({
+      this.servicioLugares.eliminarLugar(id).subscribe({
         next: () => {
           this.lugares = this.lugares.filter(l => l.id_lugar !== id);
         },
         error: (error) => {
-          this.errorMessage = 'Error al eliminar el lugar: ' + error.message;
+          this.mensajeError = 'Error al eliminar el lugar: ' + error.message;
           console.error('Error:', error);
         }
       });
     }
   }
 
-  getCategoriasString(categorias: any[]): string {
+  obtenerCadenaCategorias(categorias: any[]): string {
     return categorias?.join(', ') || '';
   }
-  getActividadesString(actividades :any[]) : string {
-    return actividades?.join(', ')|| '';
+
+  obtenerCadenaActividades(actividades: any[]): string {
+    return actividades?.join(', ') || '';
   }
 
-  getIdiomasString(idiomas: any[]): string {
+  obtenerCadenaIdiomas(idiomas: any[]): string {
     return idiomas?.join(', ') || '';
   }
-  
 }

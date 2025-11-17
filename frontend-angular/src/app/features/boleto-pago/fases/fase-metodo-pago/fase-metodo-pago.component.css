@@ -251,7 +251,6 @@
   text-transform: uppercase;
 }
 
-/* Estilos responsivos */
 @media (max-width: 480px) {
   .imagen-tarjeta {
     gap: 4px;

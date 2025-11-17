@@ -1,101 +1,170 @@
-<div class="container">
-  <div class="usuario-card">
-    <div class="usuario-header">
-      <h2 class="usuario-title">Consulta de Usuarios</h2>
+<div class="gestion-usuarios-contenedor">
+  <p-confirmDialog />
+
+  <div class="gestion-usuarios-panel">
+    <div class="gestion-usuarios-encabezado">
+      <h2 class="gestion-usuarios-titulo">Consulta de Usuarios</h2>
     </div>
 
-    <div class="usuario-body">
-      <div class="usuario-filtros">
-        <div class="filtro-item">
-          <label class="filtro-label">Buscar usuario</label>
-          <input type="text" class="filtro-input" [(ngModel)]="filtroBusqueda"
-                 (input)="onFiltroChange()" placeholder="Buscar por nombre o email">
+    <p-toolbar class="gestion-usuarios-barra-herramientas">
+      <ng-template #start>
+        <div class="gestion-filtros">
+          <div class="gestion-grupo-filtro">
+            <label class="filtro-etiqueta">Filtrar por rol</label>
+            <p-dropdown 
+              [options]="opcionesRoles" 
+              [(ngModel)]="filtroRol"
+              (onChange)="aplicarFiltroRol()"
+              optionLabel="etiqueta"
+              optionValue="valor"
+              placeholder="Todos los roles"
+              class="selector-rol"
+            />
+          </div>
         </div>
+      </ng-template>
 
-        <div class="filtro-item">
-          <label class="filtro-label">Filtrar por rol</label>
-          <select class="filtro-input" [(ngModel)]="filtroRol" (change)="onFiltroChange()">
-            <option value="">Todos los roles</option>
-            <option value="ROLE_ADMIN">Administrador</option>
-            <option value="ROLE_USUARIO">Usuario</option>
-            <option value="ROLE_TRABAJADOR">Trabajador</option>
-          </select>
+      <ng-template #end>
+        <div class="gestion-acciones">
+          <p-button 
+            label="Limpiar" 
+            icon="pi pi-refresh" 
+            severity="secondary" 
+            (onClick)="limpiarFiltros()"
+            class="boton-limpiar"/>
         </div>
+      </ng-template>
+    </p-toolbar>
+  </div>
 
-        <div class="filtro-item filtro-boton">
-          <button class="btn btn-limpiar" (click)="limpiarFiltros()">
-            <i class="bi bi-arrow-clockwise"></i> Limpiar
-          </button>
-        </div>
+  <div class="estadisticas-contenedor">
+    <div class="tarjeta-estadistica estadistica-total">
+      <div class="contenido-estadistica">
+        <h3 class="numero-estadistica">{{ obtenerTotalUsuarios() }}</h3>
+        <p class="etiqueta-estadistica">Total Usuarios</p>
+      </div>
+    </div>
+    <div class="tarjeta-estadistica estadistica-administrador">
+      <div class="contenido-estadistica">
+        <h3 class="numero-estadistica">{{ contarAdministradores() }}</h3>
+        <p class="etiqueta-estadistica">Administradores</p>
+      </div>
+    </div>
+    <div class="tarjeta-estadistica estadistica-trabajador">
+      <div class="contenido-estadistica">
+        <h3 class="numero-estadistica">{{ contarTrabajadores() }}</h3>
+        <p class="etiqueta-estadistica">Trabajadores</p>
+      </div>
+    </div>
+    <div class="tarjeta-estadistica estadistica-usuario">
+      <div class="contenido-estadistica">
+        <h3 class="numero-estadistica">{{ contarUsuarios() }}</h3>
+        <p class="etiqueta-estadistica">Usuarios Normales</p>
       </div>
     </div>
   </div>
 
-  <div class="usuario-estadisticas">
-    <div class="stat-card stat-total">
-      <h4 class="stat-number">{{ usuariosFiltrados.length }}</h4>
-      <p class="stat-label">Total Usuarios</p>
-    </div>
-    <div class="stat-card stat-admin">
-      <h4 class="stat-number">{{ contarAdministradores() }}</h4>
-      <p class="stat-label">Administradores</p>
-    </div>
-    <div class="stat-card stat-trabajador">
-      <h4 class="stat-number">{{ contarTrabajadores() }}</h4>
-      <p class="stat-label">Trabajadores</p>
-    </div>
+  <div class="tabla-contenedor">
+    <p-table
+      #dt
+      [value]="usuarios"
+      [rows]="10"
+      [paginator]="true"
+      [loading]="cargando"
+      [globalFilterFields]="camposFiltroGlobal"
+      styleClass="tabla-personalizada"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      [showCurrentPageReport]="true"
+      [rowsPerPageOptions]="[5, 10, 20, 50]"
+    >
+      <ng-template #caption>
+        <div class="encabezado-tabla">
+          <h3 class="titulo-encabezado">Lista de Usuarios</h3>
+          <p-iconfield class="campo-busqueda">
+            <p-inputicon class="pi pi-search" />
+            <input 
+              pInputText 
+              type="text" 
+              (input)="onBuscarChange($event)" 
+              placeholder="Buscar por email o nombre..." 
+              class="entrada-busqueda"
+            />
+          </p-iconfield>
+        </div>
+      </ng-template>
 
-    <div class="stat-card stat-usuario">
-      <h4 class="stat-number">{{ contarUsuarios() }}</h4>
-      <p class="stat-label">Usuarios Normales</p>
-    </div>
-  </div>
+      <ng-template #header>
+        <tr class="fila-encabezado">
+          <th pSortableColumn="email" class="columna-email">
+            <div class="encabezado-columna">
+              Email
+              <p-sortIcon field="email" />
+            </div>
+          </th>
+          <th pSortableColumn="nombre" class="columna-nombre">
+            <div class="encabezado-columna">
+              Nombre
+              <p-sortIcon field="nombre" />
+            </div>
+          </th>
+          <th class="columna-roles">Roles</th>
+          <th class="columna-acciones">Acciones</th>
+        </tr>
+      </ng-template>
 
-  <div class="usuario-tabla-wrapper">
-    <div *ngIf="cargando" class="loading">
-      <div class="spinner"></div>
-      <p>Cargando usuarios</p>
-    </div>
+      <ng-template #body let-usuario>
+        <tr class="fila-datos">
+          <td class="celda-email">{{ usuario.email }}</td>
+          <td class="celda-nombre">{{ usuario.nombre }}</td>
+          <td class="celda-roles">
+            <div class="contenedor-roles">
+              <p-tag 
+                *ngFor="let rol of usuario.roles"
+                [value]="obtenerNombreRol(rol.name)"
+                [severity]="obtenerSeveridadRol(rol.name)"
+                class="etiqueta-rol"
+              />
+            </div>
+          </td>
+          <td class="celda-acciones">
+            <div class="contenedor-acciones">
+              <p-button 
+                [rounded]="true" 
+                [text]="true" 
+                severity="info"
+                (onClick)="editarUsuario(usuario)"
+                class="boton-accion boton-editar"
+                title="Editar usuario">
+                <i class="fa-solid fa-pen"></i>
+              </p-button>
+              
+              <p-button 
+                [rounded]="true" 
+                [text]="true" 
+                severity="danger"
+                (onClick)="eliminarUsuario(usuario)"
+                class="boton-accion boton-eliminar"
+                title="Eliminar usuario">
+                <i class="fa-solid fa-trash"></i>
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
 
-    <div *ngIf="!cargando" class="tabla-container">
-      <table class="tabla-usuarios">
-        <thead>
-          <tr>
-            <th>Email</th>
-            <th>Nombre</th>
-            <th>Roles</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let usuario of usuariosFiltrados">
-  <td>{{ usuario.email }}</td>
-  <td>{{ usuario.nombre }}</td>
-  <td>
-    <span *ngFor="let role of usuario.roles"
-      class="rol-badge"
-      [class]="'rol-' + role.name.toLowerCase()">
-      {{ getRolDisplayName(role.name) }}
-    </span>
-  </td>
-  <td class="acciones">
-    <button class="btn btn-edit" (click)="editarUsuario(usuario)">
-      <i class="fa-solid fa-pencil"></i>    
-    </button>
-    <button class="btn btn-delete" (click)="eliminarUsuario(usuario.idUsuario!)">
-      <i class="fa-solid fa-trash"></i>    </button>
-  </td>
-  </tr>
-      </tbody>
-    </table>
-
-      <div *ngIf="usuariosFiltrados.length === 0 && !cargando" class="no-resultados">
-        <i class="bi bi-people icono-no-resultados"></i>
-        <h5>No se encontraron usuarios</h5>
-        <button class="btn btn-limpiar" (click)="limpiarFiltros()">
-          <i class="bi bi-arrow-clockwise"></i> Mostrar todos
-        </button>
-      </div>
-    </div>
+      <ng-template #emptymessage>
+        <div class="estado-vacio">
+          <i class="pi pi-users icono-vacio"></i>
+          <h5 class="titulo-vacio">No se encontraron usuarios</h5>
+          <p class="descripcion-vacio">Intenta ajustar los filtros de búsqueda</p>
+          <p-button 
+            label="Limpiar filtros" 
+            icon="pi pi-refresh" 
+            (onClick)="limpiarFiltros()"
+            class="boton-accion-vacio"
+          />
+        </div>
+      </ng-template>
+    </p-table>
   </div>
 </div>

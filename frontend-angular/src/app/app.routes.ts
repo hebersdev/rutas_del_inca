@@ -13,6 +13,7 @@ import { VerificarComprobanteComponent } from './features/comprobantes/verificar
 import { TrabajadorGuard } from './features/auth/trabajador.guard';
 import { BoletoPagoComponent } from './features/boleto-pago/boleto-pago.component';
 import { AutenticacionExternaComponent } from './features/auth/login/autenticacion-externa/autenticacion-externa.component';
+import { MisBoletosComponent } from './features/boletos/mis-boletos/mis-boletos.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
@@ -20,6 +21,7 @@ export const routes: Routes = [
   { path: 'auth/externa', component: AutenticacionExternaComponent},
   { path: 'lugares/:id', component: DetalleLugarComponent },
   { path: 'boleto-pago', component: BoletoPagoComponent },
+  { path: 'mis-boletos', component: MisBoletosComponent },
 
   {
     path: 'verificar-comprobante',

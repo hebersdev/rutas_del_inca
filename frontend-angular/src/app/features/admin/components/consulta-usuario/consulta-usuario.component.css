@@ -1,40 +1,59 @@
-.container {
+.gestion-usuarios-contenedor {
   font-weight: 600;
   user-select: none;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  font-family: 'Manrope', sans-serif;
 }
-.usuario-card {
+
+.gestion-usuarios-panel {
   background-color: var(--bg-color);
   border-radius: 8px;
   margin-bottom: 30px;
 }
 
-.usuario-title {
+.gestion-usuarios-encabezado {
+  margin-bottom: 20px;
+}
+
+.gestion-usuarios-titulo {
   font-size: 1.8rem;
   font-weight: 600;
   color: var(--text-color);
   margin: 0;
 }
 
-.usuario-filtros {
+.gestion-usuarios-barra-herramientas {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.gestion-filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  margin-top: 20px;
+  align-items: flex-end;
 }
 
-.filtro-item {
+.gestion-grupo-filtro {
   flex: 1;
-  min-width: 220px;
+  min-width: 250px;
 }
 
-.filtro-label {
+.filtro-etiqueta {
   font-weight: 600;
   color: var(--text-color);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   display: block;
+  font-size: 0.9rem;
 }
 
-.filtro-input {
+.campo-busqueda {
+  width: 100%;
+}
+
+.filter-input {
   padding: 0.8rem;
   width: 100%;
   border: 2px solid var(--border-color);
@@ -45,179 +64,738 @@
   font-family: 'Manrope', sans-serif;
 }
 
-.filtro-boton {
-  display: flex;
-  align-items: flex-end;
+.selector-rol {
+  width: 100%;
 }
 
-.usuario-estadisticas {
+.selector-rol .p-dropdown {
+  width: 100%;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+}
+.p-toolbar {
+  background: var(--bg-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+.gestion-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.boton-limpiar,
+.export-btn {
+  font-weight: 600;
+  font-family: 'Manrope', sans-serif;
+}
+
+.estadisticas-contenedor {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
   margin-bottom: 30px;
 }
 
-.stat-card {
+.tarjeta-estadistica {
   flex: 1;
-  padding: 20px;
+  min-width: 150px;
   border-radius: 8px;
   color: #fff;
   text-align: center;
-  min-width: 150px;
+  padding: 20px;
+  transition: transform 0.3s ease;
 }
 
-.stat-total {
+.tarjeta-estadistica:hover {
+  transform: translateY(-2px);
+}
+
+.contenido-estadistica {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.numero-estadistica {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+}
+
+.etiqueta-estadistica {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.estadistica-total {
   background-color: #20bbd6;
 }
 
-.stat-admin {
+.estadistica-administrador {
   background-color: #1f9c3c;
-  
 }
 
-.stat-trabajador {
+.estadistica-trabajador {
   background-color: #ed5b24;
 }
 
-.stat-usuario {
+.estadistica-usuario {
   background-color: rgb(189, 0, 0);
 }
 
-.stat-number {
-  font-size: 2rem;
+.tabla-contenedor {
+  width: 100%;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  background-color: var(--bg-color);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid #20bbd6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+.loading-text {
+  color: var(--text-color);
   font-weight: 600;
   margin: 0;
 }
 
-.stat-label {
-  font-size: 1rem;
-  margin: 5px 0 0;
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.usuario-tabla-wrapper {
+.tabla-personalizada {
   width: 100%;
-  overflow-x: auto;
-  background: var(--bg-color);
-  color: var(--text-color);
-  border-radius: 8px;
-  padding: 16px;
-  border: 1px solid var(--border-color);
 }
 
-.tabla-container {
-  min-width: 1200px;
-}
-
-.tabla-usuarios {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.tabla-usuarios th,
-.tabla-usuarios td {
+.tabla-personalizada .p-datatable-thead > tr > th {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  font-weight: 600;
   padding: 15px;
-  border-bottom: 1px solid var(--border-color);
+}
+
+.tabla-personalizada .p-datatable-tbody > tr {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  transition: background-color 0.3s ease;
+}
+
+.tabla-personalizada .p-datatable-tbody > tr:hover {
+  background-color: var(--hover-bg) !important;
+}
+
+.tabla-personalizada .p-datatable-tbody > tr > td {
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 15px;
+  vertical-align: middle;
   text-align: center;
 }
 
-.tabla-usuarios th {
-  background-color: var(--input-bg);
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  font-weight: 600;
+.columna-email {
+  min-width: 250px;
 }
 
-.rol-badge {
-  display: inline-block;
-  background-color: var(--input-bg);
-  color: var(--text-color);
-  border-radius: 4px;
-  padding: 4px 8px;
-  font-size: 0.75rem;
-  margin: 0 4px 4px 0;
-  white-space: nowrap;
+.columna-nombre {
+  min-width: 200px;
 }
 
-.acciones {
+.columna-roles {
+  min-width: 150px;
+}
+
+.columna-acciones {
+  min-width: 120px;
+}
+
+.encabezado-columna {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+}
+
+.contenedor-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.etiqueta-rol {
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.contenedor-acciones {
+  display: flex;
+  gap: 8px;
   justify-content: center;
 }
-.btn-limpiar {
-  background-color: transparent;
-  color: var(--text-color);
-  padding: 14px 20px;
-  border: 2px solid var(--border-color);
-  font-family: 'Manrope', sans-serif;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;}
-.btn-edit,
-.btn-delete {
-  background-color: transparent;
-  color: var(--text-color);
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
+
+.boton-editar:hover {
+  background-color: rgba(32, 187, 214, 0.1) !important;
 }
 
-.btn-edit:hover {
-  background-color: var(--hover-bg);
+.boton-eliminar:hover {
+  background-color: rgba(189, 0, 0, 0.1) !important;
 }
 
-.btn-delete:hover {
-  background-color: var(--hover-bg);
-}
-
-.no-resultados {
+.estado-vacio {
   text-align: center;
   padding: 40px;
   background-color: var(--bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
   color: var(--text-color);
-  margin-top: 30px;
 }
 
-.icono-no-resultados {
+.icono-vacio {
   font-size: 3rem;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   color: var(--text-color);
+  opacity: 0.5;
+}
+
+.titulo-vacio {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.boton-accion-vacion {
+  font-weight: 600;
+}
+
+.tabla-personalizada .p-paginator {
+  background-color: var(--bg-color) !important;
+  border: none !important;
+  border-top: 1px solid var(--border-color) !important;
+  padding: 15px;
+}
+
+.tabla-personalizada .p-paginator .p-paginator-page,
+.tabla-personalizada .p-paginator .p-paginator-first,
+.tabla-personalizada .p-paginator .p-paginator-prev,
+.tabla-personalizada .p-paginator .p-paginator-next,
+.tabla-personalizada .p-paginator .p-paginator-last {
+  background-color: var(--input-bg) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+.tabla-personalizada .p-paginator .p-paginator-page.p-highlight {
+  background-color: #20bbd6 !important;
+  border-color: #20bbd6 !important;
+  color: white !important;
 }
 
 @media (max-width: 768px) {
-  .usuario-container {
+  .gestion-usuarios-contenedor {
     padding: 15px;
   }
 
-  .usuario-filtros {
+  .gestion-filtros {
     flex-direction: column;
   }
 
-  .usuario-estadisticas {
-    flex-direction: column;
+  .gestion-grupo-filtro {
+    min-width: 100%;
   }
 
-  .tabla-container {
-    min-width: unset;
-  }
-
-  .data-table th,
-  .data-table td {
-    font-size: 0.875rem;
-    padding: 10px;
-  }
-
-  .acciones {
-    flex-direction: column;
-  }
-
-  .btn {
+  .gestion-acciones {
     width: 100%;
+    justify-content: stretch;
   }
+
+  .boton-limpiar,
+  .export-btn {
+    flex: 1;
+  }
+
+  .estadisticas-contenedor {
+    flex-direction: column;
+  }
+
+  .tarjeta-estadistica {
+    min-width: 100%;
+  }
+
+  .contenedor-acciones {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tabla-personalizada .p-datatable-thead > tr > th,
+  .tabla-personalizada .p-datatable-tbody > tr > td {
+    padding: 10px;
+    font-size: 0.875rem;
+  }
+}
+
+.p-datatable-header {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+.p-iconfield .p-inputtext:not(:first-child) {
+  margin: 12px 0;
+  background-color: var(--bg-color) !important;
+  padding: 10px !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.p-ripple {
+  color: var(--text-color) !important;
+}
+
+.p-button-secondary {
+  border: 2px solid var(--border-color);
+  background-color: transparent !important;
+}
+.p-button-secondary:hover {
+  border: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .p-component,
+gestion-usuarios-contenedor .p-toolbar,
+gestion-usuarios-contenedor .p-dropdown,
+gestion-usuarios-contenedor .p-inputtext,
+gestion-usuarios-contenedor .p-button,
+gestion-usuarios-contenedor .p-datatable,
+gestion-usuarios-contenedor .p-paginator,
+gestion-usuarios-contenedor .p-select-dropdown,
+gestion-usuarios-contenedor .p-dialog, .p-select-label,
+gestion-usuarios-contenedor .p-select-list-container,
+gestion-usuarios-contenedor .p-tag,
+gestion-usuarios-contenedor .p-iconfield {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: none !important;
+}
+
+gestion-usuarios-contenedor .gestion-usuarios-barra-herramientas .p-toolbar {
+  background: var(--bg-color) !important;
+  border: none !important;
+}
+
+gestion-usuarios-contenedor .selector-rol .p-dropdown {
+  background: var(--bg-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .selector-rol .p-dropdown .p-dropdown-label {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+gestion-usuarios-contenedor .selector-rol .p-dropdown-panel {
+  background: var(--bg-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .selector-rol .p-dropdown-items .p-dropdown-item {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+gestion-usuarios-contenedor .selector-rol .p-dropdown-items .p-dropdown-item:hover {
+  background: var(--hover-bg) !important;
+}
+
+gestion-usuarios-contenedor .campo-busqueda .p-inputtext {
+  background: var(--bg-color) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable {
+  background: var(--bg-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable .p-datatable-header  {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: none !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable .p-datatable-thead > tr > th {
+  background: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr > td {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--hover-bg) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr:hover > td {
+  background: var(--hover-bg) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator .p-paginator-page,
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator .p-paginator-first,
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator .p-paginator-prev,
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator .p-paginator-next,
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator .p-paginator-last {
+  background: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .tabla-personalizada .p-paginator .p-paginator-page.p-highlight {
+  background: #20bbd6 !important;
+  color: white !important;
+  border-color: #20bbd6 !important;
+}
+
+.p-button-text.p-button-danger {
+  color: var(--text-color);
+}
+gestion-usuarios-contenedor .boton-limpiar .p-button,
+gestion-usuarios-contenedor .export-btn .p-button {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .p-tag {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+gestion-usuarios-contenedor .p-dialog .p-dialog-header,
+gestion-usuarios-contenedor .p-dialog .p-dialog-content,
+gestion-usuarios-contenedor .p-dialog .p-dialog-footer {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+.p-select {
+  border: 2px solid var(--border-color) !important;
+}
+.p-select.p-disabled {
+  border-radius: 3px;
+}
+.p-select.p-disabled .p-select-label {
+  color: var(--text-color);
+  border-top-left-radius: 4px;
+  border-radius: 4px;
+}
+.p-select-label {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.gestion-usuarios-contenedor {
+  font-weight: 600;
+  user-select: none;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+.gestion-usuarios-panel {
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.gestion-usuarios-encabezado {
+  margin-bottom: 20px;
+}
+
+.gestion-usuarios-titulo {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.gestion-usuarios-barra-herramientas {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.p-select-label.p-placeholder {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.gestion-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.gestion-grupo-filtro {
+  flex: 1;
+  min-width: 250px;
+}
+
+.filtro-etiqueta {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  display: block;
+  font-size: 0.9rem;
+}
+
+.campo-busqueda {
+  width: 100%;
+}
+
+.gestion-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.boton-limpiar,
+.export-btn {
+  font-weight: 600;
+  font-family: 'Manrope', sans-serif;
+}
+
+.estadisticas-contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.tarjeta-estadistica {
+  flex: 1;
+  min-width: 150px;
+  border-radius: 8px;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta-estadistica:hover {
+  transform: translateY(-2px);
+}
+
+.contenido-estadistica {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.numero-estadistica {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+}
+
+.etiqueta-estadistica {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.estadistica-total {
+  background-color: #20bbd6;
+}
+
+.estadistica-administrador {
+  background-color: #1f9c3c;
+}
+
+.estadistica-trabajador {
+  background-color: #ed5b24;
+}
+
+.estadistica-usuario {
+  background-color: rgb(189, 0, 0);
+}
+
+.tabla-contenedor {
+  width: 100%;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.columna-email {
+  min-width: 250px;
+}
+
+.columna-nombre {
+  min-width: 200px;
+}
+
+.columna-roles {
+  min-width: 150px;
+}
+
+.columna-acciones {
+  min-width: 120px;
+}
+
+.encabezado-columna {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.contenedor-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.contenedor-acciones {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.p-button-text.p-button-info:hover {
+  background-color: transparent !important;
+}
+.boton-editar:hover {
+  background-color: rgba(32, 187, 214, 0.1) !important;
+}
+
+.boton-eliminar:hover {
+  background-color: rgba(189, 0, 0, 0.1) !important;
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 40px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.icono-vacio {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  opacity: 0.5;
+}
+
+.titulo-vacio {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.descripcion-vacio {
+  color: var(--text-color);
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.boton-accion-vacion {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+
+  .gestion-filtros {
+    flex-direction: column;
+  }
+
+  .gestion-grupo-filtro {
+    min-width: 100%;
+  }
+
+  .gestion-acciones {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .boton-limpiar,
+  .export-btn {
+    flex: 1;
+  }
+
+  .estadisticas-contenedor {
+    flex-direction: column;
+  }
+
+  .tarjeta-estadistica {
+    min-width: 100%;
+  }
+
+  .contenedor-acciones {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.p-select-list-container {
+  color: var(--text-color);
+}
+
+.p-select-dropdown {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color);
+  border-top-right-radius: 4px !important;
+  border-bottom-right-radius: 4px !important;
+  border-left: 2px solid var(--border-color);
+}
+.p-select-option:not(.p-select-option-selected):not(.p-disabled).p-focus {
+  background-color: transparent !important;
+}
+.p-select-option.p-select-option-selected {
+  font-weight: 650;
+  background-color: transparent !important;
+}
+.p-select .p-select-overlay {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+.p-select-option.p-select-option-selected.p-focus {
+  color: var(--text-color);
+  font-weight: 650;
+}
+
+.p-ripple {
+  color: var(--text-color);
+  
 }

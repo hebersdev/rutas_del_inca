@@ -1,0 +1,28 @@
+<div class="boleto-card-modern" *ngFor="let boleto of boletos" [ngClass]="{ 'expirado': boleto.expirado }">
+
+  <!-- IZQUIERDA: IMAGEN + NOMBRE -->
+  <div class="left">
+    <img class="boleto-img" [src]="boleto.lugar?.imagenUrl" alt="Lugar" />
+    <div class="titulo-info">
+      <h4>{{ boleto.lugar?.nombre }}</h4>
+      <span class="fecha">{{ boleto.fechaBoleto | date:'dd/MM/yyyy' }}</span>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="detalles">
+      <span><i class="fa-solid fa-user"></i> {{ boleto.cantidadAdultos }}</span>
+      <span><i class="fa-solid fa-child"></i> {{ boleto.cantidadNinos }}</span>
+      <span><i class="fa-solid fa-language"></i> {{ boleto.idiomaTour }}</span>
+    </div>
+    <div class="acciones">
+      <button *ngIf="!boleto.expirado" class="btn action" (click)="descargarPDF(boleto.id_Boleto)">
+        <i class="fa-solid fa-file-pdf"></i>
+      </button>
+      <button *ngIf="boleto.expirado" class="btn delete" (click)="eliminarBoleto(boleto.id_Boleto)">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  </div>
+
+</div>

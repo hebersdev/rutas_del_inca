@@ -1,0 +1,120 @@
+.boleto-card-modern {
+  height: 90px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  margin-bottom: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boleto-card-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.boleto-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.titulo-info h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #1A2B49;
+  font-weight: 600;
+}
+
+.titulo-info .fecha {
+  font-size: 12px;
+  color: #666;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.detalles {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #444;
+}
+
+.detalles span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.acciones .btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.btn.action {
+  background-color: #1A2B49;
+  color: white;
+}
+
+.btn.action:hover {
+  background-color: #263c6a;
+}
+
+.btn.delete {
+  background-color: #b1b1b1;
+  color: white;
+}
+
+.btn.delete:hover {
+  background-color: #8d8d8d;
+}
+
+.expirado {
+  filter: grayscale(40%);
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .boleto-card-modern {
+    flex-direction: column;
+    height: auto;
+    padding: 12px;
+  }
+
+  .left, .right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .detalles {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .acciones {
+    margin-top: 6px;
+  }
+}

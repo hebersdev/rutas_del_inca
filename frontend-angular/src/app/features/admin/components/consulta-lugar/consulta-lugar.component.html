@@ -1,105 +1,180 @@
-<div class="container">
-  <div class="header">
-    <h2 class="title">Lugares Turísticos Registrados</h2>
-
-    <div class="search-container">
-      <input
-        type="text"
-        class="search-input"
-        placeholder="Escribe para buscar por nombre..."
-        (input)="onSearchInput($event)"
-      />
+<div class="gestion-lugares-contenedor">
+  <div class="gestion-lugares-panel">
+    <div class="gestion-lugares-encabezado">
+      <h2 class="gestion-lugares-titulo">Lugares Turísticos Registrados</h2>
+      
+      <div class="campo-busqueda-lugares">
+        <p-iconfield>
+          <p-inputicon class="pi pi-search" />
+          <input
+            pInputText
+            type="text"
+            class="entrada-busqueda"
+            placeholder="Buscar por nombre..."
+            (input)="onSearchInput($event)"
+          />
+        </p-iconfield>
+      </div>
     </div>
   </div>
 
-  <div *ngIf="errorMessage" class="alert error">
-    {{ errorMessage }}
+  <div *ngIf="mensajeError" class="estado-error">
+    <i class="pi pi-exclamation-triangle"></i>
+    {{ mensajeError }}
   </div>
 
-  <div *ngIf="loading" class="loading">
-    <div class="spinner"></div>
-    <p>Cargando lugares...</p>
+  <div *ngIf="cargando" class="estado-cargando">
+    <div class="indicador-carga"></div>
+    <p>Cargando lugares</p>
   </div>
 
-  <div *ngIf="!loading && !searchTerm && lugares.length === 0" class="no-data">
-    <p>No hay lugares turísticos registrados</p>
+  <div *ngIf="!cargando && !terminoBusqueda && lugares.length === 0" class="estado-vacio">
+    <i class="pi pi-map-marker icono-vacio"></i>
+    <h5 class="titulo-vacio">No hay lugares turísticos registrados</h5>
+    <p class="descripcion-vacio">Comienza agregando el primer lugar turístico</p>
   </div>
 
-  <div *ngIf="!loading && searchTerm && lugaresFiltrados.length === 0" class="no-results">
-    <p>No se encontraron lugares con el nombre "{{ searchTerm }}"</p>
+  <div *ngIf="!cargando && terminoBusqueda && lugaresFiltrados.length === 0" class="estado-vacio">
+    <i class="pi pi-search icono-vacio"></i>
+    <h5 class="titulo-vacio">No se encontraron lugares</h5>
+    <p class="descripcion-vacio">No hay resultados para "{{ terminoBusqueda }}"</p>
   </div>
 
-  <div *ngIf="!loading && (searchTerm ? lugaresFiltrados.length > 0 : lugares.length > 0)" class="table-wrapper">
-    <div class="table-container">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Descripción</th>
-            <th>Detalle</th>
-            <th>Categorías</th>
-            <th>Actividades</th>
-            <th>Precio (S/)</th>
-            <th>Duración</th>
-            <th>Idiomas</th>
-            <th>No Apto para</th>
-            <th>Incluye</th>
-            <th>Permitido</th>
-            <th>No Permitido</th>
-            <th>Link de Dirección</th>
-            <th>Imagen</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
+  <div class="tabla-contenedor" *ngIf="!cargando && (terminoBusqueda ? lugaresFiltrados.length > 0 : lugares.length > 0)">
+    <p-table
+      [value]="terminoBusqueda ? lugaresFiltrados : lugares"
+      [rows]="10"
+      [paginator]="true"
+      [loading]="cargando"
+      styleClass="tabla-personalizada"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      [showCurrentPageReport]="true"
+      [rowsPerPageOptions]="[5, 10, 20, 50]"
+    >
+      <ng-template #header>
+        <tr class="fila-encabezado">
+          <th class="columna-nombre">Nombre</th>
+          <th class="columna-descripcion">Descripción</th>
+          <th class="columna-categorias">Categorías</th>
+          <th class="columna-actividades">Actividades</th>
+          <th class="columna-precio">Precio</th>
+          <th class="columna-duracion">Duración</th>
+          <th class="columna-idiomas">Idiomas</th>
+          <th class="columna-ubicacion">Ubicación</th>
+          <th class="columna-imagen">Imagen</th>
+          <th class="columna-acciones">Acciones</th>
+        </tr>
+      </ng-template>
 
-        <tbody>
-          <tr *ngFor="let lugar of (searchTerm ? lugaresFiltrados : lugares)" class="table-row">
-            <td class="nombre">{{ lugar.nombre }}</td>
-            <td class="descripcion">{{ lugar.descripcion }}</td>
-            <td class="detalle">{{ lugar.detalle }}</td>
-            <td>{{ getCategoriasString(lugar.categoriaLugar) | enumFormat }}</td>
-            <td>{{ getActividadesString(lugar.actividadesLugar) | enumFormat }}</td>
-            <td class="precio">S/. {{ lugar.precio }}</td>
-            <td>{{ lugar.duracionTour }} h</td>
-            <td>{{ getIdiomasString(lugar.idiomasTour) | enumFormat }}</td>
-            <td>{{lugar.noAptoPara}}</td>
-            <td>{{ lugar.incluye }}</td>
-            <td>{{ lugar.permitido }}</td>
-            <td>{{ lugar.noPermitido }}</td>
-
-            <td>
-              <a
-                *ngIf="lugar.linkDireccion"
-                [href]="lugar.linkDireccion"
-                target="_blank"
-                class="link-externo"
-              >
-                <i class="fa-solid fa-location-dot"></i> Ver ubicación
-              </a>
-              <span *ngIf="!lugar.linkDireccion">No disponible</span>
-            </td>
-
-            <td class="imagen">
-              <img
-                *ngIf="lugar.imagenUrl"
-                [src]="lugar.imagenUrl"
-                alt="{{ lugar.nombre }}"
-                class="thumbnail"
+      <ng-template #body let-lugar>
+        <tr class="fila-datos">
+          <td class="celda-nombre">
+            <strong>{{ lugar.nombre }}</strong>
+          </td>
+          
+          <td class="celda-descripcion">
+            <p class="texto-descripcion">{{ lugar.descripcion | slice:0:100 }}{{ lugar.descripcion?.length > 100 ? '...' : '' }}</p>
+          </td>
+          
+          <td class="celda-categorias">
+            <div class="contenedor-etiquetas">
+              <p-tag 
+                *ngFor="let categoria of lugar.categoriaLugar"
+                [value]="categoria | enumFormat"
+                severity="info"
+                class="etiqueta-categoria"
               />
-              <span *ngIf="!lugar.imagenUrl">Sin imagen</span>
-            </td>
-
-            <td class="actions">
-              <button class="btn btn-edit" (click)="editarLugar(lugar)">
-                <i class="fa-solid fa-pencil"></i>
-              </button>
-              <button class="btn btn-delete" (click)="eliminarLugar(lugar.id_lugar!)">
+            </div>
+          </td>
+          
+          <td class="celda-actividades">
+            <div class="contenedor-etiquetas">
+              <p-tag 
+                *ngFor="let actividad of lugar.actividadesLugar"
+                [value]="actividad | enumFormat"
+                severity="success"
+                class="etiqueta-actividad"
+              />
+            </div>
+          </td>
+          
+          <td class="celda-precio">
+            <span class="precio-destacado">S/. {{ lugar.precio }}</span>
+          </td>
+          
+          <td class="celda-duracion">
+            <span class="duracion-info">{{ lugar.duracionTour }} h</span>
+          </td>
+          
+          <td class="celda-idiomas">
+            <div class="contenedor-etiquetas">
+              <p-tag 
+                *ngFor="let idioma of lugar.idiomasTour"
+                [value]="idioma | enumFormat"
+                severity="warning"
+                class="etiqueta-idioma"
+              />
+            </div>
+          </td>
+          
+          <td class="celda-ubicacion">
+            <a
+              *ngIf="lugar.linkDireccion"
+              [href]="lugar.linkDireccion"
+              target="_blank"
+              class="enlace-ubicacion"
+            >
+              <i class="pi pi-map-marker"></i>
+              <span>Ver ubicación</span>
+            </a>
+            <span *ngIf="!lugar.linkDireccion" class="sin-ubicacion">No disponible</span>
+          </td>
+          
+          <td class="celda-imagen">
+            <img
+              *ngIf="lugar.imagenUrl"
+              [src]="lugar.imagenUrl"
+              [alt]="lugar.nombre"
+              class="imagen-miniatura"
+            />
+            <span *ngIf="!lugar.imagenUrl" class="sin-imagen">
+              <i class="pi pi-image"></i>
+            </span>
+          </td>
+          
+          <td class="celda-acciones">
+            <div class="contenedor-acciones">
+              <p-button 
+                [rounded]="true" 
+                [text]="true" 
+                severity="info"
+                (onClick)="editarLugar(lugar)"
+                class="boton-accion boton-editar"
+                title="Editar lugar">
+                <i class="fa-solid fa-pen"></i>
+              </p-button>
+              
+              <p-button 
+                [rounded]="true" 
+                [text]="true" 
+                severity="danger"
+                (onClick)="eliminarLugar(lugar)"
+                class="boton-accion boton-eliminar"
+                title="Eliminar lugar">
                 <i class="fa-solid fa-trash"></i>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <div class="estado-vacio">
+          <i class="pi pi-map-marker icono-vacio"></i>
+          <h5 class="titulo-vacio">No se encontraron lugares</h5>
+          <p class="descripcion-vacio">Intenta ajustar los filtros de búsqueda</p>
+        </div>
+      </ng-template>
+    </p-table>
   </div>
 </div>
