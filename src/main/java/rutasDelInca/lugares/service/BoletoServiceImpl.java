@@ -6,7 +6,6 @@ import rutasDelInca.lugares.model.*;
 import rutasDelInca.lugares.repository.BoletoRepository;
 import rutasDelInca.lugares.repository.LugarRepository;
 import rutasDelInca.lugares.repository.UsuarioRepository;
-
 import java.time.LocalDate;
 import java.util.List;
 
@@ -156,4 +155,12 @@ public class BoletoServiceImpl implements BoletoService {
     public List<Boleto> listarPorUsuario(Long id_usuario) {
         return BoletoRepository.findByUsuarioIdUsuario(id_usuario);
     }
+
+    @Override
+    public void eliminarBoleto(Long id) {
+        Boleto boleto = BoletoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("El boleto no existe con id: " + id));
+        BoletoRepository.delete(boleto);
+    }
+
 }

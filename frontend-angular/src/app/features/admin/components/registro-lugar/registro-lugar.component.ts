@@ -8,10 +8,11 @@ import { LugaresService } from '../../../../core/services/lugares.service';
 import { CreateLugarRequest, Lugar } from '../../../../models/lugar';
 import { EnumFormatPipe } from '../../../../shared/pipes/enum-format.pipe';
 import { actividadesLugar } from '../../../../models/actividadLugar';
+import { InputNumberModule } from 'primeng/inputnumber';
 
 @Component({
   selector: 'app-registro-lugar',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, EnumFormatPipe],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, EnumFormatPipe, InputNumberModule],
   templateUrl: './registro-lugar.component.html',
   styleUrls: ['./registro-lugar.component.css']
 })
@@ -133,6 +134,7 @@ export class RegistroLugarComponent implements OnInit {
   }
 
   onSubmit(): void {
+    
     this.submitted = true;
     if (this.lugarForm.invalid) return;
 
@@ -194,6 +196,8 @@ export class RegistroLugarComponent implements OnInit {
       });
     }
   }
+
+  
 
   agregarIncluyeItem(): void {
     this.incluyeArray.push(this.fb.control('', [Validators.required, Validators.maxLength(300)]));

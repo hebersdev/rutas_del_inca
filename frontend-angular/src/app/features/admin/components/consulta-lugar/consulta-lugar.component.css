@@ -1,76 +1,100 @@
-.container {
-  margin: 0 auto;
+.gestion-lugares-contenedor {
+  font-weight: 600;
   user-select: none;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  font-family: 'Manrope', sans-serif;
 }
 
-.header {
+.gestion-lugares-panel {
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.gestion-lugares-encabezado {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
   gap: 20px;
 }
 
-.title {
+.gestion-lugares-titulo {
+  font-size: 1.8rem;
+  font-weight: 600;
   color: var(--text-color);
   margin: 0;
-  flex-grow: 1;
 }
 
-.search-container {
-  position: relative;
+
+
+.estado-error {
   display: flex;
   align-items: center;
-  max-width: 300px;
-  width: 100%;
-  padding: 0;
-}
-
-.search-input {
-  padding: 0.8rem;
-  border: 2px solid var(--border-color);
-  border-radius: 6px;
-  width: 100%;
-  background-color: var(--bg-color);
+  gap: 10px;
+  padding: 15px;
+  background-color: rgba(189, 0, 0, 0.1);
+  border: 1px solid rgba(189, 0, 0, 0.3);
+  border-radius: 8px;
   color: var(--text-color);
-  outline: none;
-}
-
-.alert {
-  padding: 12px 16px;
-  border-radius: 6px;
   margin-bottom: 20px;
-  font-weight: 500;
 }
 
-.error {
-  background-color: var(--bg-color);
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-.detalle {
-  max-width: 200px;
-  min-width: 150px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.loading {
-  text-align: center;
+.estado-cargando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 40px;
+  background-color: var(--bg-color);
 }
 
-.spinner {
-  display: inline-block;
+.indicador-carga {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #3498db;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid #20bbd6;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 15px;
+}
+
+.estado-cargando p {
+  color: var(--text-color);
+  font-weight: 600;
+  margin: 0;
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 40px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.icono-vacio {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  opacity: 0.5;
+}
+
+.titulo-vacio {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.descripcion-vacio {
+  color: var(--text-color);
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.boton-accion-vacio {
+  font-weight: 600;
 }
 
 @keyframes spin {
@@ -78,185 +102,341 @@
   100% { transform: rotate(360deg); }
 }
 
-.no-data, .no-results {
-  text-align: center;
-  padding: 40px;
-  background-color: var(--bg-color);
-  border-radius: 8px;
-  color: var(--text-color);
-  margin: 20px 0;
-}
-
-.no-results {
+.tabla-contenedor {
+  width: 100%;
   background: var(--bg-color);
   color: var(--text-color);
-  border: 1px solid var(--border-color);
-}
-
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
   border-radius: 8px;
-  background: var(--bg-color);
-  color: var(--text-color);
-  margin-bottom: 20px;
-  text-align: center;
-
-}
-
-.table-container {
-  min-width: 1200px; 
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.data-table th {
-  background-color: var(--input-bg);
-  text-align: center;
-  color: var(--text-color);
-  padding: 15px;
-  font-weight: 600;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  white-space: nowrap;
-}
-
-.data-table td {
-  padding: 15px;
-  text-align: center;
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.table-row:hover {
-  background-color: var(--hover-bg);
-}
-
-.nombre {
-  font-weight: 600;
-  min-width: 150px;
-}
-
-.descripcion {
-  max-width: 200px;
-  min-width: 150px;
+  border: 2px solid var(--border-color);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
+.tabla-personalizada {
+  width: 100%;
+}
 
-.imagen {
+.tabla-personalizada .p-datatable-thead > tr > th {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  font-weight: 600;
+  padding: 15px;
   text-align: center;
+}
+
+.tabla-personalizada .p-datatable-tbody > tr {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  transition: background-color 0.3s ease;
+}
+
+.tabla-personalizada .p-datatable-tbody > tr:hover {
+  background-color: var(--hover-bg) !important;
+}
+
+.tabla-personalizada .p-datatable-tbody > tr > td {
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 15px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.columna-nombre {
+  min-width: 200px;
+}
+
+.columna-descripcion {
+  min-width: 250px;
+}
+
+.columna-categorias,
+.columna-actividades,
+.columna-idiomas {
+  min-width: 150px;
+}
+
+.columna-precio,
+.columna-duracion {
+  min-width: 100px;
+}
+
+.columna-ubicacion,
+.columna-imagen {
   min-width: 120px;
 }
 
-.thumbnail {
-  max-width: 80px;
-  max-height: 60px;
-  border-radius: 4px;
-  object-fit: cover;
-  border: 2px solid var(--border-color);
+.columna-acciones {
+  min-width: 120px;
 }
 
-.link-externo {
+.encabezado-columna {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.celda-nombre {
+  font-weight: 600;
+}
+
+.texto-descripcion {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.contenedor-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.etiqueta-categoria,
+.etiqueta-actividad,
+.etiqueta-idioma {
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.enlace-ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-color) !important;
   text-decoration: none;
-  color: var(--text-color);
-  font-weight: 500;
   transition: color 0.3s ease;
 }
 
-
-
-.actions {
-  display: flex;
-  gap: 10px;
+.sin-ubicacion,
+.sin-imagen {
+  color: var(--text-color);
+  opacity: 0.6;
+  font-style: italic;
 }
 
-.btn {
-  padding: 15px;
-  border: 1px solid var(--border-color);
+.imagen-miniatura {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
   border-radius: 4px;
-  font-size: 0.875rem;
+  border: 2px solid var(--border-color);
+}
+
+.contenedor-acciones {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tabla-personalizada .p-paginator {
+  background-color: var(--bg-color) !important;
+  border: none !important;
+  border-top: 1px solid var(--border-color) !important;
+  padding: 15px;
+}
+
+.tabla-personalizada .p-paginator .p-paginator-page,
+.tabla-personalizada .p-paginator .p-paginator-first,
+.tabla-personalizada .p-paginator .p-paginator-prev,
+.tabla-personalizada .p-paginator .p-paginator-next,
+.tabla-personalizada .p-paginator .p-paginator-last {
+  background-color: var(--input-bg) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+.gestion-lugares-contenedor .p-component,
+.gestion-lugares-contenedor .p-toolbar,
+.gestion-lugares-contenedor .p-dropdown,
+.gestion-lugares-contenedor .p-inputtext,
+.gestion-lugares-contenedor .p-button,
+.gestion-lugares-contenedor .p-datatable,
+.gestion-lugares-contenedor .p-paginator,
+.gestion-lugares-contenedor .p-tag,
+.gestion-lugares-contenedor .p-iconfield {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+.gestion-lugares-contenedor .campo-busqueda-lugares .p-inputtext {
+  background: var(--bg-color) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color) !important;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
 }
 
-.btn-edit {
-  background-color: transparent;
-  color: var(--text-color);
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable {
+  background: var(--bg-color) !important;
 }
 
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable .p-datatable-header {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border: none !important;
+}
 
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable .p-datatable-thead > tr > th {
+  background: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
 
-.btn-delete {
-  background-color: transparent;
-  color: var(--text-color);
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr > td {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--hover-bg) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-datatable .p-datatable-tbody > tr:hover > td {
+  background: var(--hover-bg) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-page,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-first,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-prev,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-next,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-last {
+  background: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+.gestion-lugares-contenedor .p-tag {
+  font-size: 1rem;
+}
+
+.gestion-lugares-contenedor .boton-accion.p-button-text.p-button-info {
+  color: var(--text-color) !important;
+}
+
+.gestion-lugares-contenedor .boton-accion.p-button-text.p-button-danger {
+  color: var(--text-color) !important;
 }
 
 @media (max-width: 768px) {
-  .container {
+  .gestion-lugares-contenedor {
     padding: 15px;
   }
-  
-  .header {
+
+  .gestion-lugares-encabezado {
     flex-direction: column;
     align-items: stretch;
-    gap: 15px;
   }
-  
-  .title {
-    text-align: center;
-    font-size: 1.75rem;
-  }
-  
-  .search-container {
-    max-width: 100%;
-  }
-  
-  .table-wrapper {
-    border-radius: 6px;
-    margin-left: -15px;
-    margin-right: -15px;
-    width: calc(100% + 30px);
-  }
-  
-  .data-table th,
-  .data-table td {
-    padding: 12px 10px;
-    font-size: 0.875rem;
 
+  .campo-busqueda-lugares {
+    min-width: 100%;
   }
-  
-  .actions {
-    gap: 8px;
-    min-width: 120px;
+
+  .contenedor-acciones {
+    flex-direction: column;
+    align-items: center;
   }
-  
-  .btn {
-    font-size: 0.8rem;
+
+  .tabla-personalizada .p-datatable-thead > tr > th,
+  .tabla-personalizada .p-datatable-tbody > tr > td {
+    padding: 10px;
+    font-size: 0.875rem;
+  }
+
+  .columna-nombre,
+  .columna-descripcion {
+    min-width: 150px;
+  }
+
+  .contenedor-etiquetas {
+    justify-content: flex-start;
   }
 }
 
 @media (max-width: 480px) {
-  .title {
+  .gestion-lugares-titulo {
     font-size: 1.5rem;
   }
-  
 
-  .data-table th,
-  .data-table td {
-    padding: 10px 8px;
+  .tabla-personalizada .p-datatable-thead > tr > th,
+  .tabla-personalizada .p-datatable-tbody > tr > td {
+    padding: 8px;
     font-size: 0.8rem;
   }
-  
-  .thumbnail {
-    max-width: 60px;
-    max-height: 45px;
+
+  .imagen-miniatura {
+    width: 40px;
+    height: 40px;
   }
+}
+
+.tabla-personalizada .p-paginator {
+  background-color: var(--bg-color) !important;
+  border: none !important;
+  border-top: 1px solid var(--border-color) !important;
+  padding: 15px;
+}
+
+.tabla-personalizada .p-paginator .p-paginator-page,
+.tabla-personalizada .p-paginator .p-paginator-first,
+.tabla-personalizada .p-paginator .p-paginator-prev,
+.tabla-personalizada .p-paginator .p-paginator-next,
+.tabla-personalizada .p-paginator .p-paginator-last {
+  background-color: var(--input-bg) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-page,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-first,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-prev,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-next,
+.gestion-lugares-contenedor .tabla-personalizada .p-paginator .p-paginator-last {
+  background: var(--input-bg) !important;
+  color: var(--text-color) !important;
+  border: 2px solid var(--border-color) !important;
+}
+.p-select .p-select-overlay {
+  border: 2px solid var(--border-color);
+}
+.p-select {
+  border: 2px solid var(--border-color) !important;
+}
+.p-select:not(.p-disabled):hover {
+  border: 2px solid var(--border-color);
+}
+.p-select-label {
+  color: var(--text-color) !important;
+}
+.p-select-option {
+  color: var(--text-color) !important;
+}
+.p-select-option.p-select-option-selected.p-focus {
+  font-weight: 650;
+  color: var(--text-color) !important;
+}
+.p-select-option.p-select-option-selected {
+  background-color: var(--bg-color) !important;
+}
+
+.p-select-option:not(.p-select-option-selected):not(.p-disabled).p-focus {
+  background-color: var(--bg-color) !important;
+  font-weight: 650;
 }

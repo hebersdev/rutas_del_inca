@@ -36,6 +36,12 @@ export class BoletoService {
       headers: this.getHeaders()
     });
   }
+  ObtenerMisBoletos(): Observable<Boleto[]> {
+  return this.http.get<Boleto[]>(`${this.apiBoletoUrl}/mis-boletos`, {
+    headers: this.getHeaders()
+    });
+  }
+
 
   listarPorUsuario(id_usuario: number): Observable<Boleto[]> {
     return this.http.get<Boleto[]>(`${this.apiBoletoUrl}/usuario/${id_usuario}`, {
@@ -54,4 +60,11 @@ export class BoletoService {
       responseType: 'blob'
     });
   }
+  
+  eliminarBoleto(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.apiBoletoUrl}/${id}`, {
+    headers: this.getHeaders()
+  });
+}
+
 }

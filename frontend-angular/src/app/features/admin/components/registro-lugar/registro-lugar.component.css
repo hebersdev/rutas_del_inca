@@ -128,8 +128,8 @@ input, textarea {
   min-width: 120px;
 }
 .btn-limpiar {
-  background-color: var(--button-limpiar-bg);
-  color: #ffffff;
+  background-color: var(--bg-color);
+  color: var(--primary-color);
   min-width: 120px;
 
 }

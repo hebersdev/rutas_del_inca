@@ -10,12 +10,5 @@ export interface Boleto {
   estadoPago?: string;
   nombreCliente?: string;
   correoCliente?: string;
-  personas?: {
-    nombres: string;
-    apellidos: string;
-    dia: number;
-    mes: number;
-    anio: number;
-  }[];
   
 }
