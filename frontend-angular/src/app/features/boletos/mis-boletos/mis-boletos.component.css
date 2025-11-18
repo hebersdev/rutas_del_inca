@@ -1,120 +1,284 @@
-.boleto-card-modern {
-  height: 90px;
+.mis-boletos-container {
+  font-family: 'Manrope', sans-serif;
+  color: var(--text-color);
+  user-select: none;
+}
+
+.contenedor-filtros {
+  width: 80%;
+  margin: 20px auto;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.buscador-contenedor {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.icono-buscar {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color);
+}
+
+.campo-buscar {
   width: 100%;
+  padding: 12px 15px 12px 45px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: border-color 0.25s ease;
+}
+
+.campo-buscar:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+/* FILTROS */
+.filtro-contenedor {
+  position: relative;
+}
+
+.boton-filtrar {
+  border: 2px solid var(--border-color);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.25s ease;
+}
+
+.boton-filtrar:hover {
+  border-color: var(--primary-color);
+}
+
+.desplegable-filtro {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 300px;
+  background: var(--bg-color);
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 10;
+}
+
+.contenedor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.chip-categoria {
+  padding: 8px 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.chip-categoria.activo {
+  background: rgb(255, 231, 209);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.acciones-filtro {
+  margin-top: 15px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 10px 15px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
-  margin-bottom: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.boleto-card-modern:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-}
-
-.left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.boleto-img {
-  width: 70px;
-  height: 70px;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.titulo-info h4 {
-  margin: 0;
-  font-size: 14px;
-  color: #1A2B49;
+.boton-aplicar {
+  background: var(--primary-color);
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
   font-weight: 600;
 }
 
-.titulo-info .fecha {
-  font-size: 12px;
-  color: #666;
+
+.boton-limpiar {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.25s ease;
 }
 
-.right {
+.tarjeta-boleto {
+  width: 80%;
+  margin: auto;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: var(--bg-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-boleto:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.informacion-boleto {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
 }
 
-.detalles {
-  display: flex;
-  gap: 12px;
-  font-size: 12px;
-  color: #444;
+.imagen-boleto {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--border-color);
 }
 
-.detalles span {
+.detalles-boleto {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 4px;
 }
 
-.acciones .btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
+.titulo-boleto {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.fecha-boleto {
+  font-size: 13px;
+  color: var(--disabled-color);
+}
+
+.etiquetas-boleto {
   display: flex;
-  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.etiquetas-boleto span {
+  background: var(--secondary-bg);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-color);
+  display: flex;
   align-items: center;
-  transition: 0.2s;
+  gap: 5px;
 }
 
-.btn.action {
-  background-color: #1A2B49;
-  color: white;
+.acciones-boleto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 180px;
 }
 
-.btn.action:hover {
-  background-color: #263c6a;
+.boton-descargar {
+  padding: 10px 18px;
+  background: var(--primary-color);
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  width: 100%;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-.btn.delete {
-  background-color: #b1b1b1;
-  color: white;
+.boton-cerrar {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  height: 42px;
+  width: 42px;
+  background: var(--secondary-bg);
+  border: none;
+  border-radius: 0 16px 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.2s ease;
 }
 
-.btn.delete:hover {
-  background-color: #8d8d8d;
+.boton-cerrar:hover {
+  background: #cfcfcf;
+  color: var(--text-color);
 }
 
 .expirado {
-  filter: grayscale(40%);
-  opacity: 0.7;
+  filter: grayscale(35%);
+  opacity: 0.85;
 }
 
-@media (max-width: 600px) {
-  .boleto-card-modern {
+@media (max-width: 768px) {
+  .contenedor-filtros {
     flex-direction: column;
-    height: auto;
-    padding: 12px;
+    align-items: stretch;
   }
-
-  .left, .right {
+  
+  .buscador-contenedor {
+    max-width: 100%;
+  }
+  
+  .tarjeta-boleto {
+    flex-direction: column;
+    padding: 18px;
+    width: 92%;
+  }
+  
+  .acciones-boleto {
     width: 100%;
-    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 14px;
   }
+  
+  .boton-cerrar {
+    top: 6px;
+    right: 6px;
+  }
+}
 
-  .detalles {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
 
-  .acciones {
-    margin-top: 6px;
-  }
+.sin-resultados {
+  text-align: center;
+  padding: 40px;
+  color: var(--disabled-color);
+}
+
+.sin-resultados p {
+  margin-bottom: 15px;
+}
+
+.categoria-boleto {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
 }

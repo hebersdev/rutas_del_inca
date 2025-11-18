@@ -11,26 +11,43 @@ import { LugaresService } from '../../core/services/lugares.service';
   standalone: true,
   imports: [CommonModule, FormsModule, CalendarModule, ButtonModule, DropdownModule],
   templateUrl: './boleto-form.component.html',
-  styleUrls: ['./boleto-form.component.css']
+  styleUrl: './boleto-form.component.css'
 })
 export class BoletoFormComponent implements OnInit {
+
   @Input() lugarId?: number;
+
   @Output() BoletoDatos = new EventEmitter<{
     fechaBoleto: string;
     cantidadAdultos: number;
     cantidadNinos: number;
     idiomaTour: string;
+    categoriaLugar: string;
   }>();
 
   fechaBoleto!: Date;
   cantidadAdultos = 1;
   cantidadNinos = 0;
-  mostrarSelector = false;
-  minDate!: Date;
-  es: any;
-
-  idiomas: any[] = [];
+  idiomas: { label: string; value: string }[] = [];
   idiomaSeleccionado: string = '';
+  categoriaLugar: string = '';
+
+  // ---------- CALENDARIO ----------
+  minDate: Date = new Date();
+  es: any = {
+    firstDayOfWeek: 1,
+    dayNames: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    dayNamesShort: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"],
+    dayNamesMin: ["D", "L", "M", "M", "J", "V", "S"],
+    monthNames: [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ],
+    today: "Hoy",
+    clear: "Limpiar"
+  };
+
+  mostrarSelector: boolean = false;
 
   constructor(
     private eRef: ElementRef,
@@ -38,74 +55,45 @@ export class BoletoFormComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.minDate = new Date();
-    this.minDate.setHours(0, 0, 0, 0);
-
-    this.es = {
-      firstDayOfWeek: 1,
-      dayNames: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
-      dayNamesShort: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
-      dayNamesMin: ['D', 'L', 'M', 'X', 'J', 'V', 'S'],
-      monthNames: [
-        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
-      ],
-      monthNamesShort: [
-        'ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.',
-        'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'
-      ],
-    };
-
     if (this.lugarId) {
-      this.cargarIdiomasPorLugar(this.lugarId);
+      this.cargarDatosDelLugar(this.lugarId);
     }
   }
 
-  cargarIdiomasPorLugar(idLugar: number) {
+  cargarDatosDelLugar(idLugar: number) {
     this.lugaresService.obtenerLugarPorId(idLugar).subscribe({
       next: (lugar) => {
-        if (lugar.idiomasTour && Array.isArray(lugar.idiomasTour)) {
-          this.idiomas = lugar.idiomasTour.map((idioma: any) => {
-            const valorIdioma = typeof idioma === 'string' ? idioma : idioma.value || idioma;
 
-            return {
-              label: this.formatearIdioma(valorIdioma),
-              value: valorIdioma
-            };
-          });
+        if (Array.isArray(lugar.idiomasTour)) {
+          this.idiomas = lugar.idiomasTour.map((idioma: string) => ({
+            label: this.formatearIdioma(idioma),
+            value: idioma
+          }));
 
-          if (this.idiomas.length > 0) {
-            this.idiomaSeleccionado = this.idiomas[0].value;
-          }
+          this.idiomaSeleccionado = this.idiomas[0]?.value || '';
         } else {
           this.idiomas = [];
         }
-      },
-      error: (err) => console.error('Error al obtener los idiomas del lugar:', err)
+
+        this.categoriaLugar =
+          typeof lugar.categoriaLugar === 'string' ? lugar.categoriaLugar : '';
+      }
     });
   }
 
   formatearIdioma(idioma: string): string {
-    const formatos: { [key: string]: string } = {
+    const formatos: any = {
       'ESPAÑOL': 'Español',
       'INGLES': 'Inglés',
       'FRANCES': 'Francés',
       'JAPONES': 'Japonés',
       'PORTUGUES': 'Portugués'
     };
-
-    return formatos[idioma] || idioma.charAt(0) + idioma.slice(1).toLowerCase();
+    return formatos[idioma] || idioma;
   }
 
   toggleSelector() {
     this.mostrarSelector = !this.mostrarSelector;
-  }
-
-  @HostListener('document:click', ['$event'])
-  handleClickOutside(event: MouseEvent) {
-    if (this.mostrarSelector && !this.eRef.nativeElement.contains(event.target)) {
-      this.mostrarSelector = false;
-    }
   }
 
   aumentarAdultos(event: Event) {
@@ -115,48 +103,52 @@ export class BoletoFormComponent implements OnInit {
 
   disminuirAdultos(event: Event) {
     event.stopPropagation();
-    if (this.cantidadAdultos > 1) {
-      this.cantidadAdultos--;
-    }
+    if (this.cantidadAdultos > 1) this.cantidadAdultos--;
   }
 
   aumentarNinos(event: Event) {
     event.stopPropagation();
     this.cantidadNinos++;
+    
   }
 
   disminuirNinos(event: Event) {
     event.stopPropagation();
-    if (this.cantidadNinos > 0) {
-      this.cantidadNinos--;
-    }
+    if (this.cantidadNinos > 0) this.cantidadNinos--;
   }
 
   textoParticipantes() {
-    const adultos = this.cantidadAdultos;
-    const ninos = this.cantidadNinos;
+  const adultosLabel = this.cantidadAdultos === 1 ? 'adulto' : 'adultos';
+  const ninosLabel   = this.cantidadNinos === 1 ? 'niño'   : 'niños';
 
-    if (adultos === 1 && ninos === 0) return '1 adulto';
-    if (adultos > 0 && ninos === 0) return `${adultos} adultos`;
-    if (adultos === 1 && ninos > 0) return `1 adulto, ${ninos} ${ninos === 1 ? 'niño' : 'niños'}`;
-    if (adultos > 0 && ninos > 0) return `${adultos} adultos, ${ninos} ${ninos === 1 ? 'niño' : 'niños'}`;
-    return 'Participantes';
+  if (this.cantidadNinos > 0) {
+    return `${this.cantidadAdultos} ${adultosLabel}, ${this.cantidadNinos} ${ninosLabel}`;
   }
+
+  return `${this.cantidadAdultos} ${adultosLabel}`;
+}
 
   enviarBoleto() {
     if (!this.fechaBoleto || !this.idiomaSeleccionado) {
-      alert('Por favor selecciona la fecha y el idioma del tour.');
+      alert('Selecciona la fecha y el idioma.');
       return;
     }
 
-    const fechaISO = this.fechaBoleto.toISOString();
-    const fechaSolo = fechaISO.split('T')[0];
+    const fechaSolo = this.fechaBoleto.toISOString().split('T')[0];
 
     this.BoletoDatos.emit({
       fechaBoleto: fechaSolo,
       cantidadAdultos: this.cantidadAdultos,
       cantidadNinos: this.cantidadNinos,
-      idiomaTour: this.idiomaSeleccionado
+      idiomaTour: this.idiomaSeleccionado,
+      categoriaLugar: this.categoriaLugar
     });
+  }
+
+  @HostListener('document:click', ['$event'])
+  clickFuera(event: any) {
+    if (!this.eRef.nativeElement.contains(event.target)) {
+      this.mostrarSelector = false;
+    }
   }
 }

@@ -1,28 +1,92 @@
-<div class="boleto-card-modern" *ngFor="let boleto of boletos" [ngClass]="{ 'expirado': boleto.expirado }">
+<div class="mis-boletos-container">
+  <app-header></app-header>
 
-  <!-- IZQUIERDA: IMAGEN + NOMBRE -->
-  <div class="left">
-    <img class="boleto-img" [src]="boleto.lugar?.imagenUrl" alt="Lugar" />
-    <div class="titulo-info">
-      <h4>{{ boleto.lugar?.nombre }}</h4>
-      <span class="fecha">{{ boleto.fechaBoleto | date:'dd/MM/yyyy' }}</span>
+  <div class="contenedor-filtros">
+    <div class="buscador-contenedor">
+      <i class="fa-solid fa-magnifying-glass icono-buscar"></i>
+      <input 
+        type="text" 
+        class="campo-buscar" 
+        placeholder="Buscar por nombre, categoría o idioma..."
+        [(ngModel)]="terminoBusqueda"
+        (input)="aplicarBusqueda()"
+      >
+    </div>
+
+    <div class="filtro-contenedor">
+      <button class="boton-filtrar" (click)="alternarFiltro()">
+        Categoría 
+        <span *ngIf="categoriasSeleccionadas.length > 0" class="contador-categorias">
+        </span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+
+      <div class="desplegable-filtro" *ngIf="mostrarFiltroCategoria">
+        <div class="contenedor-chips">
+          <div
+            class="chip-categoria"
+            *ngFor="let categoria of categoriasDisponibles"
+            [class.activo]="categoriasSeleccionadas.includes(categoria)"
+            (click)="seleccionarCategoria(categoria)"
+          >
+            {{ categoria }}
+          </div>
+        </div>
+
+        <div class="acciones-filtro">
+          <button class="boton-aplicar" (click)="aplicarFiltros()">Aplicar</button>
+          <button class="boton-limpiar" (click)="limpiarFiltro()">Limpiar</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="right">
-    <div class="detalles">
-      <span><i class="fa-solid fa-user"></i> {{ boleto.cantidadAdultos }}</span>
-      <span><i class="fa-solid fa-child"></i> {{ boleto.cantidadNinos }}</span>
-      <span><i class="fa-solid fa-language"></i> {{ boleto.idiomaTour }}</span>
+  <div
+    class="tarjeta-boleto"
+    *ngFor="let boleto of boletosFiltrados"
+    [ngClass]="{ 'expirado': boleto.expirado }"
+  >
+    <div class="informacion-boleto">
+      <img class="imagen-boleto" [src]="boleto.lugar?.imagenUrl" alt="Lugar">
+
+      <div class="detalles-boleto">
+        <h4 class="titulo-boleto">{{ boleto.lugar?.nombre }}</h4>
+        <span class="fecha-boleto">{{ boleto.fechaBoleto | date:'dd/MM/yyyy' }}</span>
+
+        <div class="etiquetas-boleto">
+          <span><i class="fa-solid fa-user"></i> {{ boleto.cantidadAdultos }} {{ boleto.cantidadAdultos === 1 ? 'adulto' : 'adultos' }}</span>
+          <span *ngIf="boleto.cantidadNinos > 0">
+            <i class="fa-solid fa-child"></i> 
+            {{ boleto.cantidadNinos }} 
+            {{ boleto.cantidadNinos === 1 ? 'niño' : 'niños' }}</span>
+          <span><i class="fa-solid fa-language"></i> Idioma del guía: {{ formatearIdioma(boleto.idiomaTour) }}</span>
+        </div>
+      </div>
     </div>
-    <div class="acciones">
-      <button *ngIf="!boleto.expirado" class="btn action" (click)="descargarPDF(boleto.id_Boleto)">
-        <i class="fa-solid fa-file-pdf"></i>
+
+    <div class="acciones-boleto">
+      <button
+        *ngIf="!boleto.expirado"
+        class="boton-descargar"
+        (click)="descargarComprobante(boleto.id_Boleto)"
+      >
+        Descargar comprobante
       </button>
-      <button *ngIf="boleto.expirado" class="btn delete" (click)="eliminarBoleto(boleto.id_Boleto)">
-        <i class="fa-solid fa-trash"></i>
+
+      <button
+        *ngIf="boleto.expirado"
+        class="boton-cerrar"
+        (click)="eliminarBoleto(boleto.id_Boleto)"
+      >
+        ✕
       </button>
     </div>
   </div>
 
+  <div *ngIf="boletosFiltrados.length === 0 && boletos.length > 0" class="sin-resultados">
+    <p>No se encontraron boletos con los filtros aplicados.</p>
+    <button class="boton-limpiar" (click)="limpiarFiltro()">Mostrar todos</button>
+  </div>
+
+  <app-footer></app-footer>
 </div>

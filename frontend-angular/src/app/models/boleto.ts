@@ -1,3 +1,5 @@
+import { CategoriaLugar } from "./categoriaLugar";
+
 export interface Boleto {
   id_Boleto: number;
   usuario: any;
@@ -6,6 +8,7 @@ export interface Boleto {
   cantidadNinos: number;
   fechaBoleto: string;
   idiomaTour : string;
+  categoriaLugar : string;
   total?: number;
   estadoPago?: string;
   nombreCliente?: string;
