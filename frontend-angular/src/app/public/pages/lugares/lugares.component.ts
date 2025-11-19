@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Lugar } from '../../../models/lugar';
 import { LugaresService } from '../../../core/services/lugares.service';
 import { FooterComponent } from '../../../shared/footer/footer.component';
 import { HeaderComponent } from '../../../shared/header/header.component';
+import { AuthService } from '../../../features/auth/auth.service';
 
 @Component({
   selector: 'app-lugares',
@@ -29,15 +30,57 @@ export class LugaresComponent implements OnInit {
     { nombre: 'Deporte', imagen: 'deporte.webp', titulo: 'Vive el deporte alrededor del mundo', subtitulo: 'Experiencias deportivas inolvidables', descripcion: 'Vive la adrenalina de las actividades al aire libre', icono: 'fa-regular fa-futbol'}
   ];
 
-  categoriaSeleccionada = this.categorias[0]; 
+  categoriaSeleccionada = this.categorias[0];
+  private oauthProcesado = false;
 
   constructor(
     private lugaresService: LugaresService,
     private router: Router,
+    private route: ActivatedRoute,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
+    this.procesarOAuth();
     this.cargarLugaresPorCategoria(this.categoriaSeleccionada.nombre);
+  }
+
+  private procesarOAuth(): void {
+    this.route.queryParams.subscribe(params => {
+      const token = params['token'];
+      const email = params['email'];
+      const nombre = params['nombre'];
+      const auth = params['auth'];
+
+      if (token && auth === 'google' && !this.oauthProcesado) {
+        this.oauthProcesado = true;
+        
+        this.autenticarUsuarioOAuth(token, email, nombre);
+      }
+    });
+  }
+
+  private autenticarUsuarioOAuth(token: string, email: string, nombre: string): void {
+    try {
+      this.authService.guardarToken(token);
+      
+      const usuario = {
+        email: email,
+        nombre: nombre,
+        proveedor: 'google'
+      };
+      localStorage.setItem('usuario', JSON.stringify(usuario));
+
+
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {},
+        replaceUrl: true
+      });
+
+    } catch (error) {
+      this.oauthProcesado = false;
+    }
   }
 
   cargarLugaresPorCategoria(categoria: string): void {
@@ -50,20 +93,19 @@ export class LugaresComponent implements OnInit {
       },
     });
   }
+
   getActiveIndex(): number {
     return this.categorias.findIndex(cat => cat.nombre === this.categoriaSeleccionada.nombre);
   }
   
   posicionSlider = 0;
-  cambiarCategoria(categoria: any): void {
-  this.categoriaSeleccionada = categoria;
-  this.cargarLugaresPorCategoria(categoria.nombre.toUpperCase());
-}
-
   
+  cambiarCategoria(categoria: any): void {
+    this.categoriaSeleccionada = categoria;
+    this.cargarLugaresPorCategoria(categoria.nombre.toUpperCase());
+  }
+
   verDetalles(id: number): void {
     this.router.navigate(['/lugares', id]);
   }
-
-
 }

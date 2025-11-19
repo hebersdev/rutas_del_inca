@@ -324,6 +324,9 @@
     font-size: 0.9rem;
   }
 }
+.reseñas {
+  padding: 1rem 0;
+}
 
 app-Boleto-form {
   display: flex;

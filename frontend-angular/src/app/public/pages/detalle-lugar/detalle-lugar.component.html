@@ -142,6 +142,7 @@
           </section>
 
           <hr class="separator" />
+          
           <section class="seccion-dos-columnas">
             <div class="seccion-titulo">
               <h3>Punto de encuentro</h3>
@@ -182,6 +183,8 @@
               </ul>
             </div>
           </section>
+            <hr class="separator" />
+
         </div>
       </div>
 
@@ -195,12 +198,19 @@
           <div class="btn-compra">
             <button>Comprar ahora</button>
           </div>
+          
         </div>
         <div class="informacion-compra">
           <span>Tu compra se confirma al instante. Recibe tu boleto de inmediato.</span>
       </div>
+      
     </div>
   </div>
+
+  <section class="reseñas">
+    <h3>Sección de Reseñas</h3>
+      <app-resenas [idLugar]="lugar!.id_lugar"></app-resenas>
+   </section>
 </div>
 
 <app-footer></app-footer>

@@ -57,6 +57,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/lugares/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/lugares/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/lugares/**").hasRole("ADMIN")
+                        .requestMatchers("/resenas/lugar/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2

@@ -112,6 +112,10 @@ public class Lugar {
 
     @OneToMany(mappedBy = "lugar", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
+    private List<Resena> resenas = new ArrayList<>();
+
+    @OneToMany(mappedBy = "lugar", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Boleto> boletos = new ArrayList<>();
 
     public Lugar() {
@@ -268,6 +272,8 @@ public class Lugar {
     public void setLinkDireccion(String linkDireccion) {
         this.linkDireccion = linkDireccion;
     }
+    public List<Resena> getResenas() { return resenas; }
+    public void setResenas(List<Resena> resenas) { this.resenas = resenas; }
 
     public boolean isControlCupos() {
         return controlCupos;

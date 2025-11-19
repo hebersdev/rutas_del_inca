@@ -9,6 +9,7 @@ import { EnumFormatPipe } from '../../../shared/pipes/enum-format.pipe';
 import { ArrayToStringPipe } from '../../../shared/pipes/array-to-string.pipe';
 import { BoletoDataService } from '../../../core/services/boleto-data.service';
 import { BoletoFormComponent } from '../../../features/boleto-form/boleto-form.component';
+import { ResenasComponent } from '../../../features/resenas/resenas.component';
 
 @Component({
   selector: 'app-detalle-lugar',
@@ -19,7 +20,8 @@ import { BoletoFormComponent } from '../../../features/boleto-form/boleto-form.c
     FooterComponent,
     EnumFormatPipe,
     ArrayToStringPipe,
-    BoletoFormComponent
+    BoletoFormComponent,
+    ResenasComponent
   ],
   templateUrl: './detalle-lugar.component.html',
   styleUrls: ['./detalle-lugar.component.css']

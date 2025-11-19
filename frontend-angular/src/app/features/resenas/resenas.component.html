@@ -1,0 +1,181 @@
+<div class="contenedor-resenas">
+  <div *ngIf="cargando" class="estado-carga">
+    <div class="cargador"></div>
+    <p>Cargando evaluaciones</p>
+  </div>
+
+  <div *ngIf="error && !modalAbierto" class="estado-error">
+    <p>{{ error }}</p>
+    <button class="btn-reintentar" (click)="cargarResenas()">Reintentar</button>
+  </div>
+
+  <div class="resumen-calificaciones" *ngIf="!cargando && !error">
+    <div class="cabecera-resumen">
+      <h2 class="titulo-seccion"></h2>
+      <div class="estadisticas-resumen">
+        <div class="calificacion-general">
+          <span class="puntuacion">{{ resumenCalificaciones.promedioGeneral || 0 | number:'1.1-1' }}</span>
+          <div class="estrellas-grandes">
+            <span *ngFor="let estrella of generarEstrellas(resumenCalificaciones.promedioGeneral || 0)" class="estrella">★</span>
+            <span *ngFor="let estrella of generarEstrellasVacias(resumenCalificaciones.promedioGeneral || 0)" class="estrella vacia">★</span>
+          </div>
+          <span class="total-evaluaciones">({{ resumenCalificaciones.totalResenas || 0 }} evaluaciones)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="categorias-calificacion" *ngIf="resumenCalificaciones.totalResenas > 0">
+      <div class="item-categoria">
+        <span class="etiqueta-categoria">Atención</span>
+        <div class="puntuacion-categoria">
+          <div class="estrellas-pequenas">
+            <span *ngFor="let estrella of generarEstrellas(resumenCalificaciones.promedioAtencion || 0)" class="estrella">★</span>
+            <span *ngFor="let estrella of generarEstrellasVacias(resumenCalificaciones.promedioAtencion || 0)" class="estrella vacia">★</span>
+          </div>
+          <span class="valor-categoria">{{ resumenCalificaciones.promedioAtencion || 0 | number:'1.1-1' }}</span>
+        </div>
+      </div>
+
+      <div class="item-categoria">
+        <span class="etiqueta-categoria">Experiencia</span>
+        <div class="puntuacion-categoria">
+          <div class="estrellas-pequenas">
+            <span *ngFor="let estrella of generarEstrellas(resumenCalificaciones.promedioExperiencia || 0)" class="estrella">★</span>
+            <span *ngFor="let estrella of generarEstrellasVacias(resumenCalificaciones.promedioExperiencia || 0)" class="estrella vacia">★</span>
+          </div>
+          <span class="valor-categoria">{{ resumenCalificaciones.promedioExperiencia || 0 | number:'1.1-1' }}</span>
+        </div>
+      </div>
+
+      <div class="item-categoria">
+        <span class="etiqueta-categoria">Recomendación</span>
+        <div class="puntuacion-categoria">
+          <div class="estrellas-pequenas">
+            <span *ngFor="let estrella of generarEstrellas(resumenCalificaciones.promedioRecomendacion || 0)" class="estrella">★</span>
+            <span *ngFor="let estrella of generarEstrellasVacias(resumenCalificaciones.promedioRecomendacion || 0)" class="estrella vacia">★</span>
+          </div>
+          <span class="valor-categoria">{{ resumenCalificaciones.promedioRecomendacion || 0 | number:'1.1-1' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion-agregar-evaluacion" *ngIf="authService.estaAutenticado()">
+      <div *ngIf="cargandoBoletos" class="carga-boletos">
+        <div class="cargador-pequeno"></div>
+        <p>Verificando tus reservas</p>
+      </div>
+
+      <div *ngIf="!cargandoBoletos && puedeEscribirResena()">
+        <button class="btn-agregar-evaluacion" (click)="abrirModal()">
+          Escribe tu reseña
+        </button>
+      </div>
+
+      <div *ngIf="!cargandoBoletos && !puedeEscribirResena() && boletosUsuario.length > 0">
+        <p class="evaluacion-existente">Ya has compartido tu experiencia en este lugar</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lista-evaluaciones" *ngIf="!cargando && !error">
+    <h3 class="titulo-lista">Evaluaciones de Viajeros ({{ resenas.length }})</h3>
+
+    <div *ngIf="resenas.length === 0" class="evaluaciones-vacias">
+      <p class="subtitulo-vacio">Este destino aún no tiene evaluaciones, sé el primero en compartir tu experiencia</p>
+    </div>
+
+    <div *ngFor="let resena of resenas" class="tarjeta-evaluacion">
+      <div class="cabecera-evaluacion">
+        <div class="info-evaluador">
+          <div class="avatar-evaluador">{{ resena.usuario?.nombre?.charAt(0) || 'V' }}</div>
+          <div class="detalles-evaluador">
+            <span class="nombre-evaluador">{{ resena.usuario?.nombre || 'Viajero' }}</span>
+            <span class="fecha-evaluacion">{{ resena.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+        <div class="calificacion-evaluacion">
+          <div class="estrellas-evaluacion">
+            <span *ngFor="let estrella of generarEstrellas(resena.calificacionGeneral)" class="estrella">★</span>
+            <span *ngFor="let estrella of generarEstrellasVacias(resena.calificacionGeneral)" class="estrella vacia">★</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="categorias-evaluacion">
+        <div class="categoria-individual">
+          <span class="nombre-categoria">Atención</span>
+          <span class="valor-categoria-individual">{{ resena.atencion }}/5</span>
+        </div>
+        <div class="categoria-individual">
+          <span class="nombre-categoria">Experiencia</span>
+          <span class="valor-categoria-individual">{{ resena.experiencia }}/5</span>
+        </div>
+        <div class="categoria-individual">
+          <span class="nombre-categoria">Recomendación</span>
+          <span class="valor-categoria-individual">{{ resena.recomendacion }}/5</span>
+        </div>
+      </div>
+
+      <div class="contenido-evaluacion">
+        <p class="comentario-evaluacion">{{ resena.comentario }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fondo-modal" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="contenedor-modal" (click)="$event.stopPropagation()">
+    <div class="cabecera-modal">
+      <h3>Comparte tu Experiencia</h3>
+      <button class="btn-cerrar-modal" (click)="cerrarModal()">×</button>
+    </div>
+
+    <div class="cuerpo-modal">
+      <form (ngSubmit)="crearResena()" class="formulario-evaluacion">
+
+        <div class="seccion-calificacion">
+          <div class="grupo-calificacion">
+            <label class="etiqueta-calificacion">Calificación General</label>
+            <div class="estrellas-seleccionables">
+              <span *ngFor="let i of [1,2,3,4,5]" class="estrella-seleccionable" [class.seleccionada]="nuevaResena.calificacionGeneral >= i" (click)="nuevaResena.calificacionGeneral = i">★</span>
+            </div>
+          </div>
+
+          <div class="grupo-calificacion">
+            <label class="etiqueta-calificacion">Atención del Guía</label>
+            <div class="estrellas-seleccionables">
+              <span *ngFor="let i of [1,2,3,4,5]" class="estrella-seleccionable" [class.seleccionada]="nuevaResena.atencion >= i" (click)="nuevaResena.atencion = i">★</span>
+            </div>
+          </div>
+
+          <div class="grupo-calificacion">
+            <label class="etiqueta-calificacion">Experiencia General</label>
+            <div class="estrellas-seleccionables">
+              <span *ngFor="let i of [1,2,3,4,5]" class="estrella-seleccionable" [class.seleccionada]="nuevaResena.experiencia >= i" (click)="nuevaResena.experiencia = i">★</span>
+            </div>
+          </div>
+
+          <div class="grupo-calificacion">
+            <label class="etiqueta-calificacion">¿Lo recomendarías?</label>
+            <div class="estrellas-seleccionables">
+              <span *ngFor="let i of [1,2,3,4,5]" class="estrella-seleccionable" [class.seleccionada]="nuevaResena.recomendacion >= i" (click)="nuevaResena.recomendacion = i">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grupo-formulario">
+          <label class="etiqueta-formulario">Comparte tu experiencia *</label>
+          <textarea [(ngModel)]="nuevaResena.comentario" name="comentario" class="area-texto" placeholder="Describe tu visita, aspectos destacados, sugerencias de mejora..." rows="5" required></textarea>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-enviar" [disabled]="!nuevaResena.comentario">
+            Publicar Evaluación
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

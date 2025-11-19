@@ -102,8 +102,8 @@ export class AuthService {
   }
 
   esTrabajador(): boolean {
-  return this.obtenerRolesUsuario().includes('ROLE_TRABAJADOR');
-}
+    return this.obtenerRolesUsuario().includes('ROLE_TRABAJADOR');
+  }
 
   esUsuario(): boolean {
     return this.obtenerRolesUsuario().includes('ROLE_USUARIO');
@@ -112,5 +112,15 @@ export class AuthService {
   obtenerEmail(): string | null {
     const token = this.obtenerToken();
     return token ? this.decodificarToken(token)?.sub : null;
+  }
+
+  obtenerUsuarioId(): number | null {
+    const token = this.obtenerToken();
+    if (token) {
+      const decodedToken = this.decodificarToken(token);
+      return decodedToken?.id || decodedToken?.userId || decodedToken?.usuarioId || null;
+    }
+        const datosUsuario = this.obtenerDatosUsuario();
+    return datosUsuario?.id || datosUsuario?.userId || datosUsuario?.usuarioId || null;
   }
 }

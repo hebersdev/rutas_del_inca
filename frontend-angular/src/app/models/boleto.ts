@@ -1,5 +1,3 @@
-import { CategoriaLugar } from "./categoriaLugar";
-
 export interface Boleto {
   id_Boleto: number;
   usuario: any;

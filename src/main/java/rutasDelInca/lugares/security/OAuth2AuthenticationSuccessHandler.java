@@ -26,7 +26,7 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
     @Autowired
     private UsuarioService usuarioService;
 
-    private static final String FRONTEND_REDIRECT_URL = "http://localhost:4200/auth/externa";
+    private static final String FRONTEND_BASE_URL = "http://localhost:4200";
     private static final String DEFAULT_NAME = "Usuario";
 
     @Override
@@ -48,7 +48,7 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
             String token = generateJwtToken(userInfo.email, rolesPorDefecto);
             redirectToFrontend(response, token, userInfo);
         } catch (Exception e) {
-            handleAuthenticationError(response, e);
+            redirectToFrontendWithError(response, e.getMessage());
         }
     }
 
@@ -84,19 +84,22 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
     private void redirectToFrontend(HttpServletResponse response, String token, OAuthUserInfo userInfo)
             throws IOException {
         String safeNombre = userInfo.nombre != null ? userInfo.nombre : userInfo.email.split("@")[0];
-        String redirectUrl = String.format("%s?token=%s&email=%s&nombre=%s",
-                FRONTEND_REDIRECT_URL,
-                token,
+
+        // Redirigir directamente a la página principal con parámetros OAuth
+        String redirectUrl = String.format("%s/?token=%s&email=%s&nombre=%s&auth=google",
+                FRONTEND_BASE_URL,
+                URLEncoder.encode(token, StandardCharsets.UTF_8),
                 URLEncoder.encode(userInfo.email, StandardCharsets.UTF_8),
                 URLEncoder.encode(safeNombre, StandardCharsets.UTF_8));
+
         response.sendRedirect(redirectUrl);
     }
 
-    private void handleAuthenticationError(HttpServletResponse response, Exception e) throws IOException {
-        String errorRedirectUrl = String.format("%s?error=%s",
-                FRONTEND_REDIRECT_URL,
-                URLEncoder.encode("Error en autenticación: " + e.getMessage(), StandardCharsets.UTF_8));
-        response.sendRedirect(errorRedirectUrl);
+    private void redirectToFrontendWithError(HttpServletResponse response, String error) throws IOException {
+        String redirectUrl = String.format("%s/?error=%s",
+                FRONTEND_BASE_URL,
+                URLEncoder.encode("Error en autenticación OAuth: " + error, StandardCharsets.UTF_8));
+        response.sendRedirect(redirectUrl);
     }
 
     private static class OAuthUserInfo {

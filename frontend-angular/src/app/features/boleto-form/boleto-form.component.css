@@ -131,8 +131,8 @@
 }
 
 .boleto-btn:hover {
-  color: #fff;
-  border: none;
+  color: #fff !important;
+  border: none !important;
   background-color: var(--button-limpiar-bg) !important;
 }
 
@@ -147,7 +147,6 @@
   padding: 0.8rem;
   z-index: 15;
   animation: fadeIn 0.15s ease-in-out;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 @media (min-width: 1025px) {
