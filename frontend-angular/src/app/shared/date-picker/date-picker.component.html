@@ -1,0 +1,92 @@
+<div class="date-picker" (click)="toggleCalendar()">
+  <div class="date-picker__input">
+    <i class="fa-solid fa-calendar-days date-picker__icon"></i>
+    <span class="date-picker__text" [class.date-picker__text--placeholder]="!selectedDate">
+      {{ getDisplayText() }}
+    </span>
+  </div>
+
+  <div class="date-picker__backdrop" *ngIf="isOpen" (click)="toggleCalendar(); $event.stopPropagation()"></div>
+
+  <div class="date-picker__dropdown" *ngIf="isOpen" (click)="$event.stopPropagation()">
+    <div class="calendars-container">
+      <div class="calendar">
+        <div class="calendar__header">
+          <button 
+            class="calendar__nav-button" 
+            (click)="previousMonth()"
+            [disabled]="!canGoPrevious()"
+            type="button">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          
+          <span class="calendar__month-year">{{ currentMonthYear }}</span>
+          
+          <button 
+            class="calendar__nav-button calendar__nav-button--hidden-desktop" 
+            (click)="nextMonth()"
+            type="button">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="calendar__weekdays">
+          <div class="calendar__weekday" *ngFor="let day of dayNames">
+            {{ day }}
+          </div>
+        </div>
+
+        <div class="calendar__days">
+          <div class="calendar__week" *ngFor="let week of calendarDays">
+            <button
+              *ngFor="let date of week"
+              class="calendar__day"
+              [class.calendar__day--empty]="!date"
+              [class.calendar__day--disabled]="date && isDateDisabled(date)"
+              [class.calendar__day--selected]="date && isSelectedDate(date)"
+              [disabled]="!date || isDateDisabled(date)"
+              (click)="selectDate(date)"
+              type="button">
+              <span *ngIf="date">{{ date.getDate() }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendar calendar--second">
+        <div class="calendar__header">
+          <span class="calendar__month-year">{{ nextMonthYear }}</span>
+          
+          <button 
+            class="calendar__nav-button" 
+            (click)="nextMonth()"
+            type="button">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="calendar__weekdays">
+          <div class="calendar__weekday" *ngFor="let day of dayNames">
+            {{ day }}
+          </div>
+        </div>
+
+        <div class="calendar__days">
+          <div class="calendar__week" *ngFor="let week of nextMonthDays">
+            <button
+              *ngFor="let date of week"
+              class="calendar__day"
+              [class.calendar__day--empty]="!date"
+              [class.calendar__day--disabled]="date && isDateDisabled(date)"
+              [class.calendar__day--selected]="date && isSelectedDate(date)"
+              [disabled]="!date || isDateDisabled(date)"
+              (click)="selectDate(date)"
+              type="button">
+              <span *ngIf="date">{{ date.getDate() }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

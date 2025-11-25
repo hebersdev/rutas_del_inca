@@ -64,7 +64,7 @@ body {
 h2 {
     font-size: 24px;
     font-weight: 650;
-    color: var(--text-color);
+    color: #1A2B49;
     text-align: center;
     margin-bottom: 10px;
 }
@@ -98,6 +98,7 @@ h2 {
 #codigo-verificacion-container {
     text-align: center;
 }
+
 ::ng-deep .p-inputotp-input {
     width: 40px;
     height: 40px;
@@ -114,9 +115,9 @@ h2 {
     border: 2px solid #fA7E31 !important;
     box-shadow: none !important;
 }
+
 ::ng-deep .p-inputotp-input:hover {
     border: 2px solid #fA7E31 !important;
-
 }
 
 ::ng-deep .p-inputotp {
@@ -133,7 +134,7 @@ h2 {
     transition: all 0.3s ease;
     box-sizing: border-box;
     background-color: #fafbfc;
-    color: var(--text-color);
+    color: #1A2B49;
     font-weight: 600;
 }
 
@@ -171,13 +172,12 @@ h2 {
 .btn-primario {
     background: linear-gradient(135deg, #fa7e31, #dc5a0a);
     color: #FFF;
-        transition: all 0.3s ease;
-
+    transition: all 0.3s ease;
 }
+
 .btn-primario:hover::before {
     animation: deslizarBrillo 0.8s forwards;
 }
-
 
 .btn-primario:disabled {
     background: #BFC7CF;
@@ -189,9 +189,7 @@ h2 {
 .btn-secundario {
     background: #f8f9fa;
     color: #555;
-    border: 2px solid #e1e5e9;
 }
-
 
 .btn-secundario:disabled {
     opacity: 0.6;
@@ -416,7 +414,6 @@ h2 {
     color: #BDBDBE;
 }
 
-
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -433,4 +430,39 @@ h2 {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #a8a8a8;
+}
+
+.password-requirements {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #6c757d;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.requirement i {
+    font-size: 14px;
+    color: #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.requirement.fulfilled {
+    color: #28a745;
+}
+
+.requirement.fulfilled i {
+    color: #28a745;
+}
+
+.requirement.fulfilled span {
+    font-weight: 600;
 }

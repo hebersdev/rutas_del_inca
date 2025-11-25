@@ -64,7 +64,7 @@
         </section>
 
         <div class="secciones-contenedor">
-          <section class="seccion-dos-columnas seccion-disc">
+          <section class="seccion-dos-columnas seccion-disc" *ngIf="lugar.actividadesProgramadas && lugar.actividadesProgramadas.length > 0">
             <div class="seccion-titulo">
               <h3>Qué harás</h3>
             </div>
@@ -77,9 +77,9 @@
             </div>
           </section>
 
-          <hr class="separator" />
+          <hr class="separator" *ngIf="lugar.actividadesProgramadas && lugar.actividadesProgramadas.length > 0" />
 
-          <section class="seccion-dos-columnas">
+          <section class="seccion-dos-columnas" *ngIf="lugar.detalle && lugar.detalle.trim().length > 0">
             <div class="seccion-titulo">
               <h3>En detalle</h3>
             </div>
@@ -88,10 +88,7 @@
                 <p
                   [class.texto-recortado]="
                     !mostrarDetalleCompleto && lugar.detalle.length > 200
-                  "
-                >
-                  {{ lugar.detalle }}
-                </p>
+                  "> {{ lugar.detalle }} </p>
                 <span
                   class="ver-mas-link"
                   *ngIf="lugar.detalle.length > 200 && !mostrarDetalleCompleto"
@@ -110,9 +107,9 @@
             </div>
           </section>
 
-          <hr class="separator" />
+          <hr class="separator" *ngIf="lugar.detalle && lugar.detalle.trim().length > 0" />
 
-          <section class="seccion-dos-columnas">
+          <section class="seccion-dos-columnas" *ngIf="lugar.incluye && lugar.incluye.length > 0">
             <div class="seccion-titulo">
               <h3>Qué incluye</h3>
             </div>
@@ -126,9 +123,9 @@
             </div>
           </section>
 
-          <hr class="separator" />
+          <hr class="separator" *ngIf="lugar.incluye && lugar.incluye.length > 0" />
 
-          <section class="seccion-dos-columnas seccion-disc">
+          <section class="seccion-dos-columnas seccion-disc" *ngIf="lugar.noAptoPara && lugar.noAptoPara.length > 0">
             <div class="seccion-titulo">
               <h3>No apto para</h3>
             </div>
@@ -141,9 +138,9 @@
             </div>
           </section>
 
-          <hr class="separator" />
+          <hr class="separator" *ngIf="lugar.noAptoPara && lugar.noAptoPara.length > 0" />
           
-          <section class="seccion-dos-columnas">
+          <section class="seccion-dos-columnas" *ngIf="lugar.linkDireccion && lugar.linkDireccion.trim().length > 0">
             <div class="seccion-titulo">
               <h3>Punto de encuentro</h3>
             </div>
@@ -162,20 +159,20 @@
             </div>
           </section>
 
-          <hr class="separator" />
+          <hr class="separator" *ngIf="lugar.linkDireccion && lugar.linkDireccion.trim().length > 0" />
 
-          <section class="seccion-dos-columnas">
+          <section class="seccion-dos-columnas" *ngIf="(lugar.permitido && lugar.permitido.length > 0) || (lugar.noPermitido && lugar.noPermitido.length > 0)">
             <div class="seccion-titulo">
               <h3>Información importante</h3>
             </div>
             <div class="seccion-contenido">
-              <ul>
+              <ul *ngIf="lugar.permitido && lugar.permitido.length > 0">
                 <li *ngFor="let item of lugar.permitido">
                   <i class="fa-solid fa-check" style="color: #35b71c"></i>
                   {{ item }}
                 </li>
               </ul>
-              <ul>
+              <ul *ngIf="lugar.noPermitido && lugar.noPermitido.length > 0">
                 <li *ngFor="let item of lugar.noPermitido">
                   <i class="fa-solid fa-xmark" style="color: #f50f32"></i>
                   {{ item }}
@@ -183,7 +180,7 @@
               </ul>
             </div>
           </section>
-            <hr class="separator" />
+            <hr class="separator" *ngIf="(lugar.permitido && lugar.permitido.length > 0) || (lugar.noPermitido && lugar.noPermitido.length > 0)" />
 
         </div>
       </div>
@@ -208,7 +205,7 @@
   </div>
 
   <section class="reseñas">
-    <h3>Sección de Reseñas</h3>
+    <h3>Reseñas</h3>
       <app-resenas [idLugar]="lugar!.id_lugar"></app-resenas>
    </section>
 </div>

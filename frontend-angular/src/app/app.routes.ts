@@ -13,13 +13,14 @@ import { VerificarComprobanteComponent } from './features/comprobantes/verificar
 import { TrabajadorGuard } from './features/auth/trabajador.guard';
 import { BoletoPagoComponent } from './features/boleto-pago/boleto-pago.component';
 import { MisBoletosComponent } from './features/boletos/mis-boletos/mis-boletos.component';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
   { path: 'lugares/:id', component: DetalleLugarComponent },
-  { path: 'boleto-pago', component: BoletoPagoComponent },
-  { path: 'mis-boletos', component: MisBoletosComponent },
+  { path: 'boleto-pago', component: BoletoPagoComponent, canActivate: [authGuard] },
+  { path: 'mis-boletos', component: MisBoletosComponent, canActivate: [authGuard] },
 
   {
     path: 'verificar-comprobante',

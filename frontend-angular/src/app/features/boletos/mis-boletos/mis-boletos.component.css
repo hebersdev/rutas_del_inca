@@ -1,283 +1,463 @@
-.mis-boletos-container {
+.tickets-page {
   font-family: 'Manrope', sans-serif;
   color: var(--text-color);
   user-select: none;
-}
-
-.contenedor-filtros {
-  width: 80%;
-  margin: 20px auto;
+  min-height: 100vh;
   display: flex;
-  gap: 15px;
-  align-items: center;
+  flex-direction: column;
 }
 
-.buscador-contenedor {
+.content {
+  flex: 1;
+  width: var(--container-width-xl);
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.filters-container {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.search-wrapper {
   position: relative;
   flex: 1;
   max-width: 400px;
 }
 
-.icono-buscar {
+.search-icon {
   position: absolute;
-  left: 15px;
+  left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--text-color);
+  color: var(--label-secondary);
+  pointer-events: none;
 }
 
-.campo-buscar {
+.search-input {
   width: 100%;
-  padding: 12px 15px 12px 45px;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 0.95rem;
   background-color: var(--bg-color);
   color: var(--text-color);
-  transition: border-color 0.25s ease;
+  transition: border-color 0.2s ease;
+  font-family: 'Manrope', sans-serif;
 }
 
-.campo-buscar:focus {
+.search-input:focus {
   outline: none;
   border-color: var(--primary-color);
 }
 
-.filtro-contenedor {
+.search-input::placeholder {
+  color: var(--label-secondary);
+}
+
+.filter-wrapper {
   position: relative;
 }
 
-.boton-filtrar {
+.filter-button {
   border: 2px solid var(--border-color);
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.95rem;
   font-weight: 600;
   background-color: var(--bg-color);
   color: var(--text-color);
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Manrope', sans-serif;
 }
 
-.boton-filtrar:hover {
+.filter-button:hover {
   border-color: var(--primary-color);
 }
 
-.desplegable-filtro {
-  position: absolute;
-  top: 45px;
-  left: 0;
-  width: 300px;
-  background: var(--bg-color);
-  border-radius: 12px;
-  padding: 20px;
-  z-index: 10;
+.category-badge {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
-.contenedor-chips {
+.filter-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 300px;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  z-index: 100;
+}
+
+.dropdown-header-mobile {
+  display: none;
+}
+
+.chips-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.5rem;
   max-height: 200px;
   overflow-y: auto;
+  margin-bottom: 1rem;
 }
 
-.chip-categoria {
-  padding: 8px 12px;
+.category-chip {
+  padding: 0.5rem 1rem;
   border: 2px solid var(--border-color);
   border-radius: 20px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 0.85rem;
   background: var(--bg-color);
   color: var(--text-color);
+  transition: all 0.2s ease;
+  font-weight: 600;
 }
 
-.chip-categoria.activo {
+.category-chip:hover {
+  border-color: var(--primary-color);
+}
+
+.category-chip.active {
   background: rgb(255, 231, 209);
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
 
-.acciones-filtro {
-  margin-top: 15px;
+.filter-actions {
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
 }
 
-.boton-aplicar {
+.apply-button {
   background: var(--primary-color);
-  padding: 8px 16px;
+  padding: 0.6rem 1.5rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
+  color: #fff;
+  transition: background 0.2s ease;
+  font-family: 'Manrope', sans-serif;
 }
 
+.apply-button:hover {
+  background: var(--button-limpiar-bg);
+}
 
-.boton-limpiar {
+.clear-button {
   background: transparent;
   border: none;
   color: var(--primary-color);
   cursor: pointer;
   font-weight: 600;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
+  font-family: 'Manrope', sans-serif;
 }
 
-.tarjeta-boleto {
-  width: 80%;
-  margin: auto;
-  margin-bottom: 20px;
-  padding: 20px;
+.clear-button:hover {
+  color: var(--button-limpiar-bg);
+}
+
+.filter-backdrop {
+  display: none;
+}
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ticket-card {
   background: var(--bg-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
   border: 2px solid var(--border-color);
-  border-radius: 18px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
   position: relative;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 
-.tarjeta-boleto:hover {
+.ticket-card:hover {
   border-color: var(--primary-color);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
 }
 
-.informacion-boleto {
+.ticket-card.expired {
+  filter: grayscale(40%);
+  opacity: 0.8;
+}
+
+.ticket-info {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.5rem;
+  flex: 1;
 }
 
-.imagen-boleto {
+.ticket-image {
   width: 90px;
   height: 90px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 2px solid var(--border-color);
 }
 
-.detalles-boleto {
+.ticket-details {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.4rem;
 }
 
-.titulo-boleto {
+.ticket-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 1.1rem;
   color: var(--text-color);
   font-weight: 700;
 }
 
-.fecha-boleto {
-  font-size: 13px;
-  color: var(--disabled-color);
+.ticket-date {
+  font-size: 0.85rem;
+  color: var(--label-secondary);
+  font-weight: 500;
 }
 
-.etiquetas-boleto {
+.ticket-tags {
   display: flex;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
 }
 
-.etiquetas-boleto span {
+.tag {
   background: var(--secondary-bg);
+  padding: 0.35rem 0.75rem;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 0.8rem;
   color: var(--text-color);
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 0.4rem;
+  font-weight: 600;
 }
 
-.acciones-boleto {
+.tag i {
+  font-size: 0.85rem;
+}
+
+.ticket-actions {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
   min-width: 180px;
 }
 
-.boton-descargar {
-  padding: 10px 18px;
+.download-button {
+  padding: 0.75rem 1.25rem;
   background: var(--primary-color);
   border: none;
   color: #fff;
-  font-size: 14px;
-  width: 100%;
+  font-size: 0.9rem;
   font-weight: 600;
   border-radius: 10px;
   cursor: pointer;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Manrope', sans-serif;
 }
 
-.boton-cerrar {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  height: 42px;
-  width: 42px;
-  background: var(--secondary-bg);
-  border: none;
-  border-radius: 0 16px 0 16px;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-color);
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.2s ease;
+.download-button:hover {
+  background: var(--button-limpiar-bg);
 }
 
-.boton-cerrar:hover {
-  background: #cfcfcf;
-  color: var(--text-color);
+.download-button i {
+  font-size: 0.95rem;
 }
 
-.expirado {
-  filter: grayscale(35%);
-  opacity: 0.85;
+.no-results {
+  text-align: center;
+  padding: 3rem;
+  color: var(--label-secondary);
+}
+
+.no-results p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
 }
 
 @media (max-width: 768px) {
-  .contenedor-filtros {
+  .content {
+    width: var(--container-width-md);
+    padding: 1.5rem 0;
+  }
+
+  .filters-container {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.75rem;
   }
   
-  .buscador-contenedor {
+  .search-wrapper {
     max-width: 100%;
   }
-  
-  .tarjeta-boleto {
-    flex-direction: column;
-    padding: 18px;
-    width: 92%;
-  }
-  
-  .acciones-boleto {
+
+  .filter-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    align-items: flex-start;
-    margin-top: 14px;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 4;
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .filter-dropdown {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    min-width: auto;
+    border-radius: 20px 20px 0 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    padding: 1.5rem;
+    margin-top: 0;
+    z-index: 1000;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dropdown-header-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .dropdown-header-mobile h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .close-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  .chips-container {
+    max-height: 30vh;
   }
   
-  .boton-cerrar {
-    top: 6px;
-    right: 6px;
+  .ticket-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .ticket-info {
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .ticket-image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .ticket-title {
+    font-size: 1rem;
+  }
+
+  .ticket-date {
+    font-size: 0.8rem;
+  }
+
+  .ticket-tags {
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+  
+  .ticket-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .download-button {
+    width: 100%;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
   }
 }
 
+@media (max-width: 480px) {
+  .ticket-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-.sin-resultados {
-  text-align: center;
-  padding: 40px;
-  color: var(--disabled-color);
+  .ticket-image {
+    width: 100%;
+    height: 160px;
+  }
+
+  .ticket-tags {
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .tag {
+    width: fit-content;
+  }
 }
 
-.sin-resultados p {
-  margin-bottom: 15px;
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
-.categoria-boleto {
-  background: var(--primary-color);
-  color: #fff;
-  border-color: var(--primary-color);
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

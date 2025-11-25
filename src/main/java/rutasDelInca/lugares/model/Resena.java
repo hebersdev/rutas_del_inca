@@ -49,7 +49,6 @@ public class Resena {
         this.fechaCreacion = LocalDateTime.now();
     }
 
-    // ----------- GETTERS & SETTERS -----------
 
     public Long getIdResena() {
         return idResena;

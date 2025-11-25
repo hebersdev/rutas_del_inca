@@ -1,5 +1,5 @@
 .footer {
-  background-color: #F5F5F5;
+  background-color: var(--footer-bg);
   padding: 50px 20px 20px 20px;
   text-align: center;
 }
@@ -9,7 +9,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  max-width: 1200px;
+  max-width: var(--container-max-width);
   margin: 0 auto;
   gap: 30px;
 }
@@ -32,8 +32,8 @@
 
 .footer-social i {
   font-size: 22px;
-  color: #1E5421;
-  background-color: white;
+  color: var(--text-color);
+  background-color: var(--input-bg);
   border-radius: 50%;
   width: 45px;
   height: 45px;
@@ -60,7 +60,7 @@
 
 .footer-item a {
   text-decoration: none;
-  color: #444444;
+  color: var(--text-color);
   font-size: 0.9rem;
   font-family: "Manrope", sans-serif;
   font-weight: 600; 
@@ -76,17 +76,17 @@
   border-right: none;
   border-top: 2px solid #ababab;
   margin: 20px auto;
-  max-width: 1200px;
+  max-width: var(--container-max-width);
 }
 
 .footer-bottom {
   display: flex;
-  max-width: 1200px;
+  max-width: var(--container-max-width);
   margin: auto;
   justify-content: space-between;
   flex-direction: column;
   align-items: center;
-  color: #444444;
+  color: var(--text-color);
   font-size: 0.9rem;
   font-family: "Manrope", sans-serif;
   font-weight: 600;

@@ -1,4 +1,4 @@
-.layout-contenedor {
+.layout-container {
   max-width: 800px;
   margin: 0 auto;
   font-family: 'Manrope', sans-serif;
@@ -6,23 +6,23 @@
   background-color: var(--bg-color) !important;
 }
 
-.seccion-encabezado {
+.header-section {
   text-align: center;
   margin-bottom: 2rem;
 }
 
-.imagen-logo {
+.logo-image {
   height: 100px;
 }
 
-.seccion-encabezado h2 {
+.header-section h2 {
   color: var(--primary-color);
   font-size: 1.8rem;
   font-family: 'Manrope', sans-serif;
   font-weight: 650;
 }
 
-.seccion-encabezado p {
+.header-section p {
   color: var(--text-color);
   margin-top: 1rem;
   font-size: 0.95rem;
@@ -30,11 +30,11 @@
   font-weight: 600;
 }
 
-.seccion-central {
+.center-section {
   text-align: center;
 }
 
-.accion {
+.action-btn {
   border: none;
   border-radius: 10px;
   padding: 0.8rem 1.5rem;
@@ -43,31 +43,31 @@
   transition: all 0.3s ease;
 }
 
-.accion--primaria {
+.action-btn--primary {
   background-color: var(--primary-color);
   color: #fff;
 
 }
 
-.accion--primaria:hover {
+.action-btn--primary:hover {
   background-color: #e36c1f;
 }
 
-.accion--secundaria {
+.action-btn--secondary {
   background-color: var(--button-registrar-bg);
   color: #fff;
 }
 
-.accion--secundaria:hover {
+.action-btn--secondary:hover {
   background-color: #17802e;
 }
 
-.accion--contorno {
+.action-btn--outline {
   background-color: var(--hover-bg);
   color: var(--text-color);
   margin: 0.5rem;
 }
-.grupo-acciones {
+.action-group {
   display: flex;
   justify-content: center;
   gap: 1rem;
@@ -75,40 +75,40 @@
   flex-wrap: wrap; 
 }
 
-.grupo-acciones .accion {
+.action-group .action-btn {
   flex: 1 1 auto;
   min-width: 130px;
   text-align: center;
 }
 
 @media (max-width: 600px) {
-  .grupo-acciones {
+  .action-group {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .grupo-acciones .accion {
+  .action-group .action-btn {
     width: 100%;
   }
 }
 
-.accion--peligro {
+.action-btn--danger {
   background-color: var(--button-limpiar-bg);
   color: #fff;
 }
 
-.accion--peligro:hover {
+.action-btn--danger:hover {
   background-color: #cf4710;
 }
 
-.grupo-formulario {
+.form-group {
   display: flex;
   gap: 0.5rem;
   justify-content: center;
   margin: 1rem 0;
 }
 
-.grupo-formulario input {
+.form-group input {
   flex: 1;
   padding: 0.7rem;
   border-radius: 8px;
@@ -120,11 +120,11 @@
   font-family: 'Manrope', sans-serif;
 }
 
-.grupo-formulario button {
+.form-group button {
   padding: 0.7rem 1rem;
 }
 
-.alerta {
+.alert-box {
   border-radius: 10px;
   padding: 1rem;
   margin-top: 1rem;
@@ -135,33 +135,33 @@
   font-weight: 600;
 }
 
-.alerta--info {
+.alert-box--info {
   background-color: var(--input-bg);
   color: var(--text-color);
 }
 
-.alerta--error {
+.alert-box--error {
   background-color: var(--input-bg);
   color: var(--text-color);
 }
 
-.alerta--advertencia {
+.alert-box--warning {
   background-color: var(--input-bg);
   color: var(--text-color);
 }
 
-.tarjeta {
+.card {
   border-radius: 5px;
   overflow: hidden;
   margin: 1rem 0;
 }
 
-.tarjeta-encabezado {
+.card-header {
   padding: 1rem 0;
   color: #fff;
 }
 
-.tarjeta-cuerpo {
+.card-body {
   padding: 0.5rem;
   background-color: var(--input-bg);
   color: var(--text-color);
@@ -169,21 +169,21 @@
   font-weight: 600;
 }
 
-.fondo--primario { background-color: var(--primary-color); }
-.fondo--exito { background-color: var(--button-registrar-bg); }
-.fondo--error { background-color: var(--button-limpiar-bg); }
+.bg--primary { background-color: var(--primary-color); }
+.bg--success { background-color: var(--button-registrar-bg); }
+.bg--error { background-color: var(--button-limpiar-bg); }
 
-.tarjeta--exito { border-left: 6px solid var(--button-registrar-bg); }
-.tarjeta--error { border-left: 6px solid var(--button-limpiar-bg); }
+.card--success { border-left: 6px solid var(--button-registrar-bg); }
+.card--error { border-left: 6px solid var(--button-limpiar-bg); }
 
-.detalle-boleto .fila-detalle {
+.ticket-detail .detail-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.cargando {
+.loading-spinner {
   border: 4px solid #e5e7eb;
   border-top: 4px solid var(--primary-color);
   border-radius: 50%;
@@ -198,13 +198,13 @@
 }
 
 @media (max-width: 600px) {
-  .panel-verificacion {
+  .verification-panel {
     padding: 1.5rem;
   }
-  .grupo-formulario {
+  .form-group {
     flex-direction: column;
   }
-  .grupo-formulario button {
+  .form-group button {
     width: 100%;
   }
 }

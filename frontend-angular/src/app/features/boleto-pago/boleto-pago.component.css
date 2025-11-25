@@ -1,109 +1,122 @@
-.proceso-boleto {
+.checkout-container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   gap: 2.5rem;
   margin: 3rem auto;
-  max-width: 1150px;
+  max-width: var(--container-max-width);
+  width: var(--container-width-xl);
   font-family: "Manrope", sans-serif;
   user-select: none;
 }
 
-.lado-izquierdo {
+.checkout-steps {
   flex: 1;
   min-width: 340px;
+}
+
+.steps-wrapper {
   background: var(--bg-color);
 }
 
-.lado-derecho {
+.order-summary {
   flex: 0.9;
   min-width: 340px;
+  position: sticky;
+  top: 2rem;
 }
 
-.tarjeta-lugar {
+.summary-card {
   background: var(--bg-color);
-  border-radius: 16px;
+  border-radius: 15px;
   overflow: hidden;
   border: 2px solid var(--border-color);
 }
 
-.imagen-container {
+.summary-card__image-wrapper {
   position: relative;
 }
 
-.imagen-lugar {
+.summary-card__image {
   width: 100%;
   height: 220px;
   object-fit: cover;
   display: block;
 }
 
-.etiqueta-precio {
+.summary-card__price-badge {
   position: absolute;
   bottom: 15px;
   right: 15px;
-  background: #fa7e31;
+  background: var(--primary-color);
   color: #fff;
   font-weight: 600;
   font-size: 0.9rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   box-shadow: 0 3px 8px rgba(250, 126, 49, 0.4);
 }
 
-.etiqueta-precio span {
+.summary-card__price-badge span {
   display: block;
   font-weight: 400;
   font-size: 0.75rem;
   opacity: 0.9;
 }
 
-.contenido-lugar {
-  padding: 1.4rem 1.5rem 1.8rem;
+.summary-card__content {
+  padding: 1.5rem;
 }
 
-.contenido-lugar h2 {
+.summary-card__title {
   font-size: 1.2rem;
   font-weight: 650;
   color: var(--text-color);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   font-family: 'Manrope', sans-serif;
 }
 
-.descripcion {
+.summary-card__description {
   color: var(--label-secondary);
   font-size: 0.88rem;
-  line-height: 1.45;
-  margin-bottom: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
 }
-.cantidadAdultos,
-.cantidadNinos,
-.fechaBoleto {
-  font-size: 14px;
+
+.summary-card__participants {
+  margin-bottom: 1.25rem;
+}
+
+.participant-info {
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--label-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
   font-family: 'Manrope', sans-serif;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0.5rem;
 }
 
-.cantidadAdultos i,
-.cantidadNinos i,
-.fechaBoleto i {
+.participant-info i {
   color: var(--primary-color);
   width: 16px;
+  flex-shrink: 0;
 }
 
-.detalle-total {
+.participant-info .age-range {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.summary-card__total {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--input-bg);
-  padding: 0.8rem 1rem;
+  padding: 1rem;
   border-radius: 8px;
   border: 2px solid var(--border-color);
   font-size: 0.9rem;
@@ -111,31 +124,56 @@
   font-weight: 600;
 }
 
-.detalle-total strong {
-  color: #fa7e31;
-  font-size: 1rem;
+.summary-card__total strong {
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .checkout-container {
+    width: var(--container-width-lg);
+  }
 }
 
 @media (max-width: 900px) {
-  .proceso-boleto {
-    flex-wrap: wrap;
-    gap: 1rem;
+  .checkout-container {
+    flex-direction: column;
+    gap: 2rem;
+    width: var(--container-width-md);
   }
 
-  .lado-derecho,
-  .lado-izquierdo {
+  .checkout-steps,
+  .order-summary {
     width: 100%;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
+    min-width: unset;
   }
 
-  .tarjeta-lugar {
-    width: 100%;
-    max-width: 480px;
+  .order-summary {
+    position: static;
+    max-width: 600px;
+    margin: 0 auto;
   }
 
-  .imagen-lugar {
+  .summary-card__image {
     height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-container {
+    width: var(--container-width-md);
+    margin: 2rem auto;
+  }
+
+  .summary-card__content {
+    padding: 1.25rem;
+  }
+
+  .summary-card__title {
+    font-size: 1.1rem;
+  }
+
+  .summary-card__image {
+    height: 180px;
   }
 }

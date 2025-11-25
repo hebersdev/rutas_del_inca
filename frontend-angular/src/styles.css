@@ -13,6 +13,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import "@fortawesome/fontawesome-free/css/all.min.css";
 
+:root {
+  --container-width-xl: 80%;
+  --container-width-lg: 85%;
+  --container-width-md: 90%;
+  --container-width-xs: 95%;
+  --container-max-width: 1200px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -35,6 +43,7 @@ body {
   --button-limpiar-bg: #ED5B24;
   --separator-primary: #EBEEF1;
   --text-error: #BD2E0D;
+  --footer-bg: #F5F5F5;
 }
 
 .dark-theme {
@@ -49,5 +58,6 @@ body {
   --button-limpiar-bg: #ED5B24;
   --separator-primary: #494D58;
   --text-error: #D4320D;
-
+  --footer-bg: #1C1C1C;
 }
+

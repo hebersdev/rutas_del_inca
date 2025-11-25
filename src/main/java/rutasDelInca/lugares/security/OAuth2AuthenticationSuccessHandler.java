@@ -85,7 +85,6 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
             throws IOException {
         String safeNombre = userInfo.nombre != null ? userInfo.nombre : userInfo.email.split("@")[0];
 
-        // Redirigir directamente a la página principal con parámetros OAuth
         String redirectUrl = String.format("%s/?token=%s&email=%s&nombre=%s&auth=google",
                 FRONTEND_BASE_URL,
                 URLEncoder.encode(token, StandardCharsets.UTF_8),

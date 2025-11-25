@@ -1,134 +1,126 @@
-<header class="navbar">
-  <div class="navbar-container">
-    <a routerLink="/" class="navbar-brand">
+<header class="header">
+  <div class="header__container">
+    <a routerLink="/" class="header__logo">
       <img src="assets/logoRutasDelInca.webp" alt="Logo">
     </a>
 
-    <nav class="navbar-menu" id="navbar-menu">
-      <ul class="navbar-links">
-        <li>
-          <a routerLink="/">Inicio</a>
-        </li>
-        <li>
-          <a routerLink="/mis-boletos">Mis Boletos</a>
+    <nav class="header__nav">
+      <ul class="nav-list">
+        <li class="nav-list__item">
+          <a routerLink="/mis-boletos" class="nav-list__link">
+            <i class="fa-solid fa-ticket"></i>
+            <span>Mis boletos</span>
+          </a>
         </li>
 
-
-        <li *ngIf="isAdmin()">
-          <a routerLink="/administracion" target="_blank">
+        <li class="nav-list__item" *ngIf="isAdmin()">
+          <a routerLink="/administracion" target="_blank" class="nav-list__link">
+            <i class="fas fa-cogs"></i>
             <span>Servicios</span>
           </a>
         </li>
         
-        <li *ngIf="isTrabajador() || isAdmin()">
-          <a routerLink="/verificar-comprobante" target="_blank">
+        <li class="nav-list__item" *ngIf="isTrabajador() || isAdmin()">
+          <a routerLink="/verificar-comprobante" target="_blank" class="nav-list__link">
+            <i class="fas fa-check-circle"></i>
             <span>Verificar comprobante</span>
           </a>
         </li>
 
-
-        <li class="profile"
-            [class.open]="isProfileMenuOpen"
-            (focusin)="onFocusInProfile()"
-            (focusout)="onFocusOutProfile()"
-            tabindex="0">
+        <li class="nav-list__item nav-list__item--profile"
+            [class.is-open]="isProfileMenuOpen"
+            (mouseenter)="openProfileMenu()"
+            (mouseleave)="closeProfileMenu()">
           
-          <button class="profile-toggle">
-            <i class="fa-regular fa-user"></i>
+          <button class="profile-button" 
+                  (touchstart)="onTouchStart($event)"
+                  (click)="onProfileClick($event)">
+            <i class="fa-solid fa-users"></i>
             <span>{{ isLoggedIn() ? getFirstName() : 'Perfil' }}</span>
           </button>
 
-          <ul class="profile-menu" *ngIf="isProfileMenuOpen">
-            <span class="title-profile-menu">Perfil</span>
+          <div class="profile-dropdown" *ngIf="isProfileMenuOpen">
+            <button class="profile-dropdown__close" (click)="toggleProfileMenu()" aria-label="Cerrar menú">
+              <i class="fa-solid fa-x"></i>
+            </button>
+            
+            <h3 class="profile-dropdown__title">Perfil</h3>
+            
             <ng-container *ngIf="!isLoggedIn(); else loggedInMenu">
-              <li>
+              <a routerLink="/login" class="dropdown-item">
                 <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                <a routerLink="/login">
-                  <span class="menu-item-label">Iniciar sesión o registrate</span>
-                </a>
-              </li>
+                <span>Iniciar sesión o registrate</span>
+              </a>
             </ng-container>
 
             <ng-template #loggedInMenu>
-              <li class="user-info">
+              <div class="user-info">
                 <i class="fa-regular fa-user"></i>
-                <div>
-                  <strong>{{ getFullName() }}</strong>
-                </div>
-              </li>
+                <span>{{ getFullName() }}</span>
+              </div>
 
-              <hr class="separator">
+              <div class="dropdown-divider"></div>
             </ng-template>
 
-            <li class="submenu-parent">
-              <button class="submenu-toggle"
-                      (focus)="toggleAppearanceMenu(true)"
-                      (blur)="toggleAppearanceMenu(true)">
-                <i class="fa-regular fa-sun"></i>
-                <span class="menu-item-label">Apariencia</span>
-              </button>
+            <button class="dropdown-item" (click)="toggleAppearanceMenu(true)">
+              <i class="fa-regular fa-sun"></i>
+              <span>Apariencia</span>
+            </button>
 
-              <div *ngIf="isAppearanceMenuOpen" class="appearance-overlay"></div>
-              <ul class="submenu appearance-menu"
-                  *ngIf="isAppearanceMenuOpen">
-                <span class="close-appearance-submenu" (click)="toggleAppearanceMenu(false)">
-                  <i class="fa-solid fa-x"></i>
-                </span>
-                <span class="title-submenu">Apariencia</span>
-
-                <li class="label-appearance">
-                  <label>
-                    <input type="radio"
-                          name="theme"
-                          [checked]="themeService.useSystemTheme"
-                          (change)="themeService.detectSystemTheme()">
-                    Configuración predeterminada del sistema
-                  </label>
-                </li>
-
-                <li class="label-appearance">
-                  <label>
-                    <input type="radio"
-                          name="theme"
-                          [checked]="themeService.currentTheme === 'light-theme'"
-                          (change)="themeService.setTheme('light-theme')">
-                    Siempre modo claro
-                  </label>
-                </li>
-
-                <li class="label-appearance">
-                  <label>
-                    <input type="radio"
-                          name="theme"
-                          [checked]="themeService.currentTheme === 'dark-theme'"
-                          (change)="themeService.setTheme('dark-theme')">
-                    Siempre modo oscuro
-                  </label>
-                </li>
-              </ul>
-            </li>
-
-            <li>
-              <i class="fa-regular fa-circle-question"></i>
-              <span class="menu-item-label">Ayuda</span>
-            </li>
-
-            <li>
-              <i class="fa-solid fa-mobile-screen-button"></i>
-              <span class="menu-item-label">Descarga la app</span>
-            </li>
+            <div *ngIf="isAppearanceMenuOpen" 
+                 class="appearance-overlay"
+                 (click)="toggleAppearanceMenu(false)"></div>
             
-            <hr class="separator">
+            <div class="appearance-modal" *ngIf="isAppearanceMenuOpen">
+              <button class="appearance-modal__close" (click)="toggleAppearanceMenu(false)" aria-label="Cerrar">
+                <i class="fa-solid fa-x"></i>
+              </button>
+              
+              <h3 class="appearance-modal__title">Apariencia</h3>
 
-            <li>
+              <label class="theme-option">
+                <input type="radio"
+                       name="theme"
+                       [checked]="themeService.useSystemTheme"
+                       (change)="themeService.detectSystemTheme()">
+                <span>Configuración predeterminada del sistema</span>
+              </label>
+
+              <label class="theme-option">
+                <input type="radio"
+                       name="theme"
+                       [checked]="!themeService.useSystemTheme && themeService.currentTheme === 'light-theme'"
+                       (change)="themeService.setTheme('light-theme')">
+                <span>Siempre modo claro</span>
+              </label>
+
+              <label class="theme-option">
+                <input type="radio"
+                       name="theme"
+                       [checked]="!themeService.useSystemTheme && themeService.currentTheme === 'dark-theme'"
+                       (change)="themeService.setTheme('dark-theme')">
+                <span>Siempre modo oscuro</span>
+              </label>
+            </div>
+
+            <button class="dropdown-item">
+              <i class="fa-regular fa-circle-question"></i>
+              <span>Ayuda</span>
+            </button>
+
+            <button class="dropdown-item">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>Descarga la app</span>
+            </button>
+            
+            <div class="dropdown-divider"></div>
+
+            <button class="dropdown-item dropdown-item--logout" (click)="logout()">
               <i class="fa-solid fa-arrow-right-from-bracket"></i>
-              <a (click)="logout()" style="cursor: pointer;">
-                <span class="menu-item-label">Cerrar sesión</span>
-              </a>
-              </li>
-          </ul>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
         </li>
-        
       </ul>
     </nav>
   </div>

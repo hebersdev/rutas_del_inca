@@ -1,0 +1,39 @@
+<div class="participants-trigger" (click)="toggleSelector()">
+  <i class="fas fa-user-friends icono"></i>
+  <span class="texto-participantes">{{ getDisplayText() }}</span>
+</div>
+
+<div class="participants-backdrop" *ngIf="isOpen" (click)="toggleSelector()"></div>
+
+<div class="participants-selector" *ngIf="isOpen" (click)="$event.stopPropagation()">
+  <div class="participants-selector__header">
+    <h3 class="participants-selector__title">Participantes</h3>
+    <button class="participants-selector__close" (click)="toggleSelector()" type="button" aria-label="Cerrar">
+      <i class="fa-solid fa-x"></i>
+    </button>
+  </div>
+  
+  <div class="participants-selector__item">
+    <div class="participants-selector__info">
+      <span class="participants-selector__label">Adulto</span>
+      <span class="participants-selector__sublabel">(Edad 18-90)</span>
+    </div>
+    <div class="participants-selector__controls">
+      <button type="button" (click)="decreaseAdults($event)" [disabled]="adults <= 1">-</button>
+      <span>{{ adults }}</span>
+      <button type="button" (click)="increaseAdults($event)" [disabled]="adults >= 10">+</button>
+    </div>
+  </div>
+
+  <div class="participants-selector__item">
+    <div class="participants-selector__info">
+      <span class="participants-selector__label">Niño</span>
+      <span class="participants-selector__sublabel">(Edad 5-17)</span>
+    </div>
+    <div class="participants-selector__controls">
+      <button type="button" (click)="decreaseChildren($event)" [disabled]="children <= 0">-</button>
+      <span>{{ children }}</span>
+      <button type="button" (click)="increaseChildren($event)" [disabled]="children >= 10">+</button>
+    </div>
+  </div>
+</div>

@@ -14,84 +14,84 @@ import { ThemeService } from '../../../core/services/theme.service';
 export class VerificarComprobanteComponent {
   scannerEnabled: boolean = false;
   qrResultString: string = '';
-  resultadoVerificacion: any = null;
-  cargando: boolean = false;
+  verificationResult: any = null;
+  isLoading: boolean = false;
   error: string = '';
-  errorCamara: string = '';
-  codigoManual: string = '';
+  cameraError: string = '';
+  manualCode: string = '';
 
   constructor(private http: HttpClient, public themeService : ThemeService) {}
 
   onCodeResult(resultString: string) {
     this.qrResultString = resultString;
     this.scannerEnabled = false;
-    this.verificarComprobante(resultString);
+    this.verifyReceipt(resultString);
   }
 
-  onCamaraError(error: any): void {
+  onCameraError(error: any): void {
     if (error.name === 'NotReadableError') {
-      this.errorCamara = 'La cámara no está disponible. Verifica que no esté en uso por otra aplicación.';
+      this.cameraError = 'La cámara no está disponible. Verifica que no esté en uso por otra aplicación.';
     } else if (error.name === 'NotAllowedError') {
-      this.errorCamara = 'Permiso de cámara denegado. Permite el acceso en la configuración del navegador.';
+      this.cameraError = 'Permiso de cámara denegado. Permite el acceso en la configuración del navegador.';
     } else {
-      this.errorCamara = 'No se puede acceder a la cámara en este momento.';
+      this.cameraError = 'No se puede acceder a la cámara en este momento.';
     }
     this.scannerEnabled = false;
   }
 
-  activarScanner() {
+  enableScanner() {
     this.scannerEnabled = true;
   }
 
-  verificarManual(): void {
-    if (!this.codigoManual?.trim()) {
+  verifyManual(): void {
+    if (!this.manualCode?.trim()) {
       this.error = 'Ingresa un código válido';
       return;
     }
-    this.verificarComprobante(this.codigoManual.trim());
+    this.verifyReceipt(this.manualCode.trim());
   }
 
-  verificarComprobante(codigo: string) {
-  this.cargando = true;
-  this.error = '';
-  this.resultadoVerificacion = null;
+  verifyReceipt(code: string) {
+    this.isLoading = true;
+    this.error = '';
+    this.verificationResult = null;
 
-  this.http.get(`http://localhost:8080/comprobantes/verificar/${codigo}`)
-    .subscribe({
-      next: (response: any) => {
-        this.cargando = false;
-        this.resultadoVerificacion = response;
-        
-        if (response.valido) {
-          if (confirm('¿Desea validar este boleto?')) {
-            this.validarBoleto(codigo);
+    this.http.get(`http://localhost:8080/comprobantes/verificar/${code}`)
+      .subscribe({
+        next: (response: any) => {
+          this.isLoading = false;
+          this.verificationResult = response;
+          
+          if (response.valido) {
+            if (confirm('¿Desea validar este boleto?')) {
+              this.validateTicket(code);
+            }
           }
+          this.manualCode = '';
+        },
+        error: (error) => {
+          this.isLoading = false;
+          this.error = error.status === 404 ? 'Comprobante no encontrado' : 'Error al verificar el comprobante';
+          this.manualCode = '';
         }
-        this.codigoManual = '';
-      },
-      error: (error) => {
-        this.cargando = false;
-        this.error = error.status === 404 ? 'Comprobante no encontrado' : 'Error al verificar el comprobante';
-        this.codigoManual = '';
-      }
-    });
-}
+      });
+  }
 
-  validarBoleto(codigo: string) {
-    this.http.put(`http://localhost:8080/comprobantes/validar/${codigo}`, {})
+  validateTicket(code: string) {
+    this.http.put(`http://localhost:8080/comprobantes/validar/${code}`, {})
     .subscribe({
       next: (response: any) => {
         console.log('Boleto validado exitosamente');
-        this.resultadoVerificacion = response;
-        alert('Boleto validado correctamente');
+        this.verificationResult = response;
       },
       error: (error) => {
         console.error('Error al validar boleto:', error);
-        alert('Error al validar el boleto: ' + error.error);
+        this.error = 'Error al validar el boleto: ' + (error.error || 'Error desconocido');
       }
     });
   }
-  obtenerTextoEstado(estado: string): string {
+
+  getStatusText(estado: string): string {
     switch(estado) {
       case 'DISPONIBLE': return 'Disponible';
       case 'USADO': return 'Utilizado';
@@ -100,11 +100,11 @@ export class VerificarComprobanteComponent {
     }
   }
 
-  desactivarScanner() {
+  disableScanner() {
     this.scannerEnabled = false;
   }
 
-  formatearFecha(fecha: string): string {
+  formatDate(fecha: string): string {
     const [año, mes, dia] = fecha.split('-');
     return `${dia}/${mes}/${año}`;
   }

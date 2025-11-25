@@ -14,7 +14,10 @@ export class HeaderComponent {
 
   isProfileMenuOpen = false;
   isAppearanceMenuOpen = false;
+  isMenuOpen = false;
   private focusInsideProfile = false;
+  private closeMenuTimeout: any = null;
+  private lastInteractionWasTouch = false;
 
   constructor(
     public themeService: ThemeService,
@@ -51,7 +54,52 @@ export class HeaderComponent {
   }
 
   openProfileMenu() {
+    if (this.lastInteractionWasTouch) return;
+    
+    if (this.closeMenuTimeout) {
+      clearTimeout(this.closeMenuTimeout);
+      this.closeMenuTimeout = null;
+    }
     this.isProfileMenuOpen = true;
+  }
+
+  closeProfileMenu() {
+
+    if (this.lastInteractionWasTouch) return;
+    
+    this.closeMenuTimeout = setTimeout(() => {
+      this.isProfileMenuOpen = false;
+      this.focusInsideProfile = false;
+    }, 100);
+  }
+
+  toggleProfileMenu() {
+    if (this.closeMenuTimeout) {
+      clearTimeout(this.closeMenuTimeout);
+      this.closeMenuTimeout = null;
+    }
+    this.isProfileMenuOpen = !this.isProfileMenuOpen;
+  }
+
+  onTouchStart(event: TouchEvent) {
+    this.lastInteractionWasTouch = true;
+    
+    event.preventDefault();
+    
+    this.toggleProfileMenu();
+    
+    setTimeout(() => {
+      this.lastInteractionWasTouch = false;
+    }, 1000);
+  }
+
+  onProfileClick(event: MouseEvent) {
+    if (this.lastInteractionWasTouch) {
+      event.preventDefault();
+      return;
+    }
+    
+    this.toggleProfileMenu();
   }
 
   closeProfileMenuIfNeeded() {
@@ -71,6 +119,15 @@ export class HeaderComponent {
   }
 
   toggleAppearanceMenu(isOpen: boolean) {
+    if (this.closeMenuTimeout) {
+      clearTimeout(this.closeMenuTimeout);
+      this.closeMenuTimeout = null;
+    }
+    
     this.isAppearanceMenuOpen = isOpen;
-  }  
+  }
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
 }

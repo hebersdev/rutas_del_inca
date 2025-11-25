@@ -3,10 +3,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FaseDatosComponent } from './fases/fase-datos/fase-datos.component';
 import { FaseConfirmacionComponent } from './fases/fase-confirmacion/fase-confirmacion.component';
+import { FaseMetodoPagoComponent } from './fases/fase-metodo-pago/fase-metodo-pago.component';
 import { Boleto } from '../../models/boleto';
 import { BoletoDataService } from '../../core/services/boleto-data.service';
 import { BoletoService } from '../../core/services/boleto.service';
-import { FaseMetodoPagoComponent } from './fases/fase-metodo-pago/fase-metodo-pago.component';
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+
+registerLocaleData(localeEs);
+
 @Component({
   selector: 'app-boleto-pago',
   standalone: true,
@@ -21,56 +26,89 @@ import { FaseMetodoPagoComponent } from './fases/fase-metodo-pago/fase-metodo-pa
   styleUrls: ['./boleto-pago.component.css']
 })
 export class BoletoPagoComponent implements OnInit {
-  fase = 1;
-  metodoPago = '';
-  boleto: any;
-  BoletoCreada?: Boleto;
-  exito = false;
-  id_BoletoConfirmado?: number;
+  currentStep = 1;
+  
+  paymentMethod = '';
+  isPaymentSuccessful = false;
+  confirmedTicketId?: number;
+  
+  ticketData: any;
+  createdTicket?: Boleto;
 
-  @ViewChild(FaseConfirmacionComponent) faseConfirmacion!: FaseConfirmacionComponent;
+  @ViewChild(FaseConfirmacionComponent) confirmationStep!: FaseConfirmacionComponent;
 
   constructor(
-    public BoletoDataService: BoletoDataService,
-    private BoletoService : BoletoService
+    public ticketDataService: BoletoDataService,
+    private ticketService: BoletoService
   ) {}
 
-  ngOnInit() {
-    this.boleto = this.BoletoDataService.BoletoTemporal;
+  ngOnInit(): void {
+    this.ticketData = this.ticketDataService.BoletoTemporal;
   }
 
-  calcularTotalBoleto(): number {
-    const boleto = this.BoletoDataService.BoletoTemporal;
-    const lugar = this.BoletoDataService.lugarSeleccionado;
-    if (!boleto || !lugar) return 0;
+  calculateTotal(): number {
+    const ticket = this.ticketDataService.BoletoTemporal;
+    const location = this.ticketDataService.lugarSeleccionado;
+    
+    if (!ticket || !location) return 0;
 
-    const adultos = boleto.cantidadAdultos || 0;
-    const ninos = boleto.cantidadNinos || 0;
+    const adultsCount = ticket.cantidadAdultos || 0;
+    const childrenCount = ticket.cantidadNinos || 0;
 
-    return (adultos * lugar.precio) + (ninos * lugar.precio);
+    return (adultsCount + childrenCount) * location.precio;
   }
 
-  cambiarFase(nuevaFase: number) {
-    this.fase = nuevaFase;
+  goToStep(step: number): void {
+    this.currentStep = step;
   }
 
-  onPagoExitoso(id_Boleto: number) {
-
-    this.id_BoletoConfirmado = id_Boleto;
-    this.exito = true;
-    this.cambiarFase(3);
-}
-
-  onPagoPendiente() {
-    this.exito = false;
-    this.cambiarFase(3);
+  onPaymentSuccess(ticketId: number): void {
+    this.confirmedTicketId = ticketId;
+    this.isPaymentSuccessful = true;
+    this.goToStep(3);
   }
 
-  get cantidadAdultos(): number {
-    return this.BoletoDataService.BoletoTemporal?.cantidadAdultos || 0;
+  onPaymentPending(): void {
+    this.isPaymentSuccessful = false;
+    this.goToStep(3);
   }
 
-  get cantidadNinos(): number {
-    return this.BoletoDataService.BoletoTemporal?.cantidadNinos || 0;
+  get adultsCount(): number {
+    return this.ticketDataService.BoletoTemporal?.cantidadAdultos || 0;
+  }
+
+  get childrenCount(): number {
+    return this.ticketDataService.BoletoTemporal?.cantidadNinos || 0;
+  }
+  
+  get formattedDate(): string {
+    const fechaStr = this.ticketDataService.BoletoTemporal?.fechaBoleto;
+    if (!fechaStr) return '';
+    
+    const meses = [
+      'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+    ];
+    
+    const fecha = new Date(fechaStr + 'T00:00:00');
+    const dia = fecha.getDate();
+    const mes = meses[fecha.getMonth()];
+    const anio = fecha.getFullYear();
+    
+    return `${dia} de ${mes} ${anio}`;
+  }
+  
+  get languageName(): string {
+    const idioma = this.ticketDataService.BoletoTemporal?.idiomaTour;
+    if (!idioma) return '';
+    
+    const idiomas: { [key: string]: string } = {
+      'es': 'Español',
+      'en': 'Inglés',
+      'fr': 'Francés',
+      'de': 'Alemán'
+    };
+    
+    return idiomas[idioma] || idioma;
   }
 }

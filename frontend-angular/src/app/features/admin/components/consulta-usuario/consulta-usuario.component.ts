@@ -154,12 +154,10 @@ export class ConsultaUsuarioComponent implements OnInit {
         this.usuarioService.eliminarUsuario(usuario.idUsuario!).subscribe({
           next: () => {
             this.cargarUsuarios();
-            // Mensaje removido
           },
           error: (error) => {
             console.error('Error al eliminar usuario:', error);
             this.cargando = false;
-            // Mensaje removido
           }
         });
       }

@@ -17,7 +17,7 @@
 .container-detalle {
   color: var(--text-color);
   margin: 0 auto;
-  width: 80%;
+  width: var(--container-width-xl);
 }
 
 .detalle-img {
@@ -32,8 +32,9 @@
 }
 
 .detalle-info h1 {
-  font-weight: 800;
-  margin-bottom: 1.5rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+  font-size: 2rem;
   color: var(--text-color);
 }
 
@@ -283,11 +284,14 @@
 
 @media (max-width: 768px) {
   .informacion-general-detalle {
-    width: 90%;
+    width: 100%;
   }
 
   .seccion-dos-columnas {
     grid-template-columns: 1fr;
+  }
+  .detalle-info h1 {
+    font-size: 1.1rem;
   }
 
   .seccion-titulo h3 {
@@ -308,7 +312,7 @@
 
 @media (max-width: 480px) {
   .container-detalle {
-    width: 90%;
+    width: var(--container-width-md);
   }
 
   .seccion-dos-columnas {
@@ -332,7 +336,7 @@ app-Boleto-form {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
   border-radius: 0.6rem;
   padding: 1rem;
   margin-top: 1rem;

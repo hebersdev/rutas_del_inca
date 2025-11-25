@@ -1,0 +1,31 @@
+<div class="language-selector">
+  <div class="language-selector__input" (click)="toggleDropdown()">
+    <div class="language-selector__content">
+      <i class="fa-solid fa-globe language-selector__icon"></i>
+      <span class="language-selector__text" [class.language-selector__text--placeholder]="!selectedValue">
+        {{ getDisplayText() }}
+      </span>
+    </div>
+    <i class="fa-solid fa-chevron-down language-selector__arrow" [class.language-selector__arrow--open]="isOpen"></i>
+  </div>
+
+  <div class="language-selector__backdrop" *ngIf="isOpen" (click)="toggleDropdown()"></div>
+
+  <div class="language-selector__dropdown" *ngIf="isOpen">
+    <div class="language-selector__header">
+      <h3 class="language-selector__title">Idioma</h3>
+      <button class="language-selector__close" (click)="toggleDropdown()" type="button" aria-label="Cerrar">
+        <i class="fa-solid fa-x"></i>
+      </button>
+    </div>
+
+    <button
+      *ngFor="let option of options"
+      class="language-selector__option"
+      [class.language-selector__option--selected]="isSelected(option.value)"
+      (click)="selectOption(option.value)"
+      type="button">
+      {{ option.label }}
+    </button>
+  </div>
+</div>

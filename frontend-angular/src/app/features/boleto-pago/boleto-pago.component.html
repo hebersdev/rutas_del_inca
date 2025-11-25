@@ -1,74 +1,79 @@
-  <div class="proceso-boleto">
-    <div class="lado-izquierdo">
-      <div class="contenedor-fases">
-        <app-fase-datos
-          *ngIf="fase === 1"
-          [lugar]="BoletoDataService.lugarSeleccionado"
-          (continuar)="cambiarFase(2)"
-        >
-        </app-fase-datos>
+<div class="checkout-container">
+  <div class="checkout-steps">
+    <div class="steps-wrapper">
+      <app-fase-datos
+        *ngIf="currentStep === 1"
+        [lugar]="ticketDataService.lugarSeleccionado"
+        (continuar)="goToStep(2)">
+      </app-fase-datos>
 
-        <app-fase-metodo-pago
-          *ngIf="fase === 2"
-          (pagoExitoso)="onPagoExitoso($event)"
-          (pagoPendiente)="onPagoPendiente()"
-        >
-        </app-fase-metodo-pago>
+      <app-fase-metodo-pago
+        *ngIf="currentStep === 2"
+        (pagoExitoso)="onPaymentSuccess($event)"
+        (pagoPendiente)="onPaymentPending()">
+      </app-fase-metodo-pago>
 
-        <app-fase-confirmacion
-          *ngIf="fase === 3"
-          [id_Boleto]="id_BoletoConfirmado"
-          [exito]="exito"
-        >
-        </app-fase-confirmacion>
-      </div>
-    </div>
-
-    <div class="lado-derecho" *ngIf="BoletoDataService.lugarSeleccionado">
-      <div class="tarjeta-lugar">
-        <div class="imagen-container">
-          <img
-            [src]="BoletoDataService.lugarSeleccionado.imagenUrl"
-            [alt]="BoletoDataService.lugarSeleccionado.nombre"
-            class="imagen-lugar"
-          />
-          <div class="etiqueta-precio">
-            {{ BoletoDataService.lugarSeleccionado.precio | currency : "S/ " }}
-            <span>por persona</span>
-          </div>
-        </div>
-
-        <div class="contenido-lugar">
-          <h2>{{ BoletoDataService.lugarSeleccionado.nombre }}</h2>
-          <p class="descripcion">
-            {{ BoletoDataService.lugarSeleccionado.descripcion }}
-          </p>
-
-          <p class="cantidadAdultos" *ngIf="cantidadAdultos >= 1">
-            <i class="fa-solid fa-person"></i>
-            {{ cantidadAdultos }}
-            {{ cantidadAdultos === 1 ? "adulto" : "adultos" }}
-            (Edad 18-90)
-          </p>
-          <p class="cantidadNinos" *ngIf="cantidadNinos >= 1">
-            <i class="fa-solid fa-child"></i>
-            {{ cantidadNinos }}
-            {{ cantidadNinos === 1 ? "niño" : "niños" }}
-            (Edad 5-17)
-          </p>
-          <p
-            class="fechaBoleto"
-            *ngIf="BoletoDataService.BoletoTemporal?.fechaBoleto"
-          >
-            <i class="fa-solid fa-calendar-days"></i>
-            {{ BoletoDataService.BoletoTemporal?.fechaBoleto }}
-          </p>
-
-          <div class="detalle-total">
-            <span>Total a pagar:</span>
-            <strong>{{ calcularTotalBoleto() | currency : "S/ " }}</strong>
-          </div>
-        </div>
-      </div>
+      <app-fase-confirmacion
+        *ngIf="currentStep === 3"
+        [id_Boleto]="confirmedTicketId"
+        [exito]="isPaymentSuccessful">
+      </app-fase-confirmacion>
     </div>
   </div>
+
+  <aside class="order-summary" *ngIf="ticketDataService.lugarSeleccionado">
+    <div class="summary-card">
+      <div class="summary-card__image-wrapper">
+        <img
+          [src]="ticketDataService.lugarSeleccionado.imagenUrl"
+          [alt]="ticketDataService.lugarSeleccionado.nombre"
+          class="summary-card__image">
+        <div class="summary-card__price-badge">
+          {{ ticketDataService.lugarSeleccionado.precio | currency : "S/ " }}
+          <span>por persona</span>
+        </div>
+      </div>
+
+      <div class="summary-card__content">
+        <h2 class="summary-card__title">
+          {{ ticketDataService.lugarSeleccionado.nombre }}
+        </h2>
+        
+        <p class="summary-card__description">
+          {{ ticketDataService.lugarSeleccionado.descripcion }}
+        </p>
+
+        <div class="summary-card__participants">
+          <p class="participant-info" *ngIf="adultsCount >= 1">
+            <i class="fa-solid fa-person"></i>
+            {{ adultsCount }}
+            {{ adultsCount === 1 ? "adulto" : "adultos" }}
+            <span class="age-range">(Edad 18-90)</span>
+          </p>
+          
+          <p class="participant-info" *ngIf="childrenCount >= 1">
+            <i class="fa-solid fa-child"></i>
+            {{ childrenCount }}
+            {{ childrenCount === 1 ? "niño" : "niños" }}
+            <span class="age-range">(Edad 5-17)</span>
+          </p>
+          
+          <p class="participant-info" *ngIf="ticketDataService.BoletoTemporal?.fechaBoleto">
+            <i class="fa-solid fa-calendar-days"></i>
+            {{ formattedDate }}
+          </p>
+          
+          <p class="participant-info" *ngIf="ticketDataService.BoletoTemporal?.idiomaTour">
+            <i class="fa-solid fa-language"></i>
+            Idioma del guía: {{ languageName }}
+          </p>
+        </div>
+
+        <div class="summary-card__total">
+          <span>Total a pagar:</span>
+          <strong>{{ calculateTotal() | currency : "S/ " }}</strong>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>

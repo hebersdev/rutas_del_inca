@@ -1,91 +1,110 @@
-<div class="mis-boletos-container">
+<div class="tickets-page">
   <app-header></app-header>
 
-  <div class="contenedor-filtros">
-    <div class="buscador-contenedor">
-      <i class="fa-solid fa-magnifying-glass icono-buscar"></i>
-      <input 
-        type="text" 
-        class="campo-buscar" 
-        placeholder="Buscar por nombre, categoría o idioma..."
-        [(ngModel)]="terminoBusqueda"
-        (input)="aplicarBusqueda()"
-      >
+  <div class="content">
+    <div class="filters-container">
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Buscar por nombre, categoría o idioma..."
+          [(ngModel)]="searchTerm"
+          (input)="applySearch()"
+        >
+      </div>
+
+      <div class="filter-wrapper">
+        <button class="filter-button" (click)="toggleFilter()">
+          Categoría 
+          <span *ngIf="selectedCategories.length > 0" class="category-badge">{{ selectedCategories.length }}</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <div 
+          class="filter-backdrop" 
+          *ngIf="showCategoryFilter" 
+          (click)="toggleFilter()"
+        ></div>
+
+        <div class="filter-dropdown" *ngIf="showCategoryFilter">
+          <div class="dropdown-header-mobile">
+            <h3>Filtrar por Categoría</h3>
+            <button class="close-icon" (click)="toggleFilter()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="chips-container">
+            <div
+              class="category-chip"
+              *ngFor="let category of availableCategories"
+              [class.active]="selectedCategories.includes(category)"
+              (click)="selectCategory(category)"
+            >
+              {{ category }}
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button class="apply-button" (click)="applyFilters()">Aplicar</button>
+            <button class="clear-button" (click)="clearFilter()">Limpiar</button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="filtro-contenedor">
-      <button class="boton-filtrar" (click)="alternarFiltro()">
-        Categoría 
-        <span *ngIf="categoriasSeleccionadas.length > 0" class="contador-categorias">
-        </span>
-        <i class="fa-solid fa-chevron-down"></i>
-      </button>
+    <div class="tickets-list">
+      <div
+        class="ticket-card"
+        *ngFor="let ticket of filteredTickets"
+        [class.expired]="ticket.isExpired"
+      >
+        <div class="ticket-info">
+          <img class="ticket-image" [src]="ticket.lugar?.imagenUrl" [alt]="ticket.lugar?.nombre">
 
-      <div class="desplegable-filtro" *ngIf="mostrarFiltroCategoria">
-        <div class="contenedor-chips">
-          <div
-            class="chip-categoria"
-            *ngFor="let categoria of categoriasDisponibles"
-            [class.activo]="categoriasSeleccionadas.includes(categoria)"
-            (click)="seleccionarCategoria(categoria)"
-          >
-            {{ categoria }}
+          <div class="ticket-details">
+            <h3 class="ticket-title">{{ ticket.lugar?.nombre }}</h3>
+            <span class="ticket-date">{{ ticket.fechaBoleto | date:'dd/MM/yyyy' }}</span>
+
+            <div class="ticket-tags">
+              <span class="tag">
+                <i class="fa-solid fa-user"></i> 
+                {{ ticket.cantidadAdultos }} {{ ticket.cantidadAdultos === 1 ? 'adulto' : 'adultos' }}
+              </span>
+              <span class="tag" *ngIf="ticket.cantidadNinos > 0">
+                <i class="fa-solid fa-child"></i> 
+                {{ ticket.cantidadNinos }} {{ ticket.cantidadNinos === 1 ? 'niño' : 'niños' }}
+              </span>
+              <span class="tag">
+                <i class="fa-solid fa-language"></i> 
+                Guía: {{ formatLanguage(ticket.idiomaTour) }}
+              </span>
+            </div>
           </div>
         </div>
 
-        <div class="acciones-filtro">
-          <button class="boton-aplicar" (click)="aplicarFiltros()">Aplicar</button>
-          <button class="boton-limpiar" (click)="limpiarFiltro()">Limpiar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div
-    class="tarjeta-boleto"
-    *ngFor="let boleto of boletosFiltrados"
-    [ngClass]="{ 'expirado': boleto.expirado }"
-  >
-    <div class="informacion-boleto">
-      <img class="imagen-boleto" [src]="boleto.lugar?.imagenUrl" alt="Lugar">
-
-      <div class="detalles-boleto">
-        <h4 class="titulo-boleto">{{ boleto.lugar?.nombre }}</h4>
-        <span class="fecha-boleto">{{ boleto.fechaBoleto | date:'dd/MM/yyyy' }}</span>
-
-        <div class="etiquetas-boleto">
-          <span><i class="fa-solid fa-user"></i> {{ boleto.cantidadAdultos }} {{ boleto.cantidadAdultos === 1 ? 'adulto' : 'adultos' }}</span>
-          <span *ngIf="boleto.cantidadNinos > 0">
-            <i class="fa-solid fa-child"></i> 
-            {{ boleto.cantidadNinos }} 
-            {{ boleto.cantidadNinos === 1 ? 'niño' : 'niños' }}</span>
-          <span><i class="fa-solid fa-language"></i> Idioma del guía: {{ formatearIdioma(boleto.idiomaTour) }}</span>
+        <div class="ticket-actions">
+          <button
+            *ngIf="!ticket.isExpired"
+            class="download-button"
+            (click)="downloadReceipt(ticket.id_Boleto)"
+          >
+            <i class="fa-solid fa-download"></i>
+            Descargar comprobante
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="acciones-boleto">
-      <button
-        *ngIf="!boleto.expirado"
-        class="boton-descargar"
-        (click)="descargarComprobante(boleto.id_Boleto)"
-      >
-        Descargar comprobante
-      </button>
-
-      <button
-        *ngIf="boleto.expirado"
-        class="boton-cerrar"
-        (click)="eliminarBoleto(boleto.id_Boleto)"
-      >
-        ✕
-      </button>
+    <div *ngIf="filteredTickets.length === 0 && tickets.length > 0" class="no-results">
+      <p>No se encontraron boletos con los filtros aplicados.</p>
+      <button class="clear-button" (click)="clearFilter()">Mostrar todos</button>
     </div>
-  </div>
 
-  <div *ngIf="boletosFiltrados.length === 0 && boletos.length > 0" class="sin-resultados">
-    <p>No se encontraron boletos con los filtros aplicados.</p>
-    <button class="boton-limpiar" (click)="limpiarFiltro()">Mostrar todos</button>
+    <div *ngIf="tickets.length === 0" class="no-results">
+      <p>Aún no tienes ningún boleto.</p>
+    </div>
   </div>
 
   <app-footer></app-footer>

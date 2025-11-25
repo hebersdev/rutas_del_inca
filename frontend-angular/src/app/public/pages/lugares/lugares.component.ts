@@ -26,8 +26,8 @@ export class LugaresComponent implements OnInit {
     { nombre: 'Cultural', imagen: 'cultural.webp', titulo: 'Tu próxima aventura cultural comienza aquí', subtitulo: 'Experiencias culturales inolvidables', descripcion: 'Explora la historia, arte y tradiciones de cada destino', icono: 'fa-solid fa-torii-gate'},
     { nombre: 'Gastronomia', imagen: 'gastronomia.webp', titulo: 'Explora el mundo a través de su cocina', subtitulo: 'Experiencias gastronómicas inolvidables', descripcion: 'Saborea los platos típicos y la cocina local', icono: 'fa-solid fa-utensils'},
     { nombre: 'Naturaleza', imagen: 'naturaleza.webp', titulo: 'Conecta con la esencia de la naturaleza', subtitulo: 'Experiencias inolvidables en la naturaleza', descripcion: 'Conecta con paisajes naturales impresionantes', icono: 'fa-solid fa-tree'},
-    { nombre: 'Aventura', imagen: 'aventura.webp', titulo: 'Adrenalina, naturaleza y emoción', subtitulo: 'Experiencias aventuras inolvidables', descripcion: 'Vive la experiencia y déjate llevar por la adrenalina', icono: 'fa-solid fa-person-hiking' },
-    { nombre: 'Deporte', imagen: 'deporte.webp', titulo: 'Vive el deporte alrededor del mundo', subtitulo: 'Experiencias deportivas inolvidables', descripcion: 'Vive la adrenalina de las actividades al aire libre', icono: 'fa-regular fa-futbol'}
+    { nombre: 'Aventura', imagen: 'aventura.webp', titulo: 'Adrenalina, naturaleza y emoción', subtitulo: 'Aventuras que elevan el nivel', descripcion: 'Vive la experiencia y déjate llevar por la adrenalina', icono: 'fa-solid fa-person-hiking' },
+    { nombre: 'Deporte', imagen: 'deporte.webp', titulo: 'Vive el deporte alrededor del mundo', subtitulo: 'Aventuras deportivas en destinos icónicos', descripcion: 'Vive la adrenalina de las actividades al aire libre', icono: 'fa-regular fa-futbol'}
   ];
 
   categoriaSeleccionada = this.categorias[0];
@@ -42,7 +42,7 @@ export class LugaresComponent implements OnInit {
 
   ngOnInit(): void {
     this.procesarOAuth();
-    this.cargarLugaresPorCategoria(this.categoriaSeleccionada.nombre);
+    this.cargarLugaresPorCategoria(this.categoriaSeleccionada.nombre.toUpperCase());
   }
 
   private procesarOAuth(): void {

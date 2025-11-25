@@ -1,102 +1,102 @@
-<div class="layout-contenedor">
-  <div class="panel-verificacion">
-    <div class="seccion-encabezado">
-      <img [src]="'assets/logoRutasDelInca.webp'" class="imagen-logo" />
+<div class="layout-container">
+  <div class="verification-panel">
+    <div class="header-section">
+      <img [src]="'assets/logoRutasDelInca.webp'" class="logo-image" />
       <h2><i class="fas fa-qrcode"></i> Verificación de Comprobante</h2>
       <p>
         Escanea el código QR o ingrésalo manualmente para verificar y validar boletos.
       </p>
     </div>
 
-    <div *ngIf="errorCamara" class="alerta alerta--advertencia">
-      <i class="fas fa-camera-slash"></i> {{ errorCamara }}
-      <div class="seccion-manual">
+    <div *ngIf="cameraError" class="alert-box alert-box--warning">
+      <i class="fas fa-camera-slash"></i> {{ cameraError }}
+      <div class="manual-section">
         <h6>Alternativa manual:</h6>
-        <div class="grupo-formulario">
+        <div class="form-group">
           <input
             type="text"
-            [(ngModel)]="codigoManual"
+            [(ngModel)]="manualCode"
             placeholder="Ej: ORD-20241215-ABC123"
           />
-          <button class="accion accion--primaria" (click)="verificarManual()">
+          <button class="action-btn action-btn--primary" (click)="verifyManual()">
             Verificar
           </button>
         </div>
       </div>
     </div>
 
-    <div *ngIf="!scannerEnabled && !errorCamara" class="seccion-central">
-      <button class="accion accion--primaria" (click)="activarScanner()">
+    <div *ngIf="!scannerEnabled && !cameraError" class="center-section">
+      <button class="action-btn action-btn--primary" (click)="enableScanner()">
         <i class="fas fa-camera"></i> Escanear Código QR
       </button>
 
-      <div class="seccion-manual">
-        <div class="grupo-formulario">
+      <div class="manual-section">
+        <div class="form-group">
           <input
             type="text"
-            [(ngModel)]="codigoManual"
+            [(ngModel)]="manualCode"
             placeholder="Código del comprobante"
           />
-          <button class="accion accion--primaria" (click)="verificarManual()">
+          <button class="action-btn action-btn--primary" (click)="verifyManual()">
             <i class="fas fa-search"></i> Verificar
           </button>
         </div>
       </div>
     </div>
 
-    <div *ngIf="scannerEnabled && !errorCamara" class="tarjeta">
-      <div class="tarjeta-encabezado fondo--primario">
+    <div *ngIf="scannerEnabled && !cameraError" class="card">
+      <div class="card-header bg--primary">
         <h5><i class="fas fa-camera"></i> Escáner de QR</h5>
       </div>
-      <div class="tarjeta-cuerpo">
+      <div class="card-body">
         <zxing-scanner
           [enable]="scannerEnabled"
           (scanSuccess)="onCodeResult($event)"
-          (scanError)="onCamaraError($event)"
-          class="contenedor-lector"
+          (scanError)="onCameraError($event)"
+          class="scanner-container"
         >
         </zxing-scanner>
-        <button class="accion accion--secundaria" (click)="desactivarScanner()">
+        <button class="action-btn action-btn--secondary" (click)="disableScanner()">
           <i class="fas fa-times"></i> Cancelar
         </button>
       </div>
     </div>
 
-    <div *ngIf="qrResultString && !scannerEnabled" class="alerta alerta--info">
+    <div *ngIf="qrResultString && !scannerEnabled" class="alert-box alert-box--info">
       <strong>Código escaneado:</strong> {{ qrResultString }}
     </div>
 
-    <div *ngIf="cargando" class="seccion-central">
-      <div class="cargando"></div>
+    <div *ngIf="isLoading" class="center-section">
+      <div class="loading-spinner"></div>
       <p>Verificando comprobante...</p>
     </div>
 
-    <div *ngIf="resultadoVerificacion && !cargando">
+    <div *ngIf="verificationResult && !isLoading">
       <div
-        class="tarjeta"
+        class="card"
         [ngClass]="{
-          'tarjeta--exito': resultadoVerificacion.valido,
-          'tarjeta--error': !resultadoVerificacion.valido
+          'card--success': verificationResult.valido,
+          'card--error': !verificationResult.valido
         }">
 
         <div
-          class="tarjeta-encabezado"
+          class="card-header"
           [ngClass]="{
-            'fondo--exito': resultadoVerificacion.valido,
-            'fondo--error': !resultadoVerificacion.valido
+            'bg--success': verificationResult.valido,
+            'bg--error': !verificationResult.valido
           }">
           
           <h5>
             <i
               class="fas"
               [ngClass]="{
-                'fa-check-circle': resultadoVerificacion.valido,
-                'fa-times-circle': !resultadoVerificacion.valido
+                'fa-check-circle': verificationResult.valido,
+                'fa-times-circle': !verificationResult.valido
               }">
               </i>
             
             {{
-              resultadoVerificacion.valido
+              verificationResult.valido
                 ? "COMPROBANTE VÁLIDO"
                 : "COMPROBANTE NO VÁLIDO"
             }}
@@ -104,40 +104,40 @@
           </h5>
           
         </div>
-        <div class="tarjeta-cuerpo">
+        <div class="card-body">
           <div
-            *ngIf="resultadoVerificacion.boleto"
-            class="detalle-boleto"
+            *ngIf="verificationResult.boleto"
+            class="ticket-detail"
           >
-            <div class="fila-detalle">
+            <div class="detail-row">
               <div>
-                <p><strong>Código:</strong> {{ resultadoVerificacion.boleto.codigoTransaccion }}</p>
-                <p><strong>Lugar:</strong> {{ resultadoVerificacion.boleto.nombreLugar }}</p>
-                <p><strong>Fecha de visita:</strong> {{ formatearFecha(resultadoVerificacion.boleto.fechaBoleto) }}</p>
-                <p><strong>Estado:</strong> {{ obtenerTextoEstado(resultadoVerificacion.boleto.estadoBoleto) }}</p>
-                <p><strong>Adultos:</strong> {{ resultadoVerificacion.boleto.cantidadAdultos }}</p>
-                <p><strong>Niños:</strong> {{ resultadoVerificacion.boleto.cantidadNinos }}</p>
-                <p><strong>Total:</strong> S/ {{ resultadoVerificacion.boleto.total?.toFixed(2) }}</p>
-                <p *ngIf="resultadoVerificacion.boleto.fechaUso">
-                  <strong>Fecha de uso:</strong> {{ formatearFecha(resultadoVerificacion.boleto.fechaUso) }}
+                <p><strong>Código:</strong> {{ verificationResult.boleto.codigoTransaccion }}</p>
+                <p><strong>Lugar:</strong> {{ verificationResult.boleto.nombreLugar }}</p>
+                <p><strong>Fecha de visita:</strong> {{ formatDate(verificationResult.boleto.fechaBoleto) }}</p>
+                <p><strong>Estado:</strong> {{ getStatusText(verificationResult.boleto.estadoBoleto) }}</p>
+                <p><strong>Adultos:</strong> {{ verificationResult.boleto.cantidadAdultos }}</p>
+                <p><strong>Niños:</strong> {{ verificationResult.boleto.cantidadNinos }}</p>
+                <p><strong>Total:</strong> S/ {{ verificationResult.boleto.total?.toFixed(2) }}</p>
+                <p *ngIf="verificationResult.boleto.fechaUso">
+                  <strong>Fecha de uso:</strong> {{ formatDate(verificationResult.boleto.fechaUso) }}
                 </p>
               </div>
             </div>
           </div>
-          <div *ngIf="!resultadoVerificacion.valido" class="mensaje-error">
-            <i class="fas fa-exclamation-triangle"></i> {{ resultadoVerificacion.mensaje }}
+          <div *ngIf="!verificationResult.valido" class="error-message">
+            <i class="fas fa-exclamation-triangle"></i> {{ verificationResult.mensaje }}
           </div>
         </div>
       </div>
 
-      <div class="seccion-central">
-        <button class="accion accion--contorno" (click)="activarScanner()">
+      <div class="center-section">
+        <button class="action-btn action-btn--outline" (click)="enableScanner()">
           <i class="fas fa-qrcode"></i> Verificar Otro
         </button>
       </div>
     </div>
 
-    <div *ngIf="error && !cargando" class="alerta alerta--error">
+    <div *ngIf="error && !isLoading" class="alert-box alert-box--error">
       <i class="fas fa-exclamation-triangle"></i> {{ error }}
     </div>
   </div>

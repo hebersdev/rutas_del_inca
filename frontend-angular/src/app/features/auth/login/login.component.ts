@@ -1,17 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { OAuth2Service } from '../oAuth2.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { InputOtpModule } from 'primeng/inputotp';
+
 @Component({
   selector: 'app-auth',
   imports: [CommonModule, FormsModule, InputOtpModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
 
   modo: 'login' | 'registro' | 'verificacion' = 'login';
   email: string = '';
@@ -22,12 +23,26 @@ export class LoginComponent {
   cargando: boolean = false;
   countdown: number = 0;
   intervaloCountdown: any;
+  returnUrl: string = '/';
+  
+  passwordRequirements = {
+    minLength: false,
+    hasUppercase: false,
+    hasLowercase: false,
+    hasNumber: false,
+    hasSpecialChar: false
+  };
 
   constructor(
     private authService: AuthService, 
     private oauthService: OAuth2Service,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
+
+  ngOnInit() {
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+  }
 
   irARegistro(event: Event) {
     event.preventDefault();
@@ -160,7 +175,7 @@ export class LoginComponent {
     if (this.authService.esAdministrador()) {
       this.router.navigate(['/administracion/dashboard']);
     } else {
-      this.router.navigate(['/']);
+      this.router.navigateByUrl(this.returnUrl);
     }
   }
 
@@ -191,6 +206,16 @@ export class LoginComponent {
   private validarEmail(email: string): boolean {
     const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return regex.test(email);
+  }
+
+  checkPasswordRequirements(): void {
+    this.passwordRequirements = {
+      minLength: this.password.length >= 8,
+      hasUppercase: /[A-Z]/.test(this.password),
+      hasLowercase: /[a-z]/.test(this.password),
+      hasNumber: /[0-9]/.test(this.password),
+      hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(this.password)
+    };
   }
 
   get formularioRegistroValido(): boolean {
