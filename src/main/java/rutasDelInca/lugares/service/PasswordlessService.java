@@ -2,15 +2,17 @@ package rutasDelInca.lugares.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import rutasDelInca.lugares.dao.CodigoTemporalDAO;
 import rutasDelInca.lugares.model.CodigoTemporal;
-import rutasDelInca.lugares.model.Usuario;
-import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.RoleName;
-import rutasDelInca.lugares.repository.CodigoTemporalRepository;
+import rutasDelInca.lugares.model.UserRole;
+import rutasDelInca.lugares.model.Usuario;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.HashMap;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
@@ -18,7 +20,7 @@ import java.util.Set;
 public class PasswordlessService {
 
     @Autowired
-    private CodigoTemporalRepository codigoTemporalRepository;
+    private CodigoTemporalDAO codigoTemporalDAO;
 
     @Autowired
     private UsuarioService usuarioService;
@@ -47,26 +49,28 @@ public class PasswordlessService {
     }
 
     public void generarYEnviarCodigoVerificacion(String email) {
-        codigoTemporalRepository.deleteExpirados(LocalDateTime.now());
-
         String codigo = String.format("%04d", random.nextInt(10000));
         CodigoTemporal codigoTemporal = new CodigoTemporal(
                 email,
                 codigo,
                 LocalDateTime.now().plusMinutes(10)
         );
-        codigoTemporalRepository.save(codigoTemporal);
+        codigoTemporalDAO.save(codigoTemporal);
 
         emailService.enviarCodigoPasswordless(email, codigo);
     }
 
     public Usuario verificarCodigoYGuardarUsuario(String email, String codigoIngresado) {
-        CodigoTemporal codigoTemporal = codigoTemporalRepository
-                .findByEmailAndCodigoAndUsadoFalse(email, codigoIngresado)
+        CodigoTemporal codigoTemporal = codigoTemporalDAO
+                .findByEmailAndCodigo(email, codigoIngresado)
                 .orElseThrow(() -> new RuntimeException("Código inválido o expirado"));
 
         if (codigoTemporal.getExpiracion().isBefore(LocalDateTime.now())) {
             throw new RuntimeException("Código expirado");
+        }
+
+        if (codigoTemporal.isUsado()) {
+            throw new RuntimeException("Código ya utilizado");
         }
 
         if (codigoTemporal.getIntentos() >= 3) {
@@ -83,18 +87,22 @@ public class PasswordlessService {
 
         usuariosTemporales.remove(email);
         codigoTemporal.setUsado(true);
-        codigoTemporalRepository.save(codigoTemporal);
+        codigoTemporalDAO.save(codigoTemporal);
 
         return usuarioGuardado;
     }
 
     public Usuario verificarCodigo(String email, String codigo) {
-        CodigoTemporal codigoTemporal = codigoTemporalRepository
-                .findByEmailAndCodigoAndUsadoFalse(email, codigo)
+        CodigoTemporal codigoTemporal = codigoTemporalDAO
+                .findByEmailAndCodigo(email, codigo)
                 .orElseThrow(() -> new RuntimeException("Código inválido o expirado"));
 
         if (codigoTemporal.getExpiracion().isBefore(LocalDateTime.now())) {
             throw new RuntimeException("Código expirado");
+        }
+
+        if (codigoTemporal.isUsado()) {
+            throw new RuntimeException("Código ya utilizado");
         }
 
         if (codigoTemporal.getIntentos() >= 3) {
@@ -106,7 +114,7 @@ public class PasswordlessService {
         Usuario usuarioActualizado = usuarioService.guardarUsuario(usuario);
 
         codigoTemporal.setUsado(true);
-        codigoTemporalRepository.save(codigoTemporal);
+        codigoTemporalDAO.save(codigoTemporal);
 
         return usuarioActualizado;
     }

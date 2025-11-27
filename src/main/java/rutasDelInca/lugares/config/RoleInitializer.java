@@ -2,7 +2,7 @@ package rutasDelInca.lugares.config;
 
 import rutasDelInca.lugares.model.RoleName;
 import rutasDelInca.lugares.model.UserRole;
-import rutasDelInca.lugares.repository.RoleRepository;
+import rutasDelInca.lugares.dao.RoleDAO;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,11 +11,11 @@ import org.springframework.context.annotation.Configuration;
 public class RoleInitializer {
 
     @Bean
-    public CommandLineRunner initRoles(RoleRepository roleRepository) {
+    public CommandLineRunner initRoles(RoleDAO roleDAO) {
         return args -> {
             for (RoleName roleName : RoleName.values()) {
-                if (!roleRepository.findByName(roleName).isPresent()) {
-                    roleRepository.save(new UserRole(roleName));
+                if (!roleDAO.findByName(roleName).isPresent()) {
+                    roleDAO.save(new UserRole(roleName));
                 }
             }
         };

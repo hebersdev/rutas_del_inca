@@ -7,7 +7,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import rutasDelInca.lugares.model.Boleto;
 import rutasDelInca.lugares.model.Usuario;
-import rutasDelInca.lugares.repository.UsuarioRepository;
+import rutasDelInca.lugares.dao.UsuarioDAO;
 import rutasDelInca.lugares.service.BoletoServiceImpl;
 
 import java.util.List;
@@ -18,11 +18,11 @@ import java.util.List;
 public class BoletoController {
 
     private final BoletoServiceImpl BoletoService;
-    private final UsuarioRepository usuarioRepository;
+    private final UsuarioDAO usuarioDAO;
 
-    public BoletoController(BoletoServiceImpl BoletoService, UsuarioRepository usuarioRepository) {
+    public BoletoController(BoletoServiceImpl BoletoService, UsuarioDAO usuarioDAO) {
         this.BoletoService = BoletoService;
-        this.usuarioRepository = usuarioRepository;
+        this.usuarioDAO = usuarioDAO;
     }
 
     @GetMapping("/mis-boletos")
@@ -30,7 +30,7 @@ public class BoletoController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
 
-        Usuario usuario = usuarioRepository.findByEmail(email)
+        Usuario usuario = usuarioDAO.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado"));
 
         List<Boleto> boletos = BoletoService.listarPorUsuario(usuario.getIdUsuario());
@@ -44,12 +44,10 @@ public class BoletoController {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String email = authentication.getName();
 
-            Usuario usuario = usuarioRepository.findByEmail(email)
+            Usuario usuario = usuarioDAO.findByEmail(email)
                     .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + email));
 
             boleto.setUsuario(usuario);
-
-
 
             Boleto nuevaBoleto = BoletoService.crearBoleto(boleto);
             return ResponseEntity.status(HttpStatus.CREATED).body(nuevaBoleto);
@@ -94,6 +92,4 @@ public class BoletoController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }
-
-
 }

@@ -1,18 +1,14 @@
 package rutasDelInca.lugares.model;
 
-import jakarta.persistence.*;
 import org.springframework.security.core.GrantedAuthority;
 
-@Entity
-@Table(name = "roles")
+/**
+ * POJO que representa un Rol de Usuario sin anotaciones JPA
+ * Implementa GrantedAuthority para Spring Security
+ */
 public class UserRole implements GrantedAuthority {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Enumerated(EnumType.STRING)
-    @Column(length = 20, nullable = false, unique = true)
     private RoleName name;
 
     public UserRole() {}
@@ -25,6 +21,8 @@ public class UserRole implements GrantedAuthority {
     public String getAuthority() {
         return name.name();
     }
+
+    // Getters y Setters
 
     public Long getId() {
         return id;

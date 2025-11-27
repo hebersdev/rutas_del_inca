@@ -1,0 +1,157 @@
+﻿.\mvnw : WARNING: A terminally deprecated method in sun.misc.Unsafe 
+has been called
+En línea: 1 Carácter: 1
++ .\mvnw clean compile > compilation_log.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has b 
+   een called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by 
+com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/heb
+er/.m2/wrapper/dists/apache-maven-3.9.11/03d7e36a140982eea48e22c1dcac
+01d8862b2550b2939e09a0809bbc5182a5bc/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class 
+com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a 
+future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------------< edunova:cursos >---------------------------
+[INFO] Building cursos 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ cursos ---
+[INFO] Deleting C:\Users\heber\OneDrive\Escritorio\rutas_del_inca\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ cursos ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ cursos ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 52 source files with javac [debug parameters release 21] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[6,39] package rutasDelInca.lugares.repository does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[7,39] package rutasDelInca.lugares.repository does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[10,27] package jakarta.persistence does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/UsuarioService.java:[6,27] package jakarta.transaction does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/PasswordlessService.java:[33,19] cannot find symbol
+  symbol:   class Map
+  location: class rutasDelInca.lugares.service.PasswordlessService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[63,54] cannot find symbol
+  symbol:   class ValidacionCreacion
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[105,82] cannot find symbol
+  symbol:   class ValidacionActualizacion
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/UsuarioService.java:[26,6] cannot find symbol
+  symbol:   class Transactional
+  location: class rutasDelInca.lugares.service.UsuarioService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/UsuarioService.java:[41,6] cannot find symbol
+  symbol:   class Transactional
+  location: class rutasDelInca.lugares.service.UsuarioService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[37,46] cannot find symbol
+  symbol:   method listarRoles()
+  location: variable roleService of type rutasDelInca.lugares.service.RoleService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[49,44] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[52,46] cannot find symbol
+  symbol:   method listarRoles()
+  location: variable roleService of type rutasDelInca.lugares.service.RoleService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[54,18] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[108,44] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[141,44] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[144,18] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[156,44] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[159,18] cannot find symbol
+  symbol:   class EntityNotFoundException
+  location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[170,49] cannot find symbol
+  symbol:   method listarRoles()
+  location: variable roleService of type rutasDelInca.lugares.service.RoleService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/PasswordlessService.java:[33,65] cannot find symbol
+  symbol:   class HashMap
+  location: class rutasDelInca.lugares.service.PasswordlessService
+[INFO] 20 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.224 s
+[INFO] Finished at: 2025-11-27T00:00:18-05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.0:compile (default-compile) on project cursos: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[6,39] package rutasDelInca.lugares.repository does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[7,39] package rutasDelInca.lugares.repository does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[10,27] package jakarta.persistence does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/UsuarioService.java:[6,27] package jakarta.transaction does not exist
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/PasswordlessService.java:[33,19] cannot find symbol
+[ERROR]   symbol:   class Map
+[ERROR]   location: class rutasDelInca.lugares.service.PasswordlessService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[63,54] cannot find symbol
+[ERROR]   symbol:   class ValidacionCreacion
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[105,82] cannot find symbol
+[ERROR]   symbol:   class ValidacionActualizacion
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/UsuarioService.java:[26,6] cannot find symbol
+[ERROR]   symbol:   class Transactional
+[ERROR]   location: class rutasDelInca.lugares.service.UsuarioService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/UsuarioService.java:[41,6] cannot find symbol
+[ERROR]   symbol:   class Transactional
+[ERROR]   location: class rutasDelInca.lugares.service.UsuarioService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[37,46] cannot find symbol
+[ERROR]   symbol:   method listarRoles()
+[ERROR]   location: variable roleService of type rutasDelInca.lugares.service.RoleService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[49,44] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[52,46] cannot find symbol
+[ERROR]   symbol:   method listarRoles()
+[ERROR]   location: variable roleService of type rutasDelInca.lugares.service.RoleService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[54,18] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[108,44] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[141,44] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[144,18] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[156,44] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[159,18] cannot find symbol
+[ERROR]   symbol:   class EntityNotFoundException
+[ERROR]   location: class rutasDelInca.lugares.controller.UsuarioRestAdminController
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/controller/UsuarioRestAdminController.java:[170,49] cannot find symbol
+[ERROR]   symbol:   method listarRoles()
+[ERROR]   location: variable roleService of type rutasDelInca.lugares.service.RoleService
+[ERROR] /C:/Users/heber/OneDrive/Escritorio/rutas_del_inca/src/main/java/rutasDelInca/lugares/service/PasswordlessService.java:[33,65] cannot find symbol
+[ERROR]   symbol:   class HashMap
+[ERROR]   location: class rutasDelInca.lugares.service.PasswordlessService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

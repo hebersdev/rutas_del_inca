@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import rutasDelInca.lugares.model.Boleto;
 import rutasDelInca.lugares.model.EstadoBoleto;
 import rutasDelInca.lugares.model.EstadoPago;
-import rutasDelInca.lugares.repository.BoletoRepository;
+import rutasDelInca.lugares.dao.BoletoDAO;
+import rutasDelInca.lugares.service.BoletoService;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -19,14 +20,13 @@ import java.util.Optional;
 
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.*;
-import rutasDelInca.lugares.service.BoletoService;
 
 @RestController
 @RequestMapping("/comprobantes")
 @CrossOrigin(origins = "http://localhost:4200")
 public class ComprobanteController {
 
-    private final BoletoRepository BoletoRepository;
+    private final BoletoDAO boletoDAO;
     private final BoletoService boletoService;
 
     private static final BaseColor COLOR_PRINCIPAL = new BaseColor(250, 126, 49);
@@ -34,18 +34,18 @@ public class ComprobanteController {
     private static final BaseColor COLOR_SECUNDARIO = new BaseColor(31, 156, 60);
     private static final BaseColor COLOR_FONDO_SUAVE = new BaseColor(248, 249, 250);
 
-    public ComprobanteController(BoletoRepository BoletoRepository, BoletoService boletoService) {
-        this.BoletoRepository = BoletoRepository;
+    public ComprobanteController(BoletoDAO boletoDAO, BoletoService boletoService) {
+        this.boletoDAO = boletoDAO;
         this.boletoService = boletoService;
     }
 
     @GetMapping("/buscar")
     public ResponseEntity<?> buscarComprobante(@RequestParam String codigo) {
         try {
-            Optional<Boleto> BoletoOpt = BoletoRepository.findByCodigoTransaccion(codigo);
+            Optional<Boleto> boletoOpt = boletoDAO.findByCodigoTransaccion(codigo);
 
-            if (BoletoOpt.isPresent()) {
-                Boleto boleto = BoletoOpt.get();
+            if (boletoOpt.isPresent()) {
+                Boleto boleto = boletoOpt.get();
                 Map<String, Object> response = new HashMap<>();
                 response.put("encontrado", true);
                 response.put("valido", boleto.getEstadoPago() == EstadoPago.PAGADO);
@@ -110,7 +110,7 @@ public class ComprobanteController {
 
     @GetMapping("/boleto/{id_Boleto}")
     public ResponseEntity<ByteArrayResource> generarComprobantePdf(@PathVariable Long id_Boleto) {
-        Boleto boleto = BoletoRepository.findById(id_Boleto)
+        Boleto boleto = boletoDAO.findById(id_Boleto)
                 .orElseThrow(() -> new RuntimeException("No se encontró la boleto con ID: " + id_Boleto));
 
         try {
@@ -349,7 +349,7 @@ public class ComprobanteController {
     @GetMapping("/verificar/{codigoTransaccion}")
     public ResponseEntity<?> verificarComprobante(@PathVariable String codigoTransaccion) {
         try {
-            Optional<Boleto> boletoOpt = BoletoRepository.findByCodigoTransaccion(codigoTransaccion);
+            Optional<Boleto> boletoOpt = boletoDAO.findByCodigoTransaccion(codigoTransaccion);
 
             if (boletoOpt.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -390,7 +390,7 @@ public class ComprobanteController {
     @PutMapping("/validar/{codigoTransaccion}")
     public ResponseEntity<?> validarBoleto(@PathVariable String codigoTransaccion) {
         try {
-            Optional<Boleto> boletoOpt = BoletoRepository.findByCodigoTransaccion(codigoTransaccion);
+            Optional<Boleto> boletoOpt = boletoDAO.findByCodigoTransaccion(codigoTransaccion);
 
             if (boletoOpt.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -416,7 +416,7 @@ public class ComprobanteController {
 
             boleto.setEstadoBoleto(EstadoBoleto.USADO);
             boleto.setFechaUso(LocalDate.now());
-            BoletoRepository.save(boleto);
+            boletoDAO.save(boleto);
 
             return ResponseEntity.ok()
                     .body(new VerificacionResponse(true, "Boleto validado exitosamente", boleto));

@@ -1,27 +1,27 @@
 package rutasDelInca.lugares.service;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 import rutasDelInca.lugares.model.*;
-import rutasDelInca.lugares.repository.BoletoRepository;
-import rutasDelInca.lugares.repository.LugarRepository;
-import rutasDelInca.lugares.repository.UsuarioRepository;
+import rutasDelInca.lugares.dao.BoletoDAO;
+import rutasDelInca.lugares.dao.LugarDAO;
+import rutasDelInca.lugares.dao.UsuarioDAO;
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class BoletoServiceImpl implements BoletoService {
 
-    private final BoletoRepository BoletoRepository;
-    private final LugarRepository lugarRepository;
-    private final UsuarioRepository usuarioRepository;
+    private final BoletoDAO boletoDAO;
+    private final LugarDAO lugarDAO;
+    private final UsuarioDAO usuarioDAO;
 
-    public BoletoServiceImpl(BoletoRepository BoletoRepository,
-            LugarRepository lugarRepository,
-            UsuarioRepository usuarioRepository) {
-        this.BoletoRepository = BoletoRepository;
-        this.lugarRepository = lugarRepository;
-        this.usuarioRepository = usuarioRepository;
+    public BoletoServiceImpl(BoletoDAO boletoDAO,
+            LugarDAO lugarDAO,
+            UsuarioDAO usuarioDAO) {
+        this.boletoDAO = boletoDAO;
+        this.lugarDAO = lugarDAO;
+        this.usuarioDAO = usuarioDAO;
     }
 
     @Override
@@ -29,14 +29,14 @@ public class BoletoServiceImpl implements BoletoService {
     public Boleto crearBoleto(Boleto boleto) {
         try {
             System.out.println("Iniciando creación de boleto...");
-            Lugar lugar = lugarRepository.findById(boleto.getLugar().getId_lugar())
+            Lugar lugar = lugarDAO.findById(boleto.getLugar().getId_lugar())
                     .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
             if (boleto.getFechaBoleto() == null || boleto.getFechaBoleto().isBefore(LocalDate.now())) {
                 throw new RuntimeException("Fecha de boleto inválida");
             }
 
-            Usuario usuario = usuarioRepository.findById(boleto.getUsuario().getIdUsuario())
+            Usuario usuario = usuarioDAO.findById(boleto.getUsuario().getIdUsuario())
                     .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
             boleto.setUsuario(usuario);
 
@@ -53,7 +53,7 @@ public class BoletoServiceImpl implements BoletoService {
             if (boleto.getEstadoPago() == EstadoPago.PAGADO && lugar.isControlCupos()) {
                 lugar.setStockAdulto(lugar.getStockAdulto() - boleto.getCantidadAdultos());
                 lugar.setStockNino(lugar.getStockNino() - boleto.getCantidadNinos());
-                lugarRepository.save(lugar);
+                lugarDAO.save(lugar);
                 boleto.setFechaPago(java.time.LocalDateTime.now());
                 String codigo = "ORD-"
                         + java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
@@ -63,7 +63,7 @@ public class BoletoServiceImpl implements BoletoService {
                 boleto.setEstadoPago(EstadoPago.PENDIENTE);
             }
 
-            Boleto guardada = BoletoRepository.save(boleto);
+            Boleto guardada = boletoDAO.save(boleto);
             System.out.println("Boleto guardada con ID: " + guardada.getId_Boleto());
             return guardada;
 
@@ -76,14 +76,14 @@ public class BoletoServiceImpl implements BoletoService {
 
     @Transactional
     public Boleto pagarBoleto(Long id_reserv) {
-        Boleto boleto = BoletoRepository.findById(id_reserv)
+        Boleto boleto = boletoDAO.findById(id_reserv)
                 .orElseThrow(() -> new RuntimeException("Boleto no encontrada"));
 
         if (boleto.getEstadoPago() == EstadoPago.PAGADO) {
             throw new RuntimeException("La boleto ya está pagada");
         }
 
-        Lugar lugar = lugarRepository.findById(boleto.getLugar().getId_lugar())
+        Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
                 .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
         if (lugar.isControlCupos()) {
@@ -94,7 +94,7 @@ public class BoletoServiceImpl implements BoletoService {
 
             lugar.setStockAdulto(lugar.getStockAdulto() - boleto.getCantidadAdultos());
             lugar.setStockNino(lugar.getStockNino() - boleto.getCantidadNinos());
-            lugarRepository.save(lugar);
+            lugarDAO.save(lugar);
         }
 
         String codigo = "ORD-" + java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
@@ -104,33 +104,34 @@ public class BoletoServiceImpl implements BoletoService {
         boleto.setFechaPago(java.time.LocalDateTime.now());
         boleto.setCodigoTransaccion(codigo);
 
-        return BoletoRepository.save(boleto);
+        return boletoDAO.save(boleto);
     }
 
     @Transactional
     public Boleto cancelarBoleto(Long id_reserv) {
-        Boleto boleto = BoletoRepository.findById(id_reserv)
+        Boleto boleto = boletoDAO.findById(id_reserv)
                 .orElseThrow(() -> new RuntimeException("Boleto no encontrada"));
 
         if (boleto.getEstadoPago() == EstadoPago.CANCELADO) {
             throw new RuntimeException("La boleto ya está cancelada");
         }
 
-        Lugar lugar = lugarRepository.findById(boleto.getLugar().getId_lugar())
+        Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
                 .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
         if (boleto.getEstadoPago() == EstadoPago.PAGADO && lugar.isControlCupos()) {
             lugar.setStockAdulto(lugar.getStockAdulto() + boleto.getCantidadAdultos());
             lugar.setStockNino(lugar.getStockNino() + boleto.getCantidadNinos());
-            lugarRepository.save(lugar);
+            lugarDAO.save(lugar);
         }
 
         boleto.setEstadoPago(EstadoPago.CANCELADO);
-        return BoletoRepository.save(boleto);
+        return boletoDAO.save(boleto);
     }
+    
     @Override
     public Boleto validarBoleto(Long idBoleto) {
-        Boleto boleto = BoletoRepository.findById(idBoleto)
+        Boleto boleto = boletoDAO.findById(idBoleto)
                 .orElseThrow(() -> new RuntimeException("Boleto no encontrado"));
 
         if (boleto.getEstadoBoleto() != EstadoBoleto.DISPONIBLE) {
@@ -144,23 +145,22 @@ public class BoletoServiceImpl implements BoletoService {
         boleto.setEstadoBoleto(EstadoBoleto.USADO);
         boleto.setFechaUso(LocalDate.now());
 
-        return BoletoRepository.save(boleto);
+        return boletoDAO.save(boleto);
     }
 
     public List<Boleto> listarBoletos() {
-        return BoletoRepository.findAll();
+        return boletoDAO.findAll();
     }
 
     @Override
     public List<Boleto> listarPorUsuario(Long id_usuario) {
-        return BoletoRepository.findByUsuarioIdUsuario(id_usuario);
+        return boletoDAO.findByUsuarioId(id_usuario);
     }
 
     @Override
     public void eliminarBoleto(Long id) {
-        Boleto boleto = BoletoRepository.findById(id)
+        Boleto boleto = boletoDAO.findById(id)
                 .orElseThrow(() -> new RuntimeException("El boleto no existe con id: " + id));
-        BoletoRepository.delete(boleto);
+        boletoDAO.deleteById(id);
     }
-
 }
