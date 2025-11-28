@@ -14,17 +14,18 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Implementación de BoletoDAO usando JdbcTemplate
- */
 @Repository
 public class BoletoDAOImpl implements BoletoDAO {
 
     private final JdbcTemplate jdbcTemplate;
+    private final LugarDAO lugarDAO;
+    private final UsuarioDAO usuarioDAO;
 
     @Autowired
-    public BoletoDAOImpl(JdbcTemplate jdbcTemplate) {
+    public BoletoDAOImpl(JdbcTemplate jdbcTemplate, LugarDAO lugarDAO, UsuarioDAO usuarioDAO) {
         this.jdbcTemplate = jdbcTemplate;
+        this.lugarDAO = lugarDAO;
+        this.usuarioDAO = usuarioDAO;
     }
 
     @Override
@@ -32,6 +33,7 @@ public class BoletoDAOImpl implements BoletoDAO {
         String sql = "SELECT * FROM boletos WHERE id = ?";
         try {
             Boleto boleto = jdbcTemplate.queryForObject(sql, new BoletoRowMapper(), id);
+            cargarRelaciones(boleto);
             return Optional.of(boleto);
         } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
@@ -43,6 +45,7 @@ public class BoletoDAOImpl implements BoletoDAO {
         String sql = "SELECT * FROM boletos WHERE codigo_transaccion = ?";
         try {
             Boleto boleto = jdbcTemplate.queryForObject(sql, new BoletoRowMapper(), codigoTransaccion);
+            cargarRelaciones(boleto);
             return Optional.of(boleto);
         } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
@@ -52,25 +55,45 @@ public class BoletoDAOImpl implements BoletoDAO {
     @Override
     public List<Boleto> findAll() {
         String sql = "SELECT * FROM boletos";
-        return jdbcTemplate.query(sql, new BoletoRowMapper());
+        List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper());
+        boletos.forEach(this::cargarRelaciones);
+        return boletos;
     }
 
     @Override
     public List<Boleto> findByUsuarioId(Long usuarioId) {
         String sql = "SELECT * FROM boletos WHERE usuario_id = ?";
-        return jdbcTemplate.query(sql, new BoletoRowMapper(), usuarioId);
+        List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper(), usuarioId);
+        boletos.forEach(this::cargarRelaciones);
+        return boletos;
     }
 
     @Override
     public List<Boleto> findByLugarId(Long lugarId) {
         String sql = "SELECT * FROM boletos WHERE lugar_id = ?";
-        return jdbcTemplate.query(sql, new BoletoRowMapper(), lugarId);
+        List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper(), lugarId);
+        boletos.forEach(this::cargarRelaciones);
+        return boletos;
     }
 
     @Override
     public List<Boleto> findByFechaBoleto(LocalDate fecha) {
         String sql = "SELECT * FROM boletos WHERE fecha_boleto = ?";
-        return jdbcTemplate.query(sql, new BoletoRowMapper(), Date.valueOf(fecha));
+        List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper(), Date.valueOf(fecha));
+        boletos.forEach(this::cargarRelaciones);
+        return boletos;
+    }
+
+    private void cargarRelaciones(Boleto boleto) {
+        if (boleto == null) return;
+
+        if (boleto.getIdLugar() != null) {
+            lugarDAO.findById(boleto.getIdLugar()).ifPresent(boleto::setLugar);
+        }
+
+        if (boleto.getIdUsuario() != null) {
+            usuarioDAO.findById(boleto.getIdUsuario()).ifPresent(boleto::setUsuario);
+        }
     }
 
     @Override
@@ -84,12 +107,12 @@ public class BoletoDAOImpl implements BoletoDAO {
 
     private Boleto insert(Boleto boleto) {
         String sql = "INSERT INTO boletos (usuario_id, lugar_id, nombre_lugar, idioma_tour, " +
-                     "cantidad_adultos, cantidad_ninos, fecha_boleto, total, estado_pago, " +
-                     "fecha_pago, codigo_transaccion, estado_boleto, fecha_uso) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
+                "cantidad_adultos, cantidad_ninos, fecha_boleto, total, estado_pago, " +
+                "fecha_pago, codigo_transaccion, estado_boleto, fecha_uso) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        
+
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
             ps.setLong(1, boleto.getIdUsuario());
@@ -107,17 +130,18 @@ public class BoletoDAOImpl implements BoletoDAO {
             ps.setDate(13, boleto.getFechaUso() != null ? Date.valueOf(boleto.getFechaUso()) : null);
             return ps;
         }, keyHolder);
-        
+
         boleto.setId_Boleto(keyHolder.getKey().longValue());
+        cargarRelaciones(boleto);
         return boleto;
     }
 
     private Boleto update(Boleto boleto) {
         String sql = "UPDATE boletos SET usuario_id = ?, lugar_id = ?, nombre_lugar = ?, " +
-                     "idioma_tour = ?, cantidad_adultos = ?, cantidad_ninos = ?, fecha_boleto = ?, " +
-                     "total = ?, estado_pago = ?, fecha_pago = ?, codigo_transaccion = ?, " +
-                     "estado_boleto = ?, fecha_uso = ? WHERE id = ?";
-        
+                "idioma_tour = ?, cantidad_adultos = ?, cantidad_ninos = ?, fecha_boleto = ?, " +
+                "total = ?, estado_pago = ?, fecha_pago = ?, codigo_transaccion = ?, " +
+                "estado_boleto = ?, fecha_uso = ? WHERE id = ?";
+
         jdbcTemplate.update(sql,
                 boleto.getIdUsuario(),
                 boleto.getIdLugar(),
@@ -133,7 +157,8 @@ public class BoletoDAOImpl implements BoletoDAO {
                 boleto.getEstadoBoleto() != null ? boleto.getEstadoBoleto().name() : null,
                 boleto.getFechaUso() != null ? Date.valueOf(boleto.getFechaUso()) : null,
                 boleto.getId_Boleto());
-        
+
+        cargarRelaciones(boleto);
         return boleto;
     }
 
@@ -143,7 +168,6 @@ public class BoletoDAOImpl implements BoletoDAO {
         jdbcTemplate.update(sql, id);
     }
 
-    // RowMapper para Boleto
     private static class BoletoRowMapper implements RowMapper<Boleto> {
         @Override
         public Boleto mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -152,44 +176,44 @@ public class BoletoDAOImpl implements BoletoDAO {
             boleto.setIdUsuario(rs.getLong("usuario_id"));
             boleto.setIdLugar(rs.getLong("lugar_id"));
             boleto.setNombreLugar(rs.getString("nombre_lugar"));
-            
+
             String idiomaTour = rs.getString("idioma_tour");
             if (idiomaTour != null) {
                 boleto.setIdiomaTour(IdiomaTour.valueOf(idiomaTour));
             }
-            
+
             boleto.setCantidadAdultos(rs.getInt("cantidad_adultos"));
             boleto.setCantidadNinos(rs.getInt("cantidad_ninos"));
-            
+
             Date fechaBoleto = rs.getDate("fecha_boleto");
             if (fechaBoleto != null) {
                 boleto.setFechaBoleto(fechaBoleto.toLocalDate());
             }
-            
+
             boleto.setTotal(rs.getDouble("total"));
-            
+
             String estadoPago = rs.getString("estado_pago");
             if (estadoPago != null) {
                 boleto.setEstadoPago(EstadoPago.valueOf(estadoPago));
             }
-            
+
             Timestamp fechaPago = rs.getTimestamp("fecha_pago");
             if (fechaPago != null) {
                 boleto.setFechaPago(fechaPago.toLocalDateTime());
             }
-            
+
             boleto.setCodigoTransaccion(rs.getString("codigo_transaccion"));
-            
+
             String estadoBoleto = rs.getString("estado_boleto");
             if (estadoBoleto != null) {
                 boleto.setEstadoBoleto(EstadoBoleto.valueOf(estadoBoleto));
             }
-            
+
             Date fechaUso = rs.getDate("fecha_uso");
             if (fechaUso != null) {
                 boleto.setFechaUso(fechaUso.toLocalDate());
             }
-            
+
             return boleto;
         }
     }

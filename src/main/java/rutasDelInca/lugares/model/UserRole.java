@@ -2,10 +2,7 @@ package rutasDelInca.lugares.model;
 
 import org.springframework.security.core.GrantedAuthority;
 
-/**
- * POJO que representa un Rol de Usuario sin anotaciones JPA
- * Implementa GrantedAuthority para Spring Security
- */
+
 public class UserRole implements GrantedAuthority {
 
     private Long id;

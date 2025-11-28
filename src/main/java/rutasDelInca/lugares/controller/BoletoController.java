@@ -13,7 +13,7 @@ import rutasDelInca.lugares.service.BoletoServiceImpl;
 import java.util.List;
 
 @RestController
-@RequestMapping("/boletos")
+@RequestMapping("/api/boletos")
 @CrossOrigin(origins = "http://localhost:4200")
 public class BoletoController {
 

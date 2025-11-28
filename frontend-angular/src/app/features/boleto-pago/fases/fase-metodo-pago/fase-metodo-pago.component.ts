@@ -158,7 +158,7 @@ export class FaseMetodoPagoComponent {
       cantidadAdultos: boleto.cantidadAdultos,
       cantidadNinos: boleto.cantidadNinos,
       fechaBoleto: boleto.fechaBoleto,
-      idiomaTour: boleto.idiomaTour,
+      idiomaTour: boleto.idiomaTour.toUpperCase(),
       total: this.calcularTotal(boleto),
       estadoPago: 'PAGADO',
       metodoPago: metodoPagoId,

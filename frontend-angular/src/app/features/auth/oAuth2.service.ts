@@ -8,7 +8,7 @@ import { environment } from '../../../environments/environment';
 })
 export class OAuth2Service {
   
-  private apiUrl = environment.apiUrl;
+  private apiAuthUrl = environment.apiUrl;
   private tokenSubject = new BehaviorSubject<string | null>(null);
 
   constructor(private http: HttpClient) {
@@ -16,7 +16,7 @@ export class OAuth2Service {
   }
 
   iniciarConGoogle(): void {
-    window.location.href = `${this.apiUrl}/oauth2/authorization/google`;
+    window.location.href = `${this.apiAuthUrl}/oauth2/authorization/google`;
   }
 
   guardarToken(token: string): void {

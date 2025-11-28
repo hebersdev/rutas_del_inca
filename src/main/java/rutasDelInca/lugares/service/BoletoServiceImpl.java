@@ -17,8 +17,8 @@ public class BoletoServiceImpl implements BoletoService {
     private final UsuarioDAO usuarioDAO;
 
     public BoletoServiceImpl(BoletoDAO boletoDAO,
-            LugarDAO lugarDAO,
-            UsuarioDAO usuarioDAO) {
+                             LugarDAO lugarDAO,
+                             UsuarioDAO usuarioDAO) {
         this.boletoDAO = boletoDAO;
         this.lugarDAO = lugarDAO;
         this.usuarioDAO = usuarioDAO;
@@ -29,8 +29,11 @@ public class BoletoServiceImpl implements BoletoService {
     public Boleto crearBoleto(Boleto boleto) {
         try {
             System.out.println("Iniciando creación de boleto...");
+
             Lugar lugar = lugarDAO.findById(boleto.getLugar().getId_lugar())
                     .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
+
+            boleto.setLugar(lugar);
 
             if (boleto.getFechaBoleto() == null || boleto.getFechaBoleto().isBefore(LocalDate.now())) {
                 throw new RuntimeException("Fecha de boleto inválida");
@@ -86,6 +89,8 @@ public class BoletoServiceImpl implements BoletoService {
         Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
                 .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
+        boleto.setLugar(lugar);
+
         if (lugar.isControlCupos()) {
             if (boleto.getCantidadAdultos() > lugar.getStockAdulto() ||
                     boleto.getCantidadNinos() > lugar.getStockNino()) {
@@ -119,6 +124,8 @@ public class BoletoServiceImpl implements BoletoService {
         Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
                 .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
+        boleto.setLugar(lugar);
+
         if (boleto.getEstadoPago() == EstadoPago.PAGADO && lugar.isControlCupos()) {
             lugar.setStockAdulto(lugar.getStockAdulto() + boleto.getCantidadAdultos());
             lugar.setStockNino(lugar.getStockNino() + boleto.getCantidadNinos());
@@ -128,7 +135,7 @@ public class BoletoServiceImpl implements BoletoService {
         boleto.setEstadoPago(EstadoPago.CANCELADO);
         return boletoDAO.save(boleto);
     }
-    
+
     @Override
     public Boleto validarBoleto(Long idBoleto) {
         Boleto boleto = boletoDAO.findById(idBoleto)

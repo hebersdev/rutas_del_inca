@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/resenas")
+@RequestMapping("/api/resenas")
 @CrossOrigin(origins = "http://localhost:4200")
 public class ResenaController {
 

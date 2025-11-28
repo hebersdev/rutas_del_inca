@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Resena } from '../../models/resena';
 import { AuthService } from '../../features/auth/auth.service';
+import { environment } from '../../../environments/environment';
+import { Resena } from '../../models/resena';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ResenaService {
-  private apiUrl = 'http://localhost:8080/resenas';
+  private apiResenasUrl = `${environment.apiUrl}/api/resenas`;
 
   constructor(
     private http: HttpClient,
@@ -24,24 +25,24 @@ export class ResenaService {
   }
 
   crearResena(resenaData: any): Observable<Resena> {
-    return this.http.post<Resena>(this.apiUrl, resenaData, {
+    return this.http.post<Resena>(this.apiResenasUrl, resenaData, {
       headers: this.getHeaders()
     });
   }
 
   obtenerResenasPorLugar(idLugar: number): Observable<Resena[]> {
-    const url = `${this.apiUrl}/lugar/${idLugar}`;
+    const url = `${this.apiResenasUrl}/lugar/${idLugar}`;
     return this.http.get<Resena[]>(url);
   }
 
   obtenerMisResenas(): Observable<Resena[]> {
-    return this.http.get<Resena[]>(`${this.apiUrl}/mis-resenas`, {
+    return this.http.get<Resena[]>(`${this.apiResenasUrl}/mis-resenas`, {
       headers: this.getHeaders()
     });
   }
 
   obtenerResumenCalificaciones(idLugar: number): Observable<any> {
-    const url = `${this.apiUrl}/lugar/${idLugar}/resumen`;
+    const url = `${this.apiResenasUrl}/lugar/${idLugar}/resumen`;
     return this.http.get<any>(url);
   }
 }

@@ -6,16 +6,16 @@ import { Observable, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/auth';
+  private apiAuthUrl = 'http://localhost:8080/auth';
 
   constructor(private http: HttpClient) {}
 
   registrarUsuario(usuario: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/registrar`, usuario);
+    return this.http.post(`${this.apiAuthUrl}/registrar`, usuario);
   }
 
   verificarEmail(email: string, codigo: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/verificar-email`, { email, codigo }).pipe(
+    return this.http.post(`${this.apiAuthUrl}/verificar-email`, { email, codigo }).pipe(
       tap((res: any) => {
         if (res.token) {
           this.guardarToken(res.token);
@@ -26,7 +26,7 @@ export class AuthService {
   }
 
   login(credenciales: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, credenciales).pipe(
+    return this.http.post(`${this.apiAuthUrl}/login`, credenciales).pipe(
       tap((res: any) => {
         if (res.token) {
           this.guardarToken(res.token);
@@ -37,7 +37,7 @@ export class AuthService {
   }
 
   reenviarCodigo(email: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/reenviar-codigo`, { email });
+    return this.http.post(`${this.apiAuthUrl}/reenviar-codigo`, { email });
   }
 
   solicitarCodigo(email: string): Observable<any> {
