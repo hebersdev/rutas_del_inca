@@ -1,60 +1,78 @@
 package rutasDelInca.lugares.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
-import jakarta.mail.MessagingException;
-import jakarta.mail.internet.MimeMessage;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 
 @Service
 public class EmailService {
 
     private static final Logger logger = LoggerFactory.getLogger(EmailService.class);
 
-    @Autowired
-    private JavaMailSender mailSender;
+    @Value("${resend.api.key}")
+    private String resendApiKey;
 
     @Value("${app.email.from:heberthsed@gmail.com}")
     private String fromEmail;
 
+    private final RestTemplate restTemplate = new RestTemplate();
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
     public void enviarCodigoPasswordless(String email, String codigo) {
-        logger.info("Iniciando envio de email a: {}", email);
+        logger.info("Enviando email con Resend a: {}", email);
         
         try {
-            enviarEmailHtml(email, codigo);
-            logger.info("Email HTML enviado exitosamente a: {}", email);
+            String logoUrl = "https://i.postimg.cc/FH58RydS/logo-Rutas-Del-Inca.png";
+            String htmlContent = crearTemplateEmail(codigo, logoUrl);
             
-        } catch (MessagingException e) {
-            logger.warn("Error en email HTML, intentando email simple: {}", e.getMessage());
+            enviarEmailResend(email, "Tu codigo de acceso - Rutas del Inca", htmlContent);
+            logger.info("Email enviado exitosamente a: {}", email);
             
-            try {
-                enviarEmailSimple(email, codigo);
-                logger.info("Email simple enviado exitosamente a: {}", email);
-            } catch (Exception ex) {
-                logger.error("Error critico enviando email: {}", ex.getMessage());
-                throw new RuntimeException("No se pudo enviar el email: " + ex.getMessage());
-            }
+        } catch (Exception e) {
+            logger.error("Error enviando email: {}", e.getMessage(), e);
+            throw new RuntimeException("No se pudo enviar el email: " + e.getMessage());
         }
     }
 
-    private void enviarEmailHtml(String email, String codigo) throws MessagingException {
-        MimeMessage mensaje = mailSender.createMimeMessage();
-        MimeMessageHelper helper = new MimeMessageHelper(mensaje, true, "UTF-8");
-
-        helper.setFrom(fromEmail);
-        helper.setTo(email);
-        helper.setSubject("Tu codigo de acceso - Rutas del Inca");
-
-        String logoUrl = "https://i.postimg.cc/FH58RydS/logo-Rutas-Del-Inca.png";
-        String htmlContent = crearTemplateEmail(codigo, logoUrl);
-        helper.setText(htmlContent, true);
-
-        mailSender.send(mensaje);
+    private void enviarEmailResend(String to, String subject, String html) {
+        try {
+            String url = "https://api.resend.com/emails";
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setBearerAuth(resendApiKey);
+            
+            ObjectNode emailData = objectMapper.createObjectNode();
+            emailData.put("from", fromEmail);
+            
+            ArrayNode toArray = objectMapper.createArrayNode();
+            toArray.add(to);
+            emailData.set("to", toArray);
+            
+            emailData.put("subject", subject);
+            emailData.put("html", html);
+            
+            HttpEntity<String> request = new HttpEntity<>(emailData.toString(), headers);
+            
+            ResponseEntity<String> response = restTemplate.postForEntity(url, request, String.class);
+            
+            if (!response.getStatusCode().is2xxSuccessful()) {
+                throw new RuntimeException("Resend API error: " + response.getStatusCode());
+            }
+            
+        } catch (Exception e) {
+            logger.error("Error en Resend API: {}", e.getMessage());
+            throw new RuntimeException("Error enviando email via Resend: " + e.getMessage(), e);
+        }
     }
 
     private String crearTemplateEmail(String codigo, String logoUrl) {
@@ -145,25 +163,5 @@ public class EmailService {
                 </body>
                 </html>
                 """.formatted(logoUrl, codigo, logoUrl);
-    }
-
-    private void enviarEmailSimple(String email, String codigo) {
-        SimpleMailMessage mensaje = new SimpleMailMessage();
-        mensaje.setFrom(fromEmail);
-        mensaje.setTo(email);
-        mensaje.setSubject("Tu codigo de acceso - Rutas del Inca");
-        mensaje.setText("""
-                Hola,
-
-                Tu codigo de acceso es: %s
-
-                Este codigo expira en 10 minutos.
-
-                Si no solicitaste este codigo, ignora este mensaje.
-
-                Saludos,
-                Equipo Rutas del Inca
-                """.formatted(codigo));
-        mailSender.send(mensaje);
     }
 }
