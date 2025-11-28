@@ -44,27 +44,21 @@ public class UsuarioRestAuthController {
 
     @PostMapping("/registrar")
 public ResponseEntity<?> registrar(@RequestBody Map<String, String> request) {
-    logger.info("Intento de registro para email ", request.get("email"));
+    logger.info("Intento de registro para email: {}", request.get("email"));
     try {
         String email = request.get("email");
         String password = request.get("password");
         String nombre = request.get("nombre");
 
         if (email == null || password == null || nombre == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Email, contraseña y nombre son requeridos"));
+            return ResponseEntity.badRequest().body(Map.of("error", "Email, contrasena y nombre son requeridos"));
         }
 
         if (usuarioService.existeEmail(email)) {
             return ResponseEntity.badRequest().body(Map.of("error", "El email ya esta registrado"));
         }
 
-        Usuario usuario = new Usuario();
-        usuario.setEmail(email);
-        usuario.setPassword(password);
-        usuario.setNombre(nombre);
-        usuario.setEmailVerificado(true);
-        
-        Usuario usuarioGuardado = usuarioService.guardarUsuario(usuario);
+        Usuario usuarioGuardado = passwordlessService.registrarDirectamente(email, password, nombre);
 
         Authentication authentication = new UsernamePasswordAuthenticationToken(
             usuarioGuardado.getUsername(),
@@ -81,9 +75,9 @@ public ResponseEntity<?> registrar(@RequestBody Map<String, String> request) {
         response.put("email", usuarioGuardado.getUsername());
         response.put("nombre", usuarioGuardado.getNombre());
         response.put("roles", usuarioGuardado.getAuthorities());
-        response.put("mensaje", "¡Registro exitoso!");
+        response.put("mensaje", "Registro exitoso");
 
-        logger.info("Usuario registrado exitosamente:", email);
+        logger.info("Usuario registrado exitosamente: {}", email);
         return ResponseEntity.ok(response);
 
     } catch (Exception e) {
