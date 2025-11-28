@@ -2,13 +2,13 @@ package rutasDelInca.lugares.dao;
 
 import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.RoleName;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
+import java.util.List;
 import java.util.Optional;
 
-@Repository
-public interface RoleDAO extends JpaRepository<UserRole, Long> {
+public interface RoleDAO {
     Optional<UserRole> findByName(RoleName name);
     boolean existsByName(RoleName name);
+    List<UserRole> findAll();
+    UserRole save(UserRole role);
+    void deleteById(Long id);
 }

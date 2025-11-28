@@ -36,8 +36,7 @@ public class RoleService {
     public UserRole crearRolSiNoExiste(RoleName roleName) {
         return roleDAO.findByName(roleName)
                 .orElseGet(() -> {
-                    UserRole nuevoRol = new UserRole();
-                    nuevoRol.setName(roleName);
+                    UserRole nuevoRol = new UserRole(roleName);
                     return roleDAO.save(nuevoRol);
                 });
     }
