@@ -32,46 +32,6 @@ public class UsuarioRestAuthController {
                                      AuthenticationManager authenticationManager,
                                      JwtUtil jwtUtil,
                                      PasswordlessService passwordlessService) {
-        this.usuarioService = usuarioService;
-        this.authenticationManager = authenticationManager;
-        this.jwtUtil = jwtUtil;
-        this.passwordlessService = passwordlessService;
-    }
-
-    @PostMapping("/registrar")
-    public ResponseEntity<?> registrarUsuario(@RequestBody Map<String, String> request) {
-        try {
-            String email = request.get("email");
-            String password = request.get("password");
-            String nombre = request.get("nombre");
-
-            if (email == null || password == null || nombre == null) {
-                return ResponseEntity.badRequest().body(Map.of("error", "Email, contraseña y nombre son requeridos"));
-            }
-
-            if (usuarioService.existeEmail(email)) {
-                return ResponseEntity.badRequest().body(Map.of("error", "El email ya está registrado"));
-            }
-
-            passwordlessService.guardarUsuarioTemporal(email, password, nombre);
-            passwordlessService.generarYEnviarCodigoVerificacion(email);
-
-            return ResponseEntity.ok(Map.of(
-                    "mensaje", "Código de verificación enviado a tu email",
-                    "email", email,
-                    "requiereVerificacion", true
-            ));
-
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error al registrar usuario: " + e.getMessage()));
-        }
-    }
-
-    @PostMapping("/verificar-email")
-    public ResponseEntity<?> verificarEmail(@RequestBody Map<String, String> request) {
-        try {
-            String email = request.get("email");
             String codigo = request.get("codigo");
 
             if (email == null || codigo == null) {
