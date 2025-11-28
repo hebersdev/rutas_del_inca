@@ -32,4 +32,13 @@ public class RoleService {
     public List<UserRole> listarRoles() {
         return roleDAO.findAll();
     }
+
+    public UserRole crearRolSiNoExiste(RoleName roleName) {
+        return roleDAO.findByName(roleName)
+                .orElseGet(() -> {
+                    UserRole nuevoRol = new UserRole();
+                    nuevoRol.setName(roleName);
+                    return roleDAO.save(nuevoRol);
+                });
+    }
 }

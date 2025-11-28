@@ -61,10 +61,7 @@ public class CustomOidcUserService extends OidcUserService {
         usuario.setPassword(UUID.randomUUID().toString() + "-OAUTH2");
         usuario.setEmailVerificado(true);
 
-        UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
-                .orElseGet(() -> {
-                    return roleService.crearRolSiNoExiste(RoleName.ROLE_USUARIO);
-                });
+        UserRole rolUsuario = roleService.crearRolSiNoExiste(RoleName.ROLE_USUARIO);
 
         usuario.setRoles(Set.of(rolUsuario));
 
