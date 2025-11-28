@@ -34,7 +34,7 @@ public class PasswordlessService {
         usuario.setEmail(email);
         usuario.setPassword(password);
         usuario.setNombre(nombre);
-        usuario.setEmailVerificado(true);
+        usuario.setEmailVerificado(false);
 
         UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
                 .orElseThrow(() -> new RuntimeException("Rol ROLE_USUARIO no encontrado"));
@@ -57,15 +57,22 @@ public class PasswordlessService {
         codigoTemporal.setIntentos(0);
         
         codigoTemporalDAO.save(codigoTemporal);
-        
-        try {
-            emailService.enviarCodigoPasswordless(email, codigo);
-        } catch (Exception e) {
-            System.out.println("Email no enviado pero registro continuara: " + e.getMessage());
-        }
+        emailService.enviarCodigoPasswordless(email, codigo);
     }
 
     public Usuario verificarCodigoYGuardarUsuario(String email, String codigoIngresado) {
+        CodigoTemporal codigoTemporal = codigoTemporalDAO
+                .findByEmailAndCodigo(email, codigoIngresado)
+                .orElseThrow(() -> new RuntimeException("Codigo invalido o expirado"));
+
+        if (codigoTemporal.getExpiracion().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("Codigo expirado");
+        }
+
+        if (codigoTemporal.isUsado()) {
+            throw new RuntimeException("Codigo ya utilizado");
+        }
+
         Usuario usuarioTemporal = usuariosTemporales.get(email);
         if (usuarioTemporal == null) {
             throw new RuntimeException("Registro no encontrado");
@@ -75,46 +82,14 @@ public class PasswordlessService {
         Usuario usuarioGuardado = usuarioService.guardarUsuario(usuarioTemporal);
 
         usuariosTemporales.remove(email);
-
-        try {
-            CodigoTemporal codigoTemporal = codigoTemporalDAO
-                    .findByEmailAndCodigo(email, codigoIngresado)
-                    .orElse(null);
-            
-            if (codigoTemporal != null) {
-                codigoTemporal.setUsado(true);
-                codigoTemporalDAO.save(codigoTemporal);
-            }
-        } catch (Exception e) {
-            System.out.println("Error marcando codigo como usado: " + e.getMessage());
-        }
+        codigoTemporal.setUsado(true);
+        codigoTemporalDAO.save(codigoTemporal);
 
         return usuarioGuardado;
     }
 
     public void reenviarCodigoVerificacion(String email) {
-        try {
-            codigoTemporalDAO.deleteByEmail(email);
-            generarYEnviarCodigoVerificacion(email);
-        } catch (Exception e) {
-            System.out.println("Error reenviando codigo: " + e.getMessage());
-        }
-    }
-
-    public Usuario registrarDirectamente(String email, String password, String nombre) {
-        Usuario usuario = new Usuario();
-        usuario.setEmail(email);
-        usuario.setPassword(password);
-        usuario.setNombre(nombre);
-        usuario.setEmailVerificado(true);
-
-        UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
-                .orElseThrow(() -> new RuntimeException("Rol ROLE_USUARIO no encontrado"));
-        
-        Set<UserRole> roles = new HashSet<>();
-        roles.add(rolUsuario);
-        usuario.setRoles(roles);
-
-        return usuarioService.guardarUsuario(usuario);
+        codigoTemporalDAO.deleteByEmail(email);
+        generarYEnviarCodigoVerificacion(email);
     }
 }
