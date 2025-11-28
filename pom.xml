@@ -5,13 +5,13 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.5</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<version>3.4.0</version>
+		<relativePath/>
 	</parent>
-	<groupId>edunova</groupId>
-	<artifactId>cursos</artifactId>
+	<groupId>com.rutasdelinca</groupId>
+	<artifactId>rutas-del-inca</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>cursos</name>
+	<name>rutas-del-inca</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
