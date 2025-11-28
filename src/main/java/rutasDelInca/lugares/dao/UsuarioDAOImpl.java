@@ -17,7 +17,6 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.*;
 
-
 @Repository
 public class UsuarioDAOImpl implements UsuarioDAO {
 
@@ -30,7 +29,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
     public Optional<Usuario> findById(Long id) {
-        String sql = "SELECT * FROM usuarios WHERE id = ?";
+        String sql = "SELECT * FROM usuarios WHERE id_usuario = ?";
         try {
             Usuario usuario = jdbcTemplate.queryForObject(sql, new UsuarioRowMapper(), id);
             cargarRoles(usuario);
@@ -76,7 +75,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         
         jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
+            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_usuario"}); // ✅ CORREGIDO
             ps.setString(1, usuario.getNombre());
             ps.setString(2, usuario.getEmail());
             ps.setString(3, usuario.getPassword());
@@ -89,8 +88,8 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         
         usuario.setIdUsuario(keyHolder.getKey().longValue());
         
-        // Guardar roles si existen
-        if (!usuario.getRoles().isEmpty()) {
+        // Guardar roles
+        if (usuario.getRoles() != null && !usuario.getRoles().isEmpty()) {
             List<Long> roleIds = usuario.getRoles().stream()
                     .map(UserRole::getId)
                     .toList();
@@ -103,7 +102,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
     private Usuario update(Usuario usuario) {
         String sql = "UPDATE usuarios SET nombre = ?, email = ?, password = ?, " +
                      "email_verificado = ?, codigo_verificacion = ?, expiracion_codigo = ? " +
-                     "WHERE id = ?";
+                     "WHERE id_usuario = ?";
         
         jdbcTemplate.update(sql,
                 usuario.getNombre(),
@@ -114,9 +113,8 @@ public class UsuarioDAOImpl implements UsuarioDAO {
                 usuario.getExpiracionCodigo() != null ? Timestamp.valueOf(usuario.getExpiracionCodigo()) : null,
                 usuario.getIdUsuario());
         
-        // Actualizar roles
         deleteRolesForUser(usuario.getIdUsuario());
-        if (!usuario.getRoles().isEmpty()) {
+        if (usuario.getRoles() != null && !usuario.getRoles().isEmpty()) {
             List<Long> roleIds = usuario.getRoles().stream()
                     .map(UserRole::getId)
                     .toList();
@@ -129,7 +127,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
     @Override
     public void deleteById(Long id) {
         deleteRolesForUser(id);
-        String sql = "DELETE FROM usuarios WHERE id = ?";
+        String sql = "DELETE FROM usuarios WHERE id_usuario = ?";
         jdbcTemplate.update(sql, id);
     }
 
@@ -163,12 +161,11 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         usuario.setRoles(new HashSet<>(roles));
     }
 
-    // RowMapper para Usuario
     private static class UsuarioRowMapper implements RowMapper<Usuario> {
         @Override
         public Usuario mapRow(ResultSet rs, int rowNum) throws SQLException {
             Usuario usuario = new Usuario();
-            usuario.setIdUsuario(rs.getLong("id"));
+            usuario.setIdUsuario(rs.getLong("id_usuario"));
             usuario.setNombre(rs.getString("nombre"));
             usuario.setEmail(rs.getString("email"));
             usuario.setPassword(rs.getString("password"));
@@ -183,7 +180,6 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         }
     }
 
-    // RowMapper para UserRole
     private static class RoleRowMapper implements RowMapper<UserRole> {
         @Override
         public UserRole mapRow(ResultSet rs, int rowNum) throws SQLException {

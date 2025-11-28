@@ -30,20 +30,17 @@ public class RoleDAOImpl implements RoleDAO {
     public Optional<UserRole> findByName(RoleName name) {
         String sql = "SELECT * FROM roles WHERE name = ?";
         try {
-            return Optional.of(jdbcTemplate.queryForObject(sql, new RoleRowMapper(), name.name()));
+            UserRole role = jdbcTemplate.queryForObject(sql, new RoleRowMapper(), name.name());
+            return Optional.of(role);
         } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
         }
     }
 
     @Override
-    public Optional<UserRole> findById(Long id) {
-        String sql = "SELECT * FROM roles WHERE id = ?";
-        try {
-            return Optional.of(jdbcTemplate.queryForObject(sql, new RoleRowMapper(), id));
-        } catch (EmptyResultDataAccessException e) {
-            return Optional.empty();
-        }
+    public List<UserRole> findAll() {
+        String sql = "SELECT * FROM roles";
+        return jdbcTemplate.query(sql, new RoleRowMapper());
     }
 
     @Override
@@ -56,9 +53,14 @@ public class RoleDAOImpl implements RoleDAO {
     }
 
     @Override
-    public List<UserRole> findAll() {
-        String sql = "SELECT * FROM roles ORDER BY id";
-        return jdbcTemplate.query(sql, new RoleRowMapper());
+    public Optional<UserRole> findById(Long id) {
+        String sql = "SELECT * FROM roles WHERE id = ?";
+        try {
+            UserRole role = jdbcTemplate.queryForObject(sql, new RoleRowMapper(), id);
+            return Optional.of(role);
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        }
     }
 
     private UserRole insert(UserRole role) {

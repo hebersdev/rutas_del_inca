@@ -7,7 +7,6 @@ import rutasDelInca.lugares.validation.ValidacionActualizacion;
 import rutasDelInca.lugares.validation.ValidacionCreacion;
 import rutasDelInca.lugares.service.RoleService;
 import rutasDelInca.lugares.service.UsuarioService;
-// import jakarta.persistence.EntityNotFoundException; // Removed
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -9,12 +9,7 @@ import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.Usuario;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Optional;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class PasswordlessService {
@@ -43,20 +38,25 @@ public class PasswordlessService {
 
         UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
                 .orElseThrow(() -> new RuntimeException("Rol ROLE_USUARIO no encontrado"));
-        usuario.setRoles(Set.of(rolUsuario));
+        
+        Set<UserRole> roles = new HashSet<>();
+        roles.add(rolUsuario);
+        usuario.setRoles(roles);
 
         usuariosTemporales.put(email, usuario);
     }
 
     public void generarYEnviarCodigoVerificacion(String email) {
         String codigo = String.format("%04d", random.nextInt(10000));
-        CodigoTemporal codigoTemporal = new CodigoTemporal(
-                email,
-                codigo,
-                LocalDateTime.now().plusMinutes(10)
-        );
+        
+        CodigoTemporal codigoTemporal = new CodigoTemporal();
+        codigoTemporal.setEmail(email);
+        codigoTemporal.setCodigo(codigo);
+        codigoTemporal.setExpiracion(LocalDateTime.now().plusMinutes(10));
+        codigoTemporal.setUsado(false);
+        codigoTemporal.setIntentos(0);
+        
         codigoTemporalDAO.save(codigoTemporal);
-
         emailService.enviarCodigoPasswordless(email, codigo);
     }
 
@@ -71,10 +71,6 @@ public class PasswordlessService {
 
         if (codigoTemporal.isUsado()) {
             throw new RuntimeException("Código ya utilizado");
-        }
-
-        if (codigoTemporal.getIntentos() >= 3) {
-            throw new RuntimeException("Demasiados intentos fallidos");
         }
 
         Usuario usuarioTemporal = usuariosTemporales.get(email);
@@ -92,30 +88,9 @@ public class PasswordlessService {
         return usuarioGuardado;
     }
 
-    public Usuario verificarCodigo(String email, String codigo) {
-        CodigoTemporal codigoTemporal = codigoTemporalDAO
-                .findByEmailAndCodigo(email, codigo)
-                .orElseThrow(() -> new RuntimeException("Código inválido o expirado"));
-
-        if (codigoTemporal.getExpiracion().isBefore(LocalDateTime.now())) {
-            throw new RuntimeException("Código expirado");
-        }
-
-        if (codigoTemporal.isUsado()) {
-            throw new RuntimeException("Código ya utilizado");
-        }
-
-        if (codigoTemporal.getIntentos() >= 3) {
-            throw new RuntimeException("Demasiados intentos fallidos");
-        }
-
-        Usuario usuario = usuarioService.buscarPorEmail(email);
-        usuario.setEmailVerificado(true);
-        Usuario usuarioActualizado = usuarioService.guardarUsuario(usuario);
-
-        codigoTemporal.setUsado(true);
-        codigoTemporalDAO.save(codigoTemporal);
-
-        return usuarioActualizado;
+    public void reenviarCodigoVerificacion(String email) {
+        codigoTemporalDAO.deleteByEmail(email);
+        
+        generarYEnviarCodigoVerificacion(email);
     }
 }

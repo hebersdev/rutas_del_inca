@@ -37,7 +37,7 @@ public class CodigoTemporalDAOImpl implements CodigoTemporalDAO {
 
     @Override
     public Optional<CodigoTemporal> findByEmail(String email) {
-        String sql = "SELECT * FROM codigos_temporales WHERE email = ? ORDER BY expiracion DESC LIMIT 1";
+        String sql = "SELECT * FROM codigos_temporales WHERE email = ? ORDER BY fecha_expiracion DESC LIMIT 1"; // ✅ CORREGIDO
         try {
             return Optional.of(jdbcTemplate.queryForObject(sql, new CodigoTemporalRowMapper(), email));
         } catch (EmptyResultDataAccessException e) {
@@ -61,35 +61,33 @@ public class CodigoTemporalDAOImpl implements CodigoTemporalDAO {
     }
 
     private CodigoTemporal insert(CodigoTemporal codigoTemporal) {
-        String sql = "INSERT INTO codigos_temporales (email, codigo, expiracion, usado, intentos) VALUES (?, ?, ?, ?, ?)";
-        
+        String sql = "INSERT INTO codigos_temporales (email, codigo, fecha_expiracion, usado) VALUES (?, ?, ?, ?)"; // ✅ CORREGIDO
+
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        
+
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
             ps.setString(1, codigoTemporal.getEmail());
             ps.setString(2, codigoTemporal.getCodigo());
             ps.setTimestamp(3, Timestamp.valueOf(codigoTemporal.getExpiracion()));
             ps.setBoolean(4, codigoTemporal.isUsado());
-            ps.setInt(5, codigoTemporal.getIntentos());
             return ps;
         }, keyHolder);
-        
+
         codigoTemporal.setId(keyHolder.getKey().longValue());
         return codigoTemporal;
     }
 
     private CodigoTemporal update(CodigoTemporal codigoTemporal) {
-        String sql = "UPDATE codigos_temporales SET email = ?, codigo = ?, expiracion = ?, usado = ?, intentos = ? WHERE id = ?";
-        
+        String sql = "UPDATE codigos_temporales SET email = ?, codigo = ?, fecha_expiracion = ?, usado = ? WHERE id = ?"; // ✅ CORREGIDO
+
         jdbcTemplate.update(sql,
                 codigoTemporal.getEmail(),
                 codigoTemporal.getCodigo(),
                 Timestamp.valueOf(codigoTemporal.getExpiracion()),
                 codigoTemporal.isUsado(),
-                codigoTemporal.getIntentos(),
                 codigoTemporal.getId());
-        
+
         return codigoTemporal;
     }
 
@@ -100,15 +98,15 @@ public class CodigoTemporalDAOImpl implements CodigoTemporalDAO {
             codigoTemporal.setId(rs.getLong("id"));
             codigoTemporal.setEmail(rs.getString("email"));
             codigoTemporal.setCodigo(rs.getString("codigo"));
-            
-            Timestamp expiracion = rs.getTimestamp("expiracion");
-            if (expiracion != null) {
-                codigoTemporal.setExpiracion(expiracion.toLocalDateTime());
+
+            Timestamp fechaExpiracion = rs.getTimestamp("fecha_expiracion");
+            if (fechaExpiracion != null) {
+                codigoTemporal.setExpiracion(fechaExpiracion.toLocalDateTime());
             }
-            
+
             codigoTemporal.setUsado(rs.getBoolean("usado"));
-            codigoTemporal.setIntentos(rs.getInt("intentos"));
-            
+            codigoTemporal.setIntentos(0);
+
             return codigoTemporal;
         }
     }
