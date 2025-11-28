@@ -44,25 +44,25 @@ public class UsuarioRestAuthController {
 
     @PostMapping("/registrar")
     public ResponseEntity<?> registrar(@RequestBody Map<String, String> request) {
-        logger.info("Intento de registro para email: {}", request.get("email"));
+        logger.info("Intento de registro para email", request.get("email"));
         try {
             String email = request.get("email");
             String password = request.get("password");
             String nombre = request.get("nombre");
 
             if (email == null || password == null || nombre == null) {
-                return ResponseEntity.badRequest().body(Map.of("error", "Email, contraseña y nombre son requeridos"));
+                return ResponseEntity.badRequest().body(Map.of("error", "Email, contrasena y nombre son requeridos"));
             }
 
             if (usuarioService.existeEmail(email)) {
-                return ResponseEntity.badRequest().body(Map.of("error", "El email ya está registrado"));
+                return ResponseEntity.badRequest().body(Map.of("error", "El email ya esta registrado"));
             }
 
             passwordlessService.guardarUsuarioTemporal(email, password, nombre);
             passwordlessService.generarYEnviarCodigoVerificacion(email);
 
-            logger.info("Código de verificación enviado a: {}", email);
-            return ResponseEntity.ok(Map.of("mensaje", "Código de verificación enviado"));
+            logger.info("Codigo de verificacion enviado a: {}", email);
+            return ResponseEntity.ok(Map.of("mensaje", "Codigo de verificacion enviado"));
 
         } catch (Exception e) {
             logger.error("Error en registro: ", e);
@@ -98,7 +98,7 @@ public class UsuarioRestAuthController {
             response.put("email", usuario.getUsername());
             response.put("nombre", usuario.getNombre());
             response.put("roles", usuario.getAuthorities());
-            response.put("mensaje", "¡Email verificado correctamente!");
+            response.put("mensaje", "Email verificado correctamente");
 
             return ResponseEntity.ok(response);
 
@@ -118,7 +118,7 @@ public class UsuarioRestAuthController {
             String password = request.get("password");
 
             if (email == null || password == null) {
-                return ResponseEntity.badRequest().body(Map.of("error", "Email y contraseña son requeridos"));
+                return ResponseEntity.badRequest().body(Map.of("error", "Email y contrasena son requeridos"));
             }
 
             Usuario usuario = usuarioService.buscarPorEmail(email);
@@ -141,13 +141,13 @@ public class UsuarioRestAuthController {
             response.put("email", usuario.getUsername());
             response.put("nombre", usuario.getNombre());
             response.put("roles", usuario.getAuthorities());
-            response.put("mensaje", "¡Bienvenido!");
+            response.put("mensaje", "Bienvenido");
 
             return ResponseEntity.ok(response);
 
         } catch (BadCredentialsException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "Credenciales inválidas"));
+                    .body(Map.of("error", "Credenciales invalidas"));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Error en el servidor: " + e.getMessage()));
@@ -166,13 +166,13 @@ public class UsuarioRestAuthController {
             passwordlessService.generarYEnviarCodigoVerificacion(email);
 
             return ResponseEntity.ok(Map.of(
-                    "mensaje", "Código de verificación reenviado",
+                    "mensaje", "Codigo de verificación reenviado",
                     "email", email
             ));
 
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error al reenviar código: " + e.getMessage()));
+                    .body(Map.of("error", "Error al reenviar codigo: " + e.getMessage()));
         }
     }
 
