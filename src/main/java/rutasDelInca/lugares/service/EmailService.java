@@ -8,9 +8,13 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class EmailService {
+
+    private static final Logger logger = LoggerFactory.getLogger(EmailService.class);
 
     @Autowired
     private JavaMailSender mailSender;
@@ -19,10 +23,22 @@ public class EmailService {
     private String fromEmail;
 
     public void enviarCodigoPasswordless(String email, String codigo) {
+        logger.info("Iniciando envio de email a: {}", email);
+        
         try {
             enviarEmailHtml(email, codigo);
+            logger.info("Email HTML enviado exitosamente a: {}", email);
+            
         } catch (MessagingException e) {
-            enviarEmailSimple(email, codigo);
+            logger.warn("Error en email HTML, intentando email simple: {}", e.getMessage());
+            
+            try {
+                enviarEmailSimple(email, codigo);
+                logger.info("Email simple enviado exitosamente a: {}", email);
+            } catch (Exception ex) {
+                logger.error("Error critico enviando email: {}", ex.getMessage());
+                throw new RuntimeException("No se pudo enviar el email: " + ex.getMessage());
+            }
         }
     }
 
@@ -32,10 +48,11 @@ public class EmailService {
 
         helper.setFrom(fromEmail);
         helper.setTo(email);
-        helper.setSubject("Tu código de acceso - Rutas del Inca");
+        helper.setSubject("Tu codigo de acceso - Rutas del Inca");
 
         String logoUrl = "https://i.postimg.cc/FH58RydS/logo-Rutas-Del-Inca.png";
-        helper.setText(crearTemplateEmail(codigo, logoUrl), true);
+        String htmlContent = crearTemplateEmail(codigo, logoUrl);
+        helper.setText(htmlContent, true);
 
         mailSender.send(mensaje);
     }
@@ -47,7 +64,7 @@ public class EmailService {
                 <head>
                     <meta charset='UTF-8'>
                     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-                    <title>Código de Verificación - Rutas del Inca</title>
+                    <title>Codigo de Verificacion - Rutas del Inca</title>
                     <style>
                         body {
                             margin: 0;
@@ -113,14 +130,15 @@ public class EmailService {
                 <body>
                     <div class='email-container'>
                         <img src='%s' alt='Logo Rutas del Inca' class='logo'/>
-                        <h1>Tu código de verificación de Rutas del Inca</h1>
-                        <p>No compartas tu código con nadie; el equipo de Rutas del Inca nunca te lo pedirá.</p>
+                        <h1>Tu codigo de verificacion de Rutas del Inca</h1>
+                        <p>No compartas tu codigo con nadie; el equipo de Rutas del Inca nunca te lo pedira.</p>
                         <span class='code'>%s</span>
+                        <p>Este codigo expira en 10 minutos.</p>
                         <hr>
                         <div class='footer'>
                             <img src='%s' alt='Logo Rutas del Inca' class='logo-footer'/>
                             Rutas del Inca<br>
-                            Av. José Pardo, Miraflores, Lima, Perú<br>
+                            Av. Jose Pardo, Miraflores, Lima, Peru<br>
                             © 2025 Rutas del Inca - Todos los derechos reservados
                         </div>
                     </div>
@@ -133,15 +151,15 @@ public class EmailService {
         SimpleMailMessage mensaje = new SimpleMailMessage();
         mensaje.setFrom(fromEmail);
         mensaje.setTo(email);
-        mensaje.setSubject("Tu código de acceso - Rutas del Inca");
+        mensaje.setSubject("Tu codigo de acceso - Rutas del Inca");
         mensaje.setText("""
                 Hola,
 
-                Tu código de acceso es: %s
+                Tu codigo de acceso es: %s
 
-                Este código expira en 10 minutos.
+                Este codigo expira en 10 minutos.
 
-                Si no solicitaste este código, ignora este mensaje.
+                Si no solicitaste este codigo, ignora este mensaje.
 
                 Saludos,
                 Equipo Rutas del Inca

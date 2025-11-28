@@ -10,9 +10,13 @@ import rutasDelInca.lugares.model.Usuario;
 
 import java.time.LocalDateTime;
 import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class PasswordlessService {
+
+    private static final Logger logger = LoggerFactory.getLogger(PasswordlessService.class);
 
     @Autowired
     private CodigoTemporalDAO codigoTemporalDAO;
@@ -30,6 +34,8 @@ public class PasswordlessService {
     private final Map<String, Usuario> usuariosTemporales = new HashMap<>();
 
     public void guardarUsuarioTemporal(String email, String password, String nombre) {
+        logger.info("Guardando usuario temporal para: {}", email);
+        
         Usuario usuario = new Usuario();
         usuario.setEmail(email);
         usuario.setPassword(password);
@@ -44,10 +50,14 @@ public class PasswordlessService {
         usuario.setRoles(roles);
 
         usuariosTemporales.put(email, usuario);
+        logger.info("Usuario temporal guardado: {}", email);
     }
 
     public void generarYEnviarCodigoVerificacion(String email) {
+        logger.info("Generando codigo para: {}", email);
+        
         String codigo = String.format("%04d", random.nextInt(10000));
+        logger.info("Codigo generado: {} para: {}", codigo, email);
         
         CodigoTemporal codigoTemporal = new CodigoTemporal();
         codigoTemporal.setEmail(email);
@@ -57,24 +67,35 @@ public class PasswordlessService {
         codigoTemporal.setIntentos(0);
         
         codigoTemporalDAO.save(codigoTemporal);
+        logger.info("Codigo guardado en BD para: {}", email);
+        
         emailService.enviarCodigoPasswordless(email, codigo);
+        logger.info("Solicitud de envio de email completada para: {}", email);
     }
 
     public Usuario verificarCodigoYGuardarUsuario(String email, String codigoIngresado) {
+        logger.info("Verificando codigo para: {}", email);
+        
         CodigoTemporal codigoTemporal = codigoTemporalDAO
                 .findByEmailAndCodigo(email, codigoIngresado)
-                .orElseThrow(() -> new RuntimeException("Codigo invalido o expirado"));
+                .orElseThrow(() -> {
+                    logger.warn("Codigo no encontrado para: {}", email);
+                    return new RuntimeException("Codigo invalido o expirado");
+                });
 
         if (codigoTemporal.getExpiracion().isBefore(LocalDateTime.now())) {
+            logger.warn("Codigo expirado para: {}", email);
             throw new RuntimeException("Codigo expirado");
         }
 
         if (codigoTemporal.isUsado()) {
+            logger.warn("Codigo ya usado para: {}", email);
             throw new RuntimeException("Codigo ya utilizado");
         }
 
         Usuario usuarioTemporal = usuariosTemporales.get(email);
         if (usuarioTemporal == null) {
+            logger.warn("Usuario temporal no encontrado para: {}", email);
             throw new RuntimeException("Registro no encontrado");
         }
 
@@ -85,11 +106,31 @@ public class PasswordlessService {
         codigoTemporal.setUsado(true);
         codigoTemporalDAO.save(codigoTemporal);
 
+        logger.info("Usuario verificado y guardado exitosamente: {}", email);
         return usuarioGuardado;
     }
 
     public void reenviarCodigoVerificacion(String email) {
+        logger.info("Reenviando codigo para: {}", email);
+        
         codigoTemporalDAO.deleteByEmail(email);
         generarYEnviarCodigoVerificacion(email);
+        
+        logger.info("Codigo reenviado para: {}", email);
+    }
+
+    public boolean existeUsuarioTemporal(String email) {
+        return usuariosTemporales.containsKey(email);
+    }
+
+    public void limpiarUsuariosTemporalesExpirados() {
+        LocalDateTime ahora = LocalDateTime.now();
+        usuariosTemporales.entrySet().removeIf(entry -> {
+            boolean expirado = ahora.isAfter(ahora.plusHours(24));
+            if (expirado) {
+                logger.info("Limpiando usuario temporal expirado: {}", entry.getKey());
+            }
+            return expirado;
+        });
     }
 }
