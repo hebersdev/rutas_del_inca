@@ -1,5 +1,6 @@
 export const environment = {
     production: false,
-    apiUrl: 'http://localhost:8080',
+    apiUrl: 'https://rutasdelinca-production.up.railway.app',
     appName: 'Rutas del Inca'
 };
+

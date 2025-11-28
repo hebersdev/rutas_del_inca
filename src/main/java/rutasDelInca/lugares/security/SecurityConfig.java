@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.cors.CorsConfiguration;
 import rutasDelInca.lugares.service.CustomOAuth2UserService;
 import rutasDelInca.lugares.service.CustomOidcUserService;
+import org.springframework.beans.factory.annotation.Value;
 import java.util.List;
 
 @Configuration
@@ -36,13 +37,16 @@ public class SecurityConfig {
     @Autowired
     private OAuth2AuthenticationSuccessHandler oauth2SuccessHandler;
 
+    @Value("${FRONTEND_URL:http://localhost:4200}")
+    private String frontendUrl;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
-                    config.setAllowedOrigins(List.of("http://localhost:4200"));
+                    config.setAllowedOrigins(List.of(frontendUrl, "http://localhost:4200"));
                     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     config.setAllowedHeaders(List.of("*"));
                     config.setAllowCredentials(true);
@@ -53,21 +57,21 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/oauth2/**", "/login/**", "/error").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/lugares/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/lugares/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/lugares/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/lugares/**").hasRole("ADMIN")
-                        .requestMatchers("/resenas/lugar/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/lugares/**", "/api/enums/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/lugares/**").hasRole("ADMIN")
+                        .requestMatchers("/api/resenas/lugar/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2
-                        .loginPage("http://localhost:4200/login")
+                        .loginPage(frontendUrl + "/login")
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(customOAuth2UserService)
                                 .oidcUserService(customOidcUserService)
                         )
                         .successHandler(oauth2SuccessHandler)
-                        .failureUrl("http://localhost:4200/login?error=true")
+                        .failureUrl(frontendUrl + "/login?error=true")
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
