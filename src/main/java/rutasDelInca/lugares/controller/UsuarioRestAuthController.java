@@ -43,74 +43,55 @@ public class UsuarioRestAuthController {
     }
 
     @PostMapping("/registrar")
-    public ResponseEntity<?> registrar(@RequestBody Map<String, String> request) {
-        logger.info("Intento de registro para email: {}", request.get("email"));
-        try {
-            String email = request.get("email");
-            String password = request.get("password");
-            String nombre = request.get("nombre");
+public ResponseEntity<?> registrar(@RequestBody Map<String, String> request) {
+    logger.info("Intento de registro para email ", request.get("email"));
+    try {
+        String email = request.get("email");
+        String password = request.get("password");
+        String nombre = request.get("nombre");
 
-            if (email == null || password == null || nombre == null) {
-                return ResponseEntity.badRequest().body(Map.of("error", "Email, contraseña y nombre son requeridos"));
-            }
-
-            if (usuarioService.existeEmail(email)) {
-                return ResponseEntity.badRequest().body(Map.of("error", "El email ya está registrado"));
-            }
-
-            passwordlessService.guardarUsuarioTemporal(email, password, nombre);
-            passwordlessService.generarYEnviarCodigoVerificacion(email);
-
-            logger.info("Código de verificación enviado a: {}", email);
-            return ResponseEntity.ok(Map.of("mensaje", "Código de verificación enviado"));
-
-        } catch (Exception e) {
-            logger.error("Error en registro: ", e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error en el servidor: " + e.getMessage()));
+        if (email == null || password == null || nombre == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Email, contraseña y nombre son requeridos"));
         }
-    }
 
-    @PostMapping("/verificar-email")
-    public ResponseEntity<?> verificarEmail(@RequestBody Map<String, String> request) {
-        try {
-            String email = request.get("email");
-            String codigo = request.get("codigo");
-
-            if (email == null || codigo == null) {
-                return ResponseEntity.badRequest().body(Map.of("error", "Email y código son requeridos"));
-            }
-
-            Usuario usuario = passwordlessService.verificarCodigoYGuardarUsuario(email, codigo);
-
-            Authentication authentication = new UsernamePasswordAuthenticationToken(
-                    usuario.getUsername(),
-                    null,
-                    usuario.getAuthorities()
-            );
-
-            String token = jwtUtil.generarTokenDesdeUsuario(usuario);
-            SecurityContextHolder.getContext().setAuthentication(authentication);
-
-            Map<String, Object> response = new HashMap<>();
-            response.put("idUsuario", usuario.getIdUsuario());
-            response.put("token", token);
-            response.put("email", usuario.getUsername());
-            response.put("nombre", usuario.getNombre());
-            response.put("roles", usuario.getAuthorities());
-            response.put("mensaje", "¡Email verificado correctamente!");
-
-            return ResponseEntity.ok(response);
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", e.getMessage()));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error en el servidor: " + e.getMessage()));
+        if (usuarioService.existeEmail(email)) {
+            return ResponseEntity.badRequest().body(Map.of("error", "El email ya esta registrado"));
         }
-    }
 
+        Usuario usuario = new Usuario();
+        usuario.setEmail(email);
+        usuario.setPassword(password);
+        usuario.setNombre(nombre);
+        usuario.setEmailVerificado(true);
+        
+        Usuario usuarioGuardado = usuarioService.guardarUsuario(usuario);
+
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+            usuarioGuardado.getUsername(),
+            null,
+            usuarioGuardado.getAuthorities()
+        );
+        
+        String token = jwtUtil.generarTokenDesdeUsuario(usuarioGuardado);
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("idUsuario", usuarioGuardado.getIdUsuario());
+        response.put("token", token);
+        response.put("email", usuarioGuardado.getUsername());
+        response.put("nombre", usuarioGuardado.getNombre());
+        response.put("roles", usuarioGuardado.getAuthorities());
+        response.put("mensaje", "¡Registro exitoso!");
+
+        logger.info("Usuario registrado exitosamente:", email);
+        return ResponseEntity.ok(response);
+
+    } catch (Exception e) {
+        logger.error("Error en registro: ", e);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Map.of("error", "Error en el servidor: " + e.getMessage()));
+    }
+}
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
         try {
