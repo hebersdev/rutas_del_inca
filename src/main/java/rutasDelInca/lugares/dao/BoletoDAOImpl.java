@@ -106,10 +106,9 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
 
     private Boleto insert(Boleto boleto) {
-        String sql = "INSERT INTO boletos (id_usuario, id_lugar, nombre_lugar, idioma_tour, " +
-                "cantidad_adultos, cantidad_ninos, fecha_boleto, precio_total, estado_pago, " +
-                "fecha_pago, codigo_transaccion, estado_boleto, fecha_uso) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO boletos (id_usuario, id_lugar, fecha_visita, num_adultos, num_ninos, " +
+                "idioma, precio_total, estado, fecha_compra) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -117,17 +116,13 @@ public class BoletoDAOImpl implements BoletoDAO {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_boleto"});
             ps.setLong(1, boleto.getIdUsuario());
             ps.setLong(2, boleto.getIdLugar());
-            ps.setString(3, boleto.getNombreLugar());
-            ps.setString(4, boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : null);
-            ps.setInt(5, boleto.getCantidadAdultos());
-            ps.setInt(6, boleto.getCantidadNinos());
-            ps.setDate(7, Date.valueOf(boleto.getFechaBoleto()));
-            ps.setDouble(8, boleto.getTotal());
-            ps.setString(9, boleto.getEstadoPago() != null ? boleto.getEstadoPago().name() : null);
-            ps.setTimestamp(10, boleto.getFechaPago() != null ? Timestamp.valueOf(boleto.getFechaPago()) : null);
-            ps.setString(11, boleto.getCodigoTransaccion());
-            ps.setString(12, boleto.getEstadoBoleto() != null ? boleto.getEstadoBoleto().name() : EstadoBoleto.DISPONIBLE.name());
-            ps.setDate(13, boleto.getFechaUso() != null ? Date.valueOf(boleto.getFechaUso()) : null);
+            ps.setDate(3, Date.valueOf(boleto.getFechaBoleto()));
+            ps.setInt(4, boleto.getCantidadAdultos());
+            ps.setInt(5, boleto.getCantidadNinos());
+            ps.setString(6, boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPAÑOL");
+            ps.setDouble(7, boleto.getTotal());
+            ps.setString(8, "PAGADO"); // Estado directo como PAGADO
+            ps.setTimestamp(9, Timestamp.valueOf(java.time.LocalDateTime.now())); // Fecha actual
             return ps;
         }, keyHolder);
 
@@ -137,31 +132,25 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
 
     private Boleto update(Boleto boleto) {
-        String sql = "UPDATE boletos SET id_usuario = ?, id_lugar = ?, nombre_lugar = ?, " +
-                "idioma_tour = ?, cantidad_adultos = ?, cantidad_ninos = ?, fecha_boleto = ?, " +
-                "precio_total = ?, estado_pago = ?, fecha_pago = ?, codigo_transaccion = ?, " +
-                "estado_boleto = ?, fecha_uso = ? WHERE id_boleto = ?";
+        String sql = "UPDATE boletos SET id_usuario = ?, id_lugar = ?, fecha_visita = ?, " +
+                "num_adultos = ?, num_ninos = ?, idioma = ?, precio_total = ?, estado = ?, " +
+                "fecha_compra = ? WHERE id_boleto = ?";
 
         jdbcTemplate.update(sql,
                 boleto.getIdUsuario(),
                 boleto.getIdLugar(),
-                boleto.getNombreLugar(),
-                boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : null,
+                Date.valueOf(boleto.getFechaBoleto()),
                 boleto.getCantidadAdultos(),
                 boleto.getCantidadNinos(),
-                Date.valueOf(boleto.getFechaBoleto()),
+                boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPAÑOL",
                 boleto.getTotal(),
-                boleto.getEstadoPago() != null ? boleto.getEstadoPago().name() : null,
-                boleto.getFechaPago() != null ? Timestamp.valueOf(boleto.getFechaPago()) : null,
-                boleto.getCodigoTransaccion(),
-                boleto.getEstadoBoleto() != null ? boleto.getEstadoBoleto().name() : null,
-                boleto.getFechaUso() != null ? Date.valueOf(boleto.getFechaUso()) : null,
+                boleto.getEstadoPago() != null ? boleto.getEstadoPago().name() : "PAGADO",
+                boleto.getFechaPago() != null ? Timestamp.valueOf(boleto.getFechaPago()) : Timestamp.valueOf(java.time.LocalDateTime.now()),
                 boleto.getId_Boleto());
 
         cargarRelaciones(boleto);
         return boleto;
     }
-
     @Override
     public void deleteById(Long id) {
         String sql = "DELETE FROM boletos WHERE id_boleto = ?";

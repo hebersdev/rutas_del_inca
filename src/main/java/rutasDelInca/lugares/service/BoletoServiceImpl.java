@@ -41,12 +41,12 @@ public class BoletoServiceImpl implements BoletoService {
         Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
                 .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
-        if (boleto.getNombreLugar() == null) {
-            boleto.setNombreLugar(lugar.getNombre());
-        }
-
         Usuario usuario = usuarioDAO.findById(boleto.getIdUsuario())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        if (boleto.getIdiomaTour() != null && !lugar.getIdiomasTour().contains(boleto.getIdiomaTour())) {
+            throw new RuntimeException("El idioma seleccionado no está disponible para este lugar");
+        }
 
         if (lugar.isControlCupos()) {
             if (boleto.getCantidadAdultos() > lugar.getStockAdulto()) {
@@ -61,21 +61,13 @@ public class BoletoServiceImpl implements BoletoService {
                 (boleto.getCantidadNinos() * lugar.getPrecio());
         boleto.setTotal(total);
 
-        if (boleto.getEstadoPago() == null) {
-            boleto.setEstadoPago(EstadoPago.PENDIENTE);
-        }
-        if (boleto.getEstadoBoleto() == null) {
-            boleto.setEstadoBoleto(EstadoBoleto.DISPONIBLE);
-        }
+        boleto.setEstadoPago(EstadoPago.PAGADO);
+        boleto.setFechaPago(LocalDateTime.now());
 
-        if (boleto.getEstadoPago() == EstadoPago.PAGADO && lugar.isControlCupos()) {
+        if (lugar.isControlCupos()) {
             lugar.setStockAdulto(lugar.getStockAdulto() - boleto.getCantidadAdultos());
             lugar.setStockNino(lugar.getStockNino() - boleto.getCantidadNinos());
             lugarDAO.save(lugar);
-            boleto.setFechaPago(LocalDateTime.now());
-            String codigo = "ORD-" + LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE) + "-" +
-                    java.util.UUID.randomUUID().toString().substring(0, 8);
-            boleto.setCodigoTransaccion(codigo);
         }
 
         return boletoDAO.save(boleto);
