@@ -38,28 +38,108 @@ public class BoletoController {
         return ResponseEntity.ok(boletos);
     }
 
-    @PostMapping
-    public ResponseEntity<?> crearBoleto(@RequestBody Boleto boleto) {
-        try {
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            String email = authentication.getName();
+    @Override
+@Transactional
+public Boleto crearBoleto(Boleto boleto) {
+    try {
+        System.out.println("Iniciando creación de boleto...");
 
-            Usuario usuario = usuarioDAO.findByEmail(email)
-                    .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + email));
+        // CORRECCIÓN: Usar id_lugar directamente
+        Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
+                .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
 
-            boleto.setUsuario(usuario);
+        boleto.setLugar(lugar);
+        boleto.setNombreLugar(lugar.getNombre()); // Asegurar nombre del lugar
 
-            Boleto nuevaBoleto = BoletoService.crearBoleto(boleto);
-            return ResponseEntity.status(HttpStatus.CREATED).body(nuevaBoleto);
-
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("Error: " + e.getMessage());
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error interno del servidor");
+        if (boleto.getFechaBoleto() == null || boleto.getFechaBoleto().isBefore(LocalDate.now())) {
+            throw new RuntimeException("Fecha de boleto inválida");
         }
+
+        Usuario usuario = usuarioDAO.findById(boleto.getIdUsuario())
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+        boleto.setUsuario(usuario);
+
+        // VERIFICACIÓN DE STOCK MEJORADA
+        if (lugar.isControlCupos()) {
+            System.out.println("Stock disponible - Adultos: " + lugar.getStockAdulto() + ", Niños: " + lugar.getStockNino());
+            System.out.println("Solicitado - Adultos: " + boleto.getCantidadAdultos() + ", Niños: " + boleto.getCantidadNinos());
+            
+            if (boleto.getCantidadAdultos() > lugar.getStockAdulto()) {
+                throw new RuntimeException("No hay suficiente stock para adultos. Disponible: " + lugar.getStockAdulto());
+            }
+            if (boleto.getCantidadNinos() > lugar.getStockNino()) {
+                throw new RuntimeException("No hay suficiente stock para niños. Disponible: " + lugar.getStockNino());
+            }
+        }
+
+        double total = (boleto.getCantidadAdultos() * lugar.getPrecio()) + 
+                      (boleto.getCantidadNinos() * lugar.getPrecio());
+        boleto.setTotal(total);
+
+        if (boleto.getEstadoPago() == EstadoPago.PAGADO && lugar.isControlCupos()) {
+            lugar.setStockAdulto(lugar.getStockAdulto() - boleto.getCantidadAdultos());
+            lugar.setStockNino(lugar.getStockNino() - boleto.getCantidadNinos());
+            lugarDAO.save(lugar);
+            boleto.setFechaPago(LocalDateTime.now());
+            String codigo = "ORD-" + LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE) + "-" + 
+                           java.util.UUID.randomUUID().toString().substring(0, 8);
+            boleto.setCodigoTransaccion(codigo);
+        } else {
+            boleto.setEstadoPago(EstadoPago.PENDIENTE);
+        }
+
+        Boleto guardada = boletoDAO.save(boleto);
+        System.out.println("Boleto guardado con ID: " + guardada.getId_Boleto());
+        return guardada;
+
+    } catch (Exception e) {
+        System.err.println("Error al crear el boleto: " + e.getMessage());
+        e.printStackTrace();
+        throw new RuntimeException("Error al crear boleto: " + e.getMessage());
     }
+}
+
+@Transactional
+public Boleto pagarBoleto(Long id_boleto) {
+    Boleto boleto = boletoDAO.findById(id_boleto)
+            .orElseThrow(() -> new RuntimeException("Boleto no encontrado"));
+
+    if (boleto.getEstadoPago() == EstadoPago.PAGADO) {
+        throw new RuntimeException("El boleto ya está pagado");
+    }
+
+    Lugar lugar = boleto.getLugar();
+    if (lugar == null) {
+        lugar = lugarDAO.findById(boleto.getIdLugar())
+                .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
+        boleto.setLugar(lugar);
+    }
+
+    if (lugar.isControlCupos()) {
+        System.out.println("Verificando stock para pago...");
+        System.out.println("Stock disponible - Adultos: " + lugar.getStockAdulto() + ", Niños: " + lugar.getStockNino());
+        
+        if (boleto.getCantidadAdultos() > lugar.getStockAdulto()) {
+            throw new RuntimeException("Stock insuficiente para adultos al intentar pagar. Disponible: " + lugar.getStockAdulto());
+        }
+        if (boleto.getCantidadNinos() > lugar.getStockNino()) {
+            throw new RuntimeException("Stock insuficiente para niños al intentar pagar. Disponible: " + lugar.getStockNino());
+        }
+
+        lugar.setStockAdulto(lugar.getStockAdulto() - boleto.getCantidadAdultos());
+        lugar.setStockNino(lugar.getStockNino() - boleto.getCantidadNinos());
+        lugarDAO.save(lugar);
+    }
+
+    String codigo = "ORD-" + LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE) + "-" + 
+                   java.util.UUID.randomUUID().toString().substring(0, 8);
+
+    boleto.setEstadoPago(EstadoPago.PAGADO);
+    boleto.setFechaPago(LocalDateTime.now());
+    boleto.setCodigoTransaccion(codigo);
+
+    return boletoDAO.save(boleto);
+}
 
     @GetMapping
     public ResponseEntity<List<Boleto>> listarBoletos() {
