@@ -163,4 +163,24 @@ public class Boleto {
     public void setFechaUso(LocalDate fechaUso) {
         this.fechaUso = fechaUso;
     }
+
+    @Override
+    public String toString() {
+        return "Boleto{" +
+                "id_Boleto=" + id_Boleto +
+                ", id_usuario=" + id_usuario +
+                ", id_lugar=" + id_lugar +
+                ", nombreLugar='" + nombreLugar + '\'' +
+                ", idiomaTour=" + idiomaTour +
+                ", cantidadAdultos=" + cantidadAdultos +
+                ", cantidadNinos=" + cantidadNinos +
+                ", fechaBoleto=" + fechaBoleto +
+                ", total=" + total +
+                ", estadoPago=" + estadoPago +
+                ", fechaPago=" + fechaPago +
+                ", codigoTransaccion='" + codigoTransaccion + '\'' +
+                ", estadoBoleto=" + estadoBoleto +
+                ", fechaUso=" + fechaUso +
+                '}';
+    }
 }

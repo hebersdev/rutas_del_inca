@@ -41,26 +41,38 @@ public class BoletoController {
     @PostMapping
     public ResponseEntity<?> crearBoleto(@RequestBody Boleto boleto) {
         try {
+            System.out.println("=== INICIANDO CREACIÓN DE BOLETO ===");
+            System.out.println("Boleto recibido: " + boleto.toString());
+
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String email = authentication.getName();
+            System.out.println("Usuario autenticado: " + email);
 
             Usuario usuario = usuarioDAO.findByEmail(email)
                     .orElseThrow(() -> new RuntimeException("Usuario autenticado no encontrado: " + email));
 
+            System.out.println("Usuario encontrado: " + usuario.getIdUsuario());
+
             boleto.setUsuario(usuario);
+            System.out.println("Boleto después de set usuario: " + boleto.toString());
 
             Boleto nuevoBoleto = boletoService.crearBoleto(boleto);
+            System.out.println("Boleto creado exitosamente: " + nuevoBoleto.getId_Boleto());
+
             return ResponseEntity.status(HttpStatus.CREATED).body(nuevoBoleto);
 
         } catch (RuntimeException e) {
+            System.err.println("ERROR en crearBoleto: " + e.getMessage());
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Error: " + e.getMessage());
         } catch (Exception e) {
+            System.err.println("ERROR INTERNO en crearBoleto: " + e.getMessage());
+            e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Error interno del servidor");
         }
     }
-
     @GetMapping
     public ResponseEntity<List<Boleto>> listarBoletos() {
         return ResponseEntity.ok(boletoService.listarBoletos());
