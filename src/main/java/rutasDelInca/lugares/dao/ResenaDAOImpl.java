@@ -26,7 +26,7 @@ public class ResenaDAOImpl implements ResenaDAO {
 
     @Override
     public Optional<Resena> findById(Long id) {
-        String sql = "SELECT * FROM resenas WHERE id = ?";
+        String sql = "SELECT * FROM resenas WHERE id_resena = ?";
         try {
             return Optional.of(jdbcTemplate.queryForObject(sql, new ResenaRowMapper(), id));
         } catch (EmptyResultDataAccessException e) {
@@ -42,7 +42,7 @@ public class ResenaDAOImpl implements ResenaDAO {
 
     @Override
     public List<Resena> findByLugarId(Long lugarId) {
-        String sql = "SELECT * FROM resenas WHERE lugar_id = ?";
+        String sql = "SELECT * FROM resenas WHERE id_lugar = ?";
         return jdbcTemplate.query(sql, new ResenaRowMapper(), lugarId);
     }
 
@@ -56,24 +56,20 @@ public class ResenaDAOImpl implements ResenaDAO {
     }
 
     private Resena insert(Resena resena) {
-        String sql = "INSERT INTO resenas (usuario_id, lugar_id, boleto_id, calificacion_general, " +
-                     "atencion, experiencia, recomendacion, comentario, fecha_creacion) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO resenas (id_usuario, id_lugar, calificacion, " +
+                     "comentario, fecha_resena) " +
+                     "VALUES (?, ?, ?, ?, ?)";
         
         KeyHolder keyHolder = new GeneratedKeyHolder();
         LocalDateTime now = LocalDateTime.now();
         
         jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
+            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_resena"});
             ps.setLong(1, resena.getIdUsuario());
             ps.setLong(2, resena.getIdLugar());
-            ps.setLong(3, resena.getIdBoleto());
-            ps.setInt(4, resena.getCalificacionGeneral());
-            ps.setInt(5, resena.getAtencion());
-            ps.setInt(6, resena.getExperiencia());
-            ps.setInt(7, resena.getRecomendacion());
-            ps.setString(8, resena.getComentario());
-            ps.setTimestamp(9, Timestamp.valueOf(now));
+            ps.setInt(3, resena.getCalificacionGeneral());
+            ps.setString(4, resena.getComentario());
+            ps.setTimestamp(5, Timestamp.valueOf(now));
             return ps;
         }, keyHolder);
         
@@ -83,18 +79,13 @@ public class ResenaDAOImpl implements ResenaDAO {
     }
 
     private Resena update(Resena resena) {
-        String sql = "UPDATE resenas SET usuario_id = ?, lugar_id = ?, boleto_id = ?, " +
-                     "calificacion_general = ?, atencion = ?, experiencia = ?, recomendacion = ?, " +
-                     "comentario = ? WHERE id = ?";
+        String sql = "UPDATE resenas SET id_usuario = ?, id_lugar = ?, " +
+                     "calificacion = ?, comentario = ? WHERE id_resena = ?";
         
         jdbcTemplate.update(sql,
                 resena.getIdUsuario(),
                 resena.getIdLugar(),
-                resena.getIdBoleto(),
                 resena.getCalificacionGeneral(),
-                resena.getAtencion(),
-                resena.getExperiencia(),
-                resena.getRecomendacion(),
                 resena.getComentario(),
                 resena.getIdResena());
         
@@ -103,7 +94,7 @@ public class ResenaDAOImpl implements ResenaDAO {
 
     @Override
     public void deleteById(Long id) {
-        String sql = "DELETE FROM resenas WHERE id = ?";
+        String sql = "DELETE FROM resenas WHERE id_resena = ?";
         jdbcTemplate.update(sql, id);
     }
 
@@ -111,17 +102,17 @@ public class ResenaDAOImpl implements ResenaDAO {
         @Override
         public Resena mapRow(ResultSet rs, int rowNum) throws SQLException {
             Resena resena = new Resena();
-            resena.setIdResena(rs.getLong("id"));
-            resena.setIdUsuario(rs.getLong("usuario_id"));
-            resena.setIdLugar(rs.getLong("lugar_id"));
-            resena.setIdBoleto(rs.getLong("boleto_id"));
-            resena.setCalificacionGeneral(rs.getInt("calificacion_general"));
-            resena.setAtencion(rs.getInt("atencion"));
-            resena.setExperiencia(rs.getInt("experiencia"));
-            resena.setRecomendacion(rs.getInt("recomendacion"));
+            resena.setIdResena(rs.getLong("id_resena"));
+            resena.setIdUsuario(rs.getLong("id_usuario"));
+            resena.setIdLugar(rs.getLong("id_lugar"));
+            // resena.setIdBoleto(rs.getLong("boleto_id")); // Column does not exist
+            resena.setCalificacionGeneral(rs.getInt("calificacion"));
+            // resena.setAtencion(rs.getInt("atencion")); // Column does not exist
+            // resena.setExperiencia(rs.getInt("experiencia")); // Column does not exist
+            // resena.setRecomendacion(rs.getInt("recomendacion")); // Column does not exist
             resena.setComentario(rs.getString("comentario"));
             
-            Timestamp fechaCreacion = rs.getTimestamp("fecha_creacion");
+            Timestamp fechaCreacion = rs.getTimestamp("fecha_resena");
             if (fechaCreacion != null) {
                 resena.setFechaCreacion(fechaCreacion.toLocalDateTime());
             }

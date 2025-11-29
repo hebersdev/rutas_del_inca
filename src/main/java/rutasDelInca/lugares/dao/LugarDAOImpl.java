@@ -26,7 +26,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public Optional<Lugar> findById(Long id) {
-        String sql = "SELECT * FROM lugares WHERE id = ?";
+        String sql = "SELECT * FROM lugares WHERE id_lugar = ?";
         try {
             Lugar lugar = jdbcTemplate.queryForObject(sql, new LugarRowMapper(), id);
             cargarColecciones(lugar);
@@ -60,7 +60,7 @@ public class LugarDAOImpl implements LugarDAO {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         
         jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
+            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_lugar"});
             ps.setString(1, lugar.getNombre());
             ps.setString(2, lugar.getDescripcion());
             ps.setDouble(3, lugar.getPrecio());
@@ -84,7 +84,7 @@ public class LugarDAOImpl implements LugarDAO {
     private Lugar update(Lugar lugar) {
         String sql = "UPDATE lugares SET nombre = ?, descripcion = ?, precio = ?, duracion_tour = ?, " +
                      "imagen_url = ?, detalle = ?, link_direccion = ?, control_cupos = ?, " +
-                     "stock_adulto = ?, stock_nino = ? WHERE id = ?";
+                     "stock_adulto = ?, stock_nino = ? WHERE id_lugar = ?";
         
         jdbcTemplate.update(sql,
                 lugar.getNombre(),
@@ -108,7 +108,7 @@ public class LugarDAOImpl implements LugarDAO {
     @Override
     public void deleteById(Long id) {
         eliminarTodasLasColecciones(id);
-        String sql = "DELETE FROM lugares WHERE id = ?";
+        String sql = "DELETE FROM lugares WHERE id_lugar = ?";
         jdbcTemplate.update(sql, id);
     }
 
@@ -244,7 +244,7 @@ public class LugarDAOImpl implements LugarDAO {
         @Override
         public Lugar mapRow(ResultSet rs, int rowNum) throws SQLException {
             Lugar lugar = new Lugar();
-            lugar.setId_lugar(rs.getLong("id"));
+            lugar.setId_lugar(rs.getLong("id_lugar"));
             lugar.setNombre(rs.getString("nombre"));
             lugar.setDescripcion(rs.getString("descripcion"));
             lugar.setPrecio(rs.getDouble("precio"));

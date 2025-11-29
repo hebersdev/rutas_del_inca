@@ -30,7 +30,7 @@ public class BoletoDAOImpl implements BoletoDAO {
 
     @Override
     public Optional<Boleto> findById(Long id) {
-        String sql = "SELECT * FROM boletos WHERE id = ?";
+        String sql = "SELECT * FROM boletos WHERE id_boleto = ?";
         try {
             Boleto boleto = jdbcTemplate.queryForObject(sql, new BoletoRowMapper(), id);
             cargarRelaciones(boleto);
@@ -62,7 +62,7 @@ public class BoletoDAOImpl implements BoletoDAO {
 
     @Override
     public List<Boleto> findByUsuarioId(Long usuarioId) {
-        String sql = "SELECT * FROM boletos WHERE usuario_id = ?";
+        String sql = "SELECT * FROM boletos WHERE id_usuario = ?";
         List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper(), usuarioId);
         boletos.forEach(this::cargarRelaciones);
         return boletos;
@@ -70,7 +70,7 @@ public class BoletoDAOImpl implements BoletoDAO {
 
     @Override
     public List<Boleto> findByLugarId(Long lugarId) {
-        String sql = "SELECT * FROM boletos WHERE lugar_id = ?";
+        String sql = "SELECT * FROM boletos WHERE id_lugar = ?";
         List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper(), lugarId);
         boletos.forEach(this::cargarRelaciones);
         return boletos;
@@ -106,15 +106,15 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
 
     private Boleto insert(Boleto boleto) {
-        String sql = "INSERT INTO boletos (usuario_id, lugar_id, nombre_lugar, idioma_tour, " +
-                "cantidad_adultos, cantidad_ninos, fecha_boleto, total, estado_pago, " +
+        String sql = "INSERT INTO boletos (id_usuario, id_lugar, nombre_lugar, idioma_tour, " +
+                "cantidad_adultos, cantidad_ninos, fecha_boleto, precio_total, estado_pago, " +
                 "fecha_pago, codigo_transaccion, estado_boleto, fecha_uso) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
+            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_boleto"});
             ps.setLong(1, boleto.getIdUsuario());
             ps.setLong(2, boleto.getIdLugar());
             ps.setString(3, boleto.getNombreLugar());
@@ -137,10 +137,10 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
 
     private Boleto update(Boleto boleto) {
-        String sql = "UPDATE boletos SET usuario_id = ?, lugar_id = ?, nombre_lugar = ?, " +
+        String sql = "UPDATE boletos SET id_usuario = ?, id_lugar = ?, nombre_lugar = ?, " +
                 "idioma_tour = ?, cantidad_adultos = ?, cantidad_ninos = ?, fecha_boleto = ?, " +
-                "total = ?, estado_pago = ?, fecha_pago = ?, codigo_transaccion = ?, " +
-                "estado_boleto = ?, fecha_uso = ? WHERE id = ?";
+                "precio_total = ?, estado_pago = ?, fecha_pago = ?, codigo_transaccion = ?, " +
+                "estado_boleto = ?, fecha_uso = ? WHERE id_boleto = ?";
 
         jdbcTemplate.update(sql,
                 boleto.getIdUsuario(),
@@ -164,7 +164,7 @@ public class BoletoDAOImpl implements BoletoDAO {
 
     @Override
     public void deleteById(Long id) {
-        String sql = "DELETE FROM boletos WHERE id = ?";
+        String sql = "DELETE FROM boletos WHERE id_boleto = ?";
         jdbcTemplate.update(sql, id);
     }
 
@@ -172,9 +172,9 @@ public class BoletoDAOImpl implements BoletoDAO {
         @Override
         public Boleto mapRow(ResultSet rs, int rowNum) throws SQLException {
             Boleto boleto = new Boleto();
-            boleto.setId_Boleto(rs.getLong("id"));
-            boleto.setIdUsuario(rs.getLong("usuario_id"));
-            boleto.setIdLugar(rs.getLong("lugar_id"));
+            boleto.setId_Boleto(rs.getLong("id_boleto"));
+            boleto.setIdUsuario(rs.getLong("id_usuario"));
+            boleto.setIdLugar(rs.getLong("id_lugar"));
             boleto.setNombreLugar(rs.getString("nombre_lugar"));
 
             String idiomaTour = rs.getString("idioma_tour");
