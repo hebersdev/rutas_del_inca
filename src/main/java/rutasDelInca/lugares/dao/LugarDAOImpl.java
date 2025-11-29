@@ -202,7 +202,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void saveIncluye(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO incluye (id_lugar, detalle) VALUES (?, ?)";
+        String sql = "INSERT INTO incluye (id_lugar, item) VALUES (?, ?)";
         for (String item : items) {
             jdbcTemplate.update(sql, lugarId, item);
         }
@@ -235,7 +235,7 @@ public class LugarDAOImpl implements LugarDAO {
         String sqlNoApto = "SELECT restriccion FROM no_apto_para WHERE id_lugar = ?";
         lugar.setNoAptoPara(jdbcTemplate.queryForList(sqlNoApto, String.class, lugarId));
         
-        String sqlIncluye = "SELECT detalle FROM incluye WHERE id_lugar = ?";
+        String sqlIncluye = "SELECT item FROM incluye WHERE id_lugar = ?";
         lugar.setIncluye(jdbcTemplate.queryForList(sqlIncluye, String.class, lugarId));
     }
 
