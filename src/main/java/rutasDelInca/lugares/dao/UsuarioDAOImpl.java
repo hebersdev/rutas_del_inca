@@ -75,7 +75,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         
         jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_usuario"}); // ✅ CORREGIDO
+            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_usuario"});
             ps.setString(1, usuario.getNombre());
             ps.setString(2, usuario.getEmail());
             ps.setString(3, usuario.getPassword());
@@ -88,7 +88,6 @@ public class UsuarioDAOImpl implements UsuarioDAO {
         
         usuario.setIdUsuario(keyHolder.getKey().longValue());
         
-        // Guardar roles
         if (usuario.getRoles() != null && !usuario.getRoles().isEmpty()) {
             List<Long> roleIds = usuario.getRoles().stream()
                     .map(UserRole::getId)

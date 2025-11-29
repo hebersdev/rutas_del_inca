@@ -21,8 +21,7 @@ public class LugarServiceImpl implements LugarService {
 
     @Override
     public Lugar guardarLugar(Lugar lugar) {
-        // Note: findByNombre and existsByNombre not implemented in LugarDAO yet
-        // You may need to add these methods if required
+
         return lugarDAO.save(lugar);
     }
 
@@ -33,8 +32,7 @@ public class LugarServiceImpl implements LugarService {
 
     @Override
     public List<Lugar> listarPorCategoria(CategoriaLugar categoria) {
-        // Note: findByCategoria not implemented in LugarDAO yet
-        // You may need to add this method or filter in Java
+
         return lugarDAO.findAll().stream()
                 .filter(l -> l.getCategoriaLugar().contains(categoria))
                 .toList();
@@ -61,8 +59,7 @@ public class LugarServiceImpl implements LugarService {
 
     @Override
     public boolean existsByNombre(String nombre) {
-        // Note: existsByNombre not implemented in LugarDAO yet
-        // Temporary implementation using findAll
+  
         return lugarDAO.findAll().stream()
                 .anyMatch(l -> l.getNombre().equalsIgnoreCase(nombre));
     }

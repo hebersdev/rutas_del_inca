@@ -77,7 +77,7 @@ public class ResenaService {
     public List<Resena> obtenerResenasPorUsuario(String emailUsuario) {
         Usuario usuario = usuarioDAO.findByEmail(emailUsuario)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
-        return resenaDAO.findByLugarId(usuario.getIdUsuario()); // Note: This may need adjustment
+        return resenaDAO.findByLugarId(usuario.getIdUsuario());
     }
 
     public Map<String, Object> obtenerResumenCalificaciones(Long idLugar) {

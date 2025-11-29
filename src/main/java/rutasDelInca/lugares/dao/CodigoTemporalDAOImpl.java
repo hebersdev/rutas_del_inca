@@ -37,7 +37,7 @@ public class CodigoTemporalDAOImpl implements CodigoTemporalDAO {
 
     @Override
     public Optional<CodigoTemporal> findByEmail(String email) {
-        String sql = "SELECT * FROM codigos_temporales WHERE email = ? ORDER BY fecha_expiracion DESC LIMIT 1"; // ✅ CORREGIDO
+        String sql = "SELECT * FROM codigos_temporales WHERE email = ? ORDER BY fecha_expiracion DESC LIMIT 1";
         try {
             return Optional.of(jdbcTemplate.queryForObject(sql, new CodigoTemporalRowMapper(), email));
         } catch (EmptyResultDataAccessException e) {
@@ -61,7 +61,7 @@ public class CodigoTemporalDAOImpl implements CodigoTemporalDAO {
     }
 
     private CodigoTemporal insert(CodigoTemporal codigoTemporal) {
-        String sql = "INSERT INTO codigos_temporales (email, codigo, fecha_expiracion, usado) VALUES (?, ?, ?, ?)"; // ✅ CORREGIDO
+        String sql = "INSERT INTO codigos_temporales (email, codigo, fecha_expiracion, usado) VALUES (?, ?, ?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -79,7 +79,7 @@ public class CodigoTemporalDAOImpl implements CodigoTemporalDAO {
     }
 
     private CodigoTemporal update(CodigoTemporal codigoTemporal) {
-        String sql = "UPDATE codigos_temporales SET email = ?, codigo = ?, fecha_expiracion = ?, usado = ? WHERE id = ?"; // ✅ CORREGIDO
+        String sql = "UPDATE codigos_temporales SET email = ?, codigo = ?, fecha_expiracion = ?, usado = ? WHERE id = ?";
 
         jdbcTemplate.update(sql,
                 codigoTemporal.getEmail(),

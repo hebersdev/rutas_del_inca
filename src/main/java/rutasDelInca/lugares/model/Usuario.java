@@ -5,15 +5,11 @@ import jakarta.validation.constraints.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * POJO que representa un Usuario sin anotaciones JPA
- * Implementa UserDetails para Spring Security
- */
+
 public class Usuario implements UserDetails {
 
     private Long idUsuario;
@@ -36,10 +32,8 @@ public class Usuario implements UserDetails {
     private String codigoVerificacion;
     private LocalDateTime expiracionCodigo;
 
-    // Para manejo manual de roles con JDBC
     private Set<UserRole> roles = new HashSet<>();
     
-    // Lista de boletos (lazy loading manual)
     @JsonIgnore
     private List<Boleto> boletos = new ArrayList<>();
 
@@ -54,7 +48,6 @@ public class Usuario implements UserDetails {
         this.roles = roles;
     }
 
-    // Implementación de UserDetails
     @Override
     @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -93,7 +86,6 @@ public class Usuario implements UserDetails {
         return true;
     }
 
-    // Getters y Setters
 
     public Long getIdUsuario() {
         return idUsuario;

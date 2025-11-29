@@ -2,15 +2,10 @@ package rutasDelInca.lugares.model;
 
 import java.time.LocalDateTime;
 
-/**
- * POJO que representa una Reseña sin anotaciones JPA
- * Para usar con JdbcTemplate
- */
 public class Resena {
 
     private Long idResena;
     
-    // Foreign Keys
     private Long id_usuario;
     private Long id_lugar;
     private Long id_boleto;
@@ -21,15 +16,12 @@ public class Resena {
     private Integer recomendacion;
     private String comentario;
     private LocalDateTime fechaCreacion;
-    
-    // Objetos relacionados (cargados manualmente por DAOs)
     private Usuario usuario;
     private Lugar lugar;
     private Boleto boleto;
 
     public Resena() {}
 
-    // Getters y Setters
 
     public Long getIdResena() {
         return idResena;

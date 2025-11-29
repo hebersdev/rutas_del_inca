@@ -3,16 +3,12 @@ package rutasDelInca.lugares.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * POJO que representa un Lugar sin anotaciones JPA
- * Para usar con JdbcTemplate
- */
+
 public class Lugar {
     
     private Long id_lugar;
@@ -71,7 +67,6 @@ public class Lugar {
     @Min(value = 0, message = "El stock de niños no puede ser negativo")
     private Integer stockNino;
 
-    // Relaciones (cargadas manualmente)
     @JsonIgnore
     private List<Resena> resenas = new ArrayList<>();
     
@@ -81,7 +76,6 @@ public class Lugar {
     public Lugar() {
     }
 
-    // Getters y Setters
 
     public Long getId_lugar() {
         return id_lugar;

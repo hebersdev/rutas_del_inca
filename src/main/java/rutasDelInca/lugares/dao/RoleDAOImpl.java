@@ -59,7 +59,7 @@ public class RoleDAOImpl implements RoleDAO {
     @Override
     public UserRole save(UserRole role) {
         if (role.getId() == null) {
-            // INSERT
+
             String sql = "INSERT INTO roles (name) VALUES (?)";
             KeyHolder keyHolder = new GeneratedKeyHolder();
             
@@ -73,7 +73,7 @@ public class RoleDAOImpl implements RoleDAO {
                 role.setId(keyHolder.getKey().longValue());
             }
         } else {
-            // UPDATE
+
             String sql = "UPDATE roles SET name = ? WHERE id = ?";
             jdbcTemplate.update(sql, role.getName().name(), role.getId());
         }

@@ -3,19 +3,14 @@ package rutasDelInca.lugares.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * POJO que representa un Boleto (Ticket) sin anotaciones JPA
- * Para usar con JdbcTemplate
- */
+
 public class Boleto {
 
     private Long id_Boleto;
     
-    // Foreign Keys - referencias por ID
     private Long id_usuario;
     private Long id_lugar;
     
-    // Campos primitivos
     private String nombreLugar;
     private IdiomaTour idiomaTour;
     private int cantidadAdultos;
@@ -28,14 +23,12 @@ public class Boleto {
     private EstadoBoleto estadoBoleto = EstadoBoleto.DISPONIBLE;
     private LocalDate fechaUso;
     
-    // Objetos relacionados (cargados manualmente por DAOs)
     private Usuario usuario;
     private Lugar lugar;
 
     public Boleto() {
     }
 
-    // Getters y Setters
 
     public Long getId_Boleto() {
         return id_Boleto;

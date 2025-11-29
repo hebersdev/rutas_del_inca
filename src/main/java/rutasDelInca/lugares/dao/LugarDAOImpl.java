@@ -8,16 +8,12 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import rutasDelInca.lugares.model.*;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 
-/**
- * Implementación simplificada de LugarDAO usando JdbcTemplate
- * NOTA: Las colecciones (categorías, actividades, etc.) se manejan en tablas separadas
- */
+
 @Repository
 public class LugarDAOImpl implements LugarDAO {
 
@@ -80,7 +76,6 @@ public class LugarDAOImpl implements LugarDAO {
         
         lugar.setId_lugar(keyHolder.getKey().longValue());
         
-        // Guardar colecciones
         guardarTodasLasColecciones(lugar);
         
         return lugar;
@@ -104,7 +99,6 @@ public class LugarDAOImpl implements LugarDAO {
                 lugar.getStockNino(),
                 lugar.getId_lugar());
         
-        // Actualizar colecciones (eliminar y recrear)
         eliminarTodasLasColecciones(lugar.getId_lugar());
         guardarTodasLasColecciones(lugar);
         
@@ -121,22 +115,18 @@ public class LugarDAOImpl implements LugarDAO {
     private void guardarTodasLasColecciones(Lugar lugar) {
         Long lugarId = lugar.getId_lugar();
         
-        // Categorías
         if (lugar.getCategoriaLugar() != null) {
             saveCategorias(lugarId, lugar.getCategoriaLugar().stream().map(Enum::name).toList());
         }
         
-        // Actividades
         if (lugar.getActividadesLugar() != null) {
             saveActividades(lugarId, lugar.getActividadesLugar().stream().map(Enum::name).toList());
         }
         
-        // Idiomas
         if (lugar.getIdiomasTour() != null) {
             saveIdiomas(lugarId, lugar.getIdiomasTour().stream().map(Enum::name).toList());
         }
         
-        // Listas de String
         saveActividadesProgramadas(lugarId, lugar.getActividadesProgramadas());
         savePermitido(lugarId, lugar.getPermitido());
         saveNoPermitido(lugarId, lugar.getNoPermitido());
@@ -222,22 +212,18 @@ public class LugarDAOImpl implements LugarDAO {
     private void cargarColecciones(Lugar lugar) {
         Long lugarId = lugar.getId_lugar();
         
-        // Cargar categorías
         String sqlCat = "SELECT categoria FROM lugar_categorias WHERE lugar_id = ?";
         List<String> categorias = jdbcTemplate.queryForList(sqlCat, String.class, lugarId);
         lugar.setCategoriaLugar(categorias.stream().map(CategoriaLugar::valueOf).collect(java.util.stream.Collectors.toSet()));
         
-        // Cargar actividades
         String sqlAct = "SELECT actividad FROM lugar_actividades WHERE lugar_id = ?";
         List<String> actividades = jdbcTemplate.queryForList(sqlAct, String.class, lugarId);
         lugar.setActividadesLugar(actividades.stream().map(ActividadesLugar::valueOf).collect(java.util.stream.Collectors.toSet()));
         
-        // Cargar idiomas
         String sqlIdi = "SELECT idioma FROM lugar_idiomas WHERE lugar_id = ?";
         List<String> idiomas = jdbcTemplate.queryForList(sqlIdi, String.class, lugarId);
         lugar.setIdiomasTour(idiomas.stream().map(IdiomaTour::valueOf).collect(java.util.stream.Collectors.toSet()));
         
-        // Cargar listas de String
         String sqlActProg = "SELECT actividad FROM lugar_actividades_programadas WHERE lugar_id = ?";
         lugar.setActividadesProgramadas(jdbcTemplate.queryForList(sqlActProg, String.class, lugarId));
         
@@ -254,7 +240,6 @@ public class LugarDAOImpl implements LugarDAO {
         lugar.setIncluye(jdbcTemplate.queryForList(sqlIncluye, String.class, lugarId));
     }
 
-    // RowMapper para Lugar
     private static class LugarRowMapper implements RowMapper<Lugar> {
         @Override
         public Lugar mapRow(ResultSet rs, int rowNum) throws SQLException {
