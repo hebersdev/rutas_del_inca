@@ -13,7 +13,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 
-
 @Repository
 public class LugarDAOImpl implements LugarDAO {
 
@@ -138,11 +137,11 @@ public class LugarDAOImpl implements LugarDAO {
         jdbcTemplate.update("DELETE FROM lugar_categorias WHERE id_lugar = ?", lugarId);
         jdbcTemplate.update("DELETE FROM lugar_actividades WHERE id_lugar = ?", lugarId);
         jdbcTemplate.update("DELETE FROM lugar_idiomas WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_actividades_programadas WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_permitido WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_no_permitido WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_no_apto_para WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_incluye WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM actividades_programadas WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM permitido WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM no_permitido WHERE id_lugar = ?", lugarId); 
+        jdbcTemplate.update("DELETE FROM no_apto_para WHERE id_lugar = ?", lugarId); 
+        jdbcTemplate.update("DELETE FROM incluye WHERE id_lugar = ?", lugarId); 
     }
 
     @Override
@@ -171,7 +170,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void saveActividadesProgramadas(Long lugarId, List<String> actividades) {
-        String sql = "INSERT INTO lugar_actividades_programadas (id_lugar, actividad) VALUES (?, ?)";
+        String sql = "INSERT INTO actividades_programadas (id_lugar, actividad) VALUES (?, ?)";
         for (String actividad : actividades) {
             jdbcTemplate.update(sql, lugarId, actividad);
         }
@@ -179,7 +178,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void savePermitido(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO lugar_permitido (id_lugar, item) VALUES (?, ?)";
+        String sql = "INSERT INTO permitido (id_lugar, item) VALUES (?, ?)";
         for (String item : items) {
             jdbcTemplate.update(sql, lugarId, item);
         }
@@ -187,7 +186,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void saveNoPermitido(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO lugar_no_permitido (id_lugar, item) VALUES (?, ?)";
+        String sql = "INSERT INTO no_permitido (id_lugar, item) VALUES (?, ?)";
         for (String item : items) {
             jdbcTemplate.update(sql, lugarId, item);
         }
@@ -195,7 +194,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void saveNoAptoPara(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO lugar_no_apto_para (id_lugar, restriccion) VALUES (?, ?)";
+        String sql = "INSERT INTO no_apto_para (id_lugar, restriccion) VALUES (?, ?)";
         for (String item : items) {
             jdbcTemplate.update(sql, lugarId, item);
         }
@@ -203,7 +202,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void saveIncluye(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO lugar_incluye (id_lugar, detalle) VALUES (?, ?)";
+        String sql = "INSERT INTO incluye (id_lugar, detalle) VALUES (?, ?)";
         for (String item : items) {
             jdbcTemplate.update(sql, lugarId, item);
         }
@@ -224,19 +223,19 @@ public class LugarDAOImpl implements LugarDAO {
         List<String> idiomas = jdbcTemplate.queryForList(sqlIdi, String.class, lugarId);
         lugar.setIdiomasTour(idiomas.stream().map(IdiomaTour::valueOf).collect(java.util.stream.Collectors.toSet()));
         
-        String sqlActProg = "SELECT actividad FROM lugar_actividades_programadas WHERE id_lugar = ?";
+        String sqlActProg = "SELECT actividad FROM actividades_programadas WHERE id_lugar = ?";
         lugar.setActividadesProgramadas(jdbcTemplate.queryForList(sqlActProg, String.class, lugarId));
         
-        String sqlPerm = "SELECT item FROM lugar_permitido WHERE id_lugar = ?";
+        String sqlPerm = "SELECT item FROM permitido WHERE id_lugar = ?";
         lugar.setPermitido(jdbcTemplate.queryForList(sqlPerm, String.class, lugarId));
         
-        String sqlNoPerm = "SELECT item FROM lugar_no_permitido WHERE id_lugar = ?";
+        String sqlNoPerm = "SELECT item FROM no_permitido WHERE id_lugar = ?";
         lugar.setNoPermitido(jdbcTemplate.queryForList(sqlNoPerm, String.class, lugarId));
         
-        String sqlNoApto = "SELECT restriccion FROM lugar_no_apto_para WHERE id_lugar = ?";
+        String sqlNoApto = "SELECT restriccion FROM no_apto_para WHERE id_lugar = ?";
         lugar.setNoAptoPara(jdbcTemplate.queryForList(sqlNoApto, String.class, lugarId));
         
-        String sqlIncluye = "SELECT detalle FROM lugar_incluye WHERE id_lugar = ?";
+        String sqlIncluye = "SELECT detalle FROM incluye WHERE id_lugar = ?";
         lugar.setIncluye(jdbcTemplate.queryForList(sqlIncluye, String.class, lugarId));
     }
 
