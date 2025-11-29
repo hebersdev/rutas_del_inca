@@ -1,6 +1,9 @@
 package rutasDelInca.lugares.model;
 
-public enum     CategoriaLugar {
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+@JsonFormat(shape = JsonFormat.Shape.STRING)
+public enum CategoriaLugar {
     DEPORTE,
     CULTURAL,
     NATURALEZA,

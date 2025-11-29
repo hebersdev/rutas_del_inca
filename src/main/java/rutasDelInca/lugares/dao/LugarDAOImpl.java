@@ -139,9 +139,9 @@ public class LugarDAOImpl implements LugarDAO {
         jdbcTemplate.update("DELETE FROM lugar_idiomas WHERE id_lugar = ?", lugarId);
         jdbcTemplate.update("DELETE FROM actividades_programadas WHERE id_lugar = ?", lugarId);
         jdbcTemplate.update("DELETE FROM permitido WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM no_permitido WHERE id_lugar = ?", lugarId); 
-        jdbcTemplate.update("DELETE FROM no_apto_para WHERE id_lugar = ?", lugarId); 
-        jdbcTemplate.update("DELETE FROM incluye WHERE id_lugar = ?", lugarId); 
+        jdbcTemplate.update("DELETE FROM no_permitido WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM no_apto_para WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM incluye WHERE id_lugar = ?", lugarId);
     }
 
     @Override
@@ -211,32 +211,80 @@ public class LugarDAOImpl implements LugarDAO {
     private void cargarColecciones(Lugar lugar) {
         Long lugarId = lugar.getId_lugar();
         
-        String sqlCat = "SELECT categoria FROM lugar_categorias WHERE id_lugar = ?";
-        List<String> categorias = jdbcTemplate.queryForList(sqlCat, String.class, lugarId);
-        lugar.setCategoriaLugar(categorias.stream().map(CategoriaLugar::valueOf).collect(java.util.stream.Collectors.toSet()));
+        if (lugar.getCategoriaLugar() == null) lugar.setCategoriaLugar(new HashSet<>());
+        if (lugar.getActividadesLugar() == null) lugar.setActividadesLugar(new HashSet<>());
+        if (lugar.getIdiomasTour() == null) lugar.setIdiomasTour(new HashSet<>());
+        if (lugar.getActividadesProgramadas() == null) lugar.setActividadesProgramadas(new ArrayList<>());
+        if (lugar.getPermitido() == null) lugar.setPermitido(new ArrayList<>());
+        if (lugar.getNoPermitido() == null) lugar.setNoPermitido(new ArrayList<>());
+        if (lugar.getNoAptoPara() == null) lugar.setNoAptoPara(new ArrayList<>());
+        if (lugar.getIncluye() == null) lugar.setIncluye(new ArrayList<>());
         
-        String sqlAct = "SELECT actividad FROM lugar_actividades WHERE id_lugar = ?";
-        List<String> actividades = jdbcTemplate.queryForList(sqlAct, String.class, lugarId);
-        lugar.setActividadesLugar(actividades.stream().map(ActividadesLugar::valueOf).collect(java.util.stream.Collectors.toSet()));
-        
-        String sqlIdi = "SELECT idioma FROM lugar_idiomas WHERE id_lugar = ?";
-        List<String> idiomas = jdbcTemplate.queryForList(sqlIdi, String.class, lugarId);
-        lugar.setIdiomasTour(idiomas.stream().map(IdiomaTour::valueOf).collect(java.util.stream.Collectors.toSet()));
-        
-        String sqlActProg = "SELECT actividad FROM actividades_programadas WHERE id_lugar = ?";
-        lugar.setActividadesProgramadas(jdbcTemplate.queryForList(sqlActProg, String.class, lugarId));
-        
-        String sqlPerm = "SELECT item FROM permitido WHERE id_lugar = ?";
-        lugar.setPermitido(jdbcTemplate.queryForList(sqlPerm, String.class, lugarId));
-        
-        String sqlNoPerm = "SELECT item FROM no_permitido WHERE id_lugar = ?";
-        lugar.setNoPermitido(jdbcTemplate.queryForList(sqlNoPerm, String.class, lugarId));
-        
-        String sqlNoApto = "SELECT restriccion FROM no_apto_para WHERE id_lugar = ?";
-        lugar.setNoAptoPara(jdbcTemplate.queryForList(sqlNoApto, String.class, lugarId));
-        
-        String sqlIncluye = "SELECT item FROM incluye WHERE id_lugar = ?";
-        lugar.setIncluye(jdbcTemplate.queryForList(sqlIncluye, String.class, lugarId));
+        try {
+            String sqlCat = "SELECT categoria FROM lugar_categorias WHERE id_lugar = ?";
+            List<String> categorias = jdbcTemplate.queryForList(sqlCat, String.class, lugarId);
+            for (String categoria : categorias) {
+                try {
+                    lugar.getCategoriaLugar().add(CategoriaLugar.valueOf(categoria));
+                } catch (IllegalArgumentException e) {
+                }
+            }
+            
+            String sqlAct = "SELECT actividad FROM lugar_actividades WHERE id_lugar = ?";
+            List<String> actividades = jdbcTemplate.queryForList(sqlAct, String.class, lugarId);
+            for (String actividad : actividades) {
+                try {
+                    lugar.getActividadesLugar().add(ActividadesLugar.valueOf(actividad));
+                } catch (IllegalArgumentException e) {
+                }
+            }
+            
+            String sqlIdi = "SELECT idioma FROM lugar_idiomas WHERE id_lugar = ?";
+            List<String> idiomas = jdbcTemplate.queryForList(sqlIdi, String.class, lugarId);
+            for (String idioma : idiomas) {
+                try {
+                    lugar.getIdiomasTour().add(IdiomaTour.valueOf(idioma));
+                } catch (IllegalArgumentException e) {
+                }
+            }
+            
+            try {
+                lugar.setActividadesProgramadas(jdbcTemplate.queryForList(
+                    "SELECT actividad FROM actividades_programadas WHERE id_lugar = ?", String.class, lugarId));
+            } catch (Exception e) {
+                lugar.setActividadesProgramadas(new ArrayList<>());
+            }
+            
+            try {
+                lugar.setPermitido(jdbcTemplate.queryForList(
+                    "SELECT item FROM permitido WHERE id_lugar = ?", String.class, lugarId));
+            } catch (Exception e) {
+                lugar.setPermitido(new ArrayList<>());
+            }
+            
+            try {
+                lugar.setNoPermitido(jdbcTemplate.queryForList(
+                    "SELECT item FROM no_permitido WHERE id_lugar = ?", String.class, lugarId));
+            } catch (Exception e) {
+                lugar.setNoPermitido(new ArrayList<>());
+            }
+            
+            try {
+                lugar.setNoAptoPara(jdbcTemplate.queryForList(
+                    "SELECT restriccion FROM no_apto_para WHERE id_lugar = ?", String.class, lugarId));
+            } catch (Exception e) {
+                lugar.setNoAptoPara(new ArrayList<>());
+            }
+            
+            try {
+                lugar.setIncluye(jdbcTemplate.queryForList(
+                    "SELECT item FROM incluye WHERE id_lugar = ?", String.class, lugarId));
+            } catch (Exception e) {
+                lugar.setIncluye(new ArrayList<>());
+            }
+            
+        } catch (Exception e) {
+        }
     }
 
     private static class LugarRowMapper implements RowMapper<Lugar> {
