@@ -37,7 +37,7 @@ public class SecurityConfig {
     @Autowired
     private OAuth2AuthenticationSuccessHandler oauth2SuccessHandler;
 
-    @Value("${FRONTEND_URL:http://localhost:4200}")
+    @Value("${FRONTEND_URL:https://rutasdelinca.vercel.app}")
     private String frontendUrl;
 
     @Bean
@@ -46,7 +46,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
-                    config.setAllowedOrigins(List.of(frontendUrl, "http://localhost:4200"));
+                    config.setAllowedOrigins(List.of(frontendUrl));
                     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     config.setAllowedHeaders(List.of("*"));
                     config.setAllowCredentials(true);

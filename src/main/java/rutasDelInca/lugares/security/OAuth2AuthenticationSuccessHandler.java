@@ -1,6 +1,7 @@
 package rutasDelInca.lugares.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -26,7 +27,9 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
     @Autowired
     private UsuarioService usuarioService;
 
-    private static final String FRONTEND_BASE_URL = "http://localhost:4200";
+    @Value("${FRONTEND_URL:https://rutasdelinca.vercel.app}")
+    private String frontendBaseUrl;
+
     private static final String DEFAULT_NAME = "Usuario";
 
     @Override
@@ -86,7 +89,7 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
         String safeNombre = userInfo.nombre != null ? userInfo.nombre : userInfo.email.split("@")[0];
 
         String redirectUrl = String.format("%s/?token=%s&email=%s&nombre=%s&auth=google",
-                FRONTEND_BASE_URL,
+                frontendBaseUrl,
                 URLEncoder.encode(token, StandardCharsets.UTF_8),
                 URLEncoder.encode(userInfo.email, StandardCharsets.UTF_8),
                 URLEncoder.encode(safeNombre, StandardCharsets.UTF_8));
@@ -96,7 +99,7 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
 
     private void redirectToFrontendWithError(HttpServletResponse response, String error) throws IOException {
         String redirectUrl = String.format("%s/?error=%s",
-                FRONTEND_BASE_URL,
+                frontendBaseUrl,
                 URLEncoder.encode("Error en autenticación OAuth: " + error, StandardCharsets.UTF_8));
         response.sendRedirect(redirectUrl);
     }
