@@ -5,11 +5,13 @@ import rutasDelInca.lugares.model.Lugar;
 import rutasDelInca.lugares.dao.LugarDAO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@Transactional
 public class LugarServiceImpl implements LugarService {
 
     private final LugarDAO lugarDAO;
