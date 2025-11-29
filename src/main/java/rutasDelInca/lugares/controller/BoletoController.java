@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/boletos")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class BoletoController {
 
     private final BoletoServiceImpl BoletoService;

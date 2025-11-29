@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 @RestController
 @RequestMapping("/api/lugares")
 public class LugarRestController {

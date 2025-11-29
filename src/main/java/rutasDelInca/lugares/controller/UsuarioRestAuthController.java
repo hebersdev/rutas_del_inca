@@ -21,7 +21,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
-@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:4200}")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class UsuarioRestAuthController {
 
     private static final Logger logger = LoggerFactory.getLogger(UsuarioRestAuthController.class);

@@ -15,7 +15,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class UsuarioRestAdminController {
 
     private final UsuarioService usuarioService;

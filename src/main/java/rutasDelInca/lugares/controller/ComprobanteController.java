@@ -23,7 +23,7 @@ import com.itextpdf.text.pdf.*;
 
 @RestController
 @RequestMapping("/comprobantes")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class ComprobanteController {
 
     private final BoletoDAO boletoDAO;
