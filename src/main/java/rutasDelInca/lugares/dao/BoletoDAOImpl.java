@@ -142,8 +142,9 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
     private Boleto update(Boleto boleto) {
         String sql = "UPDATE boletos SET id_usuario = ?, id_lugar = ?, fecha_visita = ?, " +
-                "num_adultos = ?, num_ninos = ?, idioma = ?, precio_total = ?, estado = ?, " +
-                "fecha_compra = ? WHERE id_boleto = ?";
+            "num_adultos = ?, num_ninos = ?, idioma = ?, precio_total = ?, estado = ?, " +
+            "fecha_compra = ?, codigo_transaccion = ?, nombre_lugar = ?, estado_boleto = ?, fecha_uso = ? " +
+            "WHERE id_boleto = ?";
 
         jdbcTemplate.update(sql,
                 boleto.getIdUsuario(),
@@ -154,6 +155,8 @@ public class BoletoDAOImpl implements BoletoDAO {
                 boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPAÑOL",
                 boleto.getTotal(),
                 boleto.getEstadoPago() != null ? boleto.getEstadoPago().name() : "PAGADO",
+                boleto.getEstadoBoleto() != null ? boleto.getEstadoBoleto().name() : "DISPONIBLE",
+                boleto.getFechaUso() != null ? Date.valueOf(boleto.getFechaUso()) : null,
                 boleto.getFechaPago() != null ? Timestamp.valueOf(boleto.getFechaPago()) : Timestamp.valueOf(java.time.LocalDateTime.now()),
                 boleto.getId_Boleto());
 
