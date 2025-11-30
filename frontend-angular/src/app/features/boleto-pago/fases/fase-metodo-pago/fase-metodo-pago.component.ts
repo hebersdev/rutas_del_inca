@@ -153,21 +153,12 @@ export class FaseMetodoPagoComponent {
     this.mensaje = 'Procesando pago';
 
     const payloadBoleto = {
-      lugar: { id_lugar: lugar.id_lugar },
+      id_lugar: lugar.id_lugar,
       nombreLugar: lugar.nombre,
       cantidadAdultos: boleto.cantidadAdultos,
       cantidadNinos: boleto.cantidadNinos,
       fechaBoleto: boleto.fechaBoleto,
       idiomaTour: boleto.idiomaTour.toUpperCase(),
-      total: this.calcularTotal(boleto),
-      estadoPago: 'PAGADO',
-      metodoPago: metodoPagoId,
-      ...(metodoPagoId === 'tarjeta-credito-debito' && {
-        datosPago: {
-          ultimosDigitos: this.datosTarjeta.numero.slice(-4),
-          tipoTarjeta: this.tipoTarjeta
-        }
-      })
     };
 
     this.boletoService.crearBoleto(payloadBoleto).subscribe({
