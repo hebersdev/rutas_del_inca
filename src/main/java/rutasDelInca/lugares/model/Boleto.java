@@ -1,3 +1,17 @@
+package rutasDelInca.lugares.model;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+public class Boleto {
+
+    private Long id_Boleto;
+    private Long id_usuario;
+    private Long id_lugar;
+    private String nombreLugar;
+    private IdiomaTour idiomaTour;
+    private int cantidadAdultos;
+    private int cantidadNinos;
     private LocalDate fechaBoleto;
     private double total;
     private EstadoPago estadoPago;
@@ -5,13 +19,11 @@
     private String codigoTransaccion;
     private EstadoBoleto estadoBoleto = EstadoBoleto.DISPONIBLE;
     private LocalDate fechaUso;
-    
     private Usuario usuario;
     private Lugar lugar;
 
     public Boleto() {
     }
-
 
     public Long getId_Boleto() {
         return id_Boleto;
