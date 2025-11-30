@@ -170,7 +170,7 @@ export class FaseMetodoPagoComponent {
         if (BoletoCreada && BoletoCreada.id_Boleto) {
           this.pagoExitoso.emit(BoletoCreada.id_Boleto);
         } else {
-          this.mensaje = 'Error: No se pudo obtener el ID del boleto.';
+          this.mensaje = 'Error: No se pudo obtener el Id del boleto.';
         }
       },
       error: (err) => {
