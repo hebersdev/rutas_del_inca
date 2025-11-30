@@ -111,7 +111,7 @@ public class BoletoDAOImpl implements BoletoDAO {
                 "-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
         String sql = "INSERT INTO boletos (id_usuario, id_lugar, fecha_visita, num_adultos, num_ninos, " +
-                "idioma, precio_total, estado, fecha_compra, codigo_transaccion) " + // AGREGAR COLUMNA
+                "idioma, precio_total, estado, fecha_compra, codigo_transaccion, nombre_lugar) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -127,12 +127,14 @@ public class BoletoDAOImpl implements BoletoDAO {
             ps.setDouble(7, boleto.getTotal());
             ps.setString(8, "PAGADO");
             ps.setTimestamp(9, Timestamp.valueOf(java.time.LocalDateTime.now()));
-            ps.setString(10, codigoTransaccion); // AGREGAR CÓDIGO
+            ps.setString(10, codigoTransaccion);
+            ps.setString(11, lugar.getNombre());
             return ps;
         }, keyHolder);
 
         boleto.setId_Boleto(keyHolder.getKey().longValue());
-        boleto.setCodigoTransaccion(codigoTransaccion); // SETEAR EN EL OBJETO
+        boleto.setCodigoTransaccion(codigoTransaccion);
+        boleto.setNombreLugar(lugar.getNombre());
         cargarRelaciones(boleto);
         return boleto;
     }
@@ -200,6 +202,13 @@ public class BoletoDAOImpl implements BoletoDAO {
                 boleto.setCodigoTransaccion(codigoTransaccion);
             } catch (SQLException e) {
                 boleto.setCodigoTransaccion("ORD-" + boleto.getId_Boleto());
+            }
+
+            try {
+                String nombreLugar = rs.getString("nombre_lugar");
+                boleto.setNombreLugar(nombreLugar);
+            } catch (SQLException e) {
+
             }
 
             try {
