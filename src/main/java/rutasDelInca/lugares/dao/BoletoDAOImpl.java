@@ -113,8 +113,8 @@ public class BoletoDAOImpl implements BoletoDAO {
                 "-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
         String sql = "INSERT INTO boletos (id_usuario, id_lugar, fecha_visita, num_adultos, num_ninos, " +
-                "idioma, precio_total, estado, fecha_compra, codigo_transaccion, nombre_lugar) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            "idioma, precio_total, estado, fecha_compra, codigo_transaccion, nombre_lugar) " +
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
