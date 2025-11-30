@@ -22,7 +22,7 @@ import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.*;
 
 @RestController
-@RequestMapping("/comprobantes")
+@RequestMapping("/api/comprobantes")
 @CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class ComprobanteController {
 
