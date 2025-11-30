@@ -27,6 +27,8 @@ export class BoletoService {
   }
 
   crearBoleto(boleto: any): Observable<Boleto> {
+    console.log('🔍 PAYLOAD QUE LLEGA AL SERVICIO:', JSON.stringify(boleto, null, 2));
+  console.trace('🔍 STACK TRACE - QUIÉN LLAMA:');
     return this.http.post<Boleto>(this.apiBoletoUrl, boleto, {
       headers: this.getHeaders()
     });
