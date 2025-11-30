@@ -4,6 +4,7 @@ import { ZXingScannerModule } from '@zxing/ngx-scanner';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ThemeService } from '../../../core/services/theme.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-verificar-comprobante',
@@ -56,7 +57,7 @@ export class VerificarComprobanteComponent {
     this.error = '';
     this.verificationResult = null;
 
-    this.http.get(`http://localhost:8080/comprobantes/verificar/${code}`)
+    this.http.get(`${environment.apiUrl}/api/comprobantes/verificar/${code}`)
       .subscribe({
         next: (response: any) => {
           this.isLoading = false;
@@ -78,7 +79,7 @@ export class VerificarComprobanteComponent {
   }
 
   validateTicket(code: string) {
-    this.http.put(`http://localhost:8080/comprobantes/validar/${code}`, {})
+    this.http.put(`${environment.apiUrl}/api/comprobantes/validar/${code}`, {})
     .subscribe({
       next: (response: any) => {
         console.log('Boleto validado exitosamente');
