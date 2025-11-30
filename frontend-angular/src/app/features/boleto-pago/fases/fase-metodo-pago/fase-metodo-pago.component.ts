@@ -160,10 +160,13 @@ export class FaseMetodoPagoComponent {
       fechaBoleto: boleto.fechaBoleto,
       idiomaTour: boleto.idiomaTour.toUpperCase(),
     };
+  console.log('📍 1. Payload ANTES de enviar al servicio:', payloadBoleto);
 
     this.boletoService.crearBoleto(payloadBoleto).subscribe({
       next: (BoletoCreada) => {
         this.cargando = false;
+        console.log('📍 2. Respuesta DEL BACKEND:', BoletoCreada);
+
         this.mensaje = 'Boleto adquirido exitosamente.';
 
         if (BoletoCreada && BoletoCreada.id_Boleto) {
