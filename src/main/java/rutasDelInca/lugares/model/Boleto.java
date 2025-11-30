@@ -1,20 +1,3 @@
-package rutasDelInca.lugares.model;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-
-
-public class Boleto {
-
-    private Long id_Boleto;
-    
-    private Long id_usuario;
-    private Long id_lugar;
-    
-    private String nombreLugar;
-    private IdiomaTour idiomaTour;
-    private int cantidadAdultos;
-    private int cantidadNinos;
     private LocalDate fechaBoleto;
     private double total;
     private EstadoPago estadoPago;
