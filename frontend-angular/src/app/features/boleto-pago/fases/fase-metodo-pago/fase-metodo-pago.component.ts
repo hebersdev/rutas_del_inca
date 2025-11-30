@@ -159,6 +159,7 @@ export class FaseMetodoPagoComponent {
       cantidadNinos: boleto.cantidadNinos,
       fechaBoleto: boleto.fechaBoleto,
       idiomaTour: boleto.idiomaTour.toUpperCase(),
+      total: this.calcularTotal(boleto)
     };
   console.log('📍 1. Payload ANTES de enviar al servicio:', payloadBoleto);
 
