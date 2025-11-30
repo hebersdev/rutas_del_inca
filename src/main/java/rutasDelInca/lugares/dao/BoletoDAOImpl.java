@@ -169,43 +169,54 @@ public class BoletoDAOImpl implements BoletoDAO {
             boleto.setId_Boleto(rs.getLong("id_boleto"));
             boleto.setIdUsuario(rs.getLong("id_usuario"));
             boleto.setIdLugar(rs.getLong("id_lugar"));
-            boleto.setNombreLugar(rs.getString("nombre_lugar"));
 
-            String idiomaTour = rs.getString("idioma_tour");
-            if (idiomaTour != null) {
-                boleto.setIdiomaTour(IdiomaTour.valueOf(idiomaTour));
+            Date fechaVisita = rs.getDate("fecha_visita");
+            if (fechaVisita != null) {
+                boleto.setFechaBoleto(fechaVisita.toLocalDate());
             }
 
-            boleto.setCantidadAdultos(rs.getInt("cantidad_adultos"));
-            boleto.setCantidadNinos(rs.getInt("cantidad_ninos"));
+            boleto.setCantidadAdultos(rs.getInt("num_adultos"));
+            boleto.setCantidadNinos(rs.getInt("num_ninos"));
 
-            Date fechaBoleto = rs.getDate("fecha_boleto");
-            if (fechaBoleto != null) {
-                boleto.setFechaBoleto(fechaBoleto.toLocalDate());
+            String idioma = rs.getString("idioma");
+            if (idioma != null) {
+                boleto.setIdiomaTour(IdiomaTour.valueOf(idioma));
             }
 
-            boleto.setTotal(rs.getDouble("total"));
+            boleto.setTotal(rs.getDouble("precio_total"));
 
-            String estadoPago = rs.getString("estado_pago");
-            if (estadoPago != null) {
-                boleto.setEstadoPago(EstadoPago.valueOf(estadoPago));
+            String estado = rs.getString("estado");
+            if (estado != null) {
+                boleto.setEstadoPago(EstadoPago.valueOf(estado));
             }
 
-            Timestamp fechaPago = rs.getTimestamp("fecha_pago");
-            if (fechaPago != null) {
-                boleto.setFechaPago(fechaPago.toLocalDateTime());
+            Timestamp fechaCompra = rs.getTimestamp("fecha_compra");
+            if (fechaCompra != null) {
+                boleto.setFechaPago(fechaCompra.toLocalDateTime());
             }
 
-            boleto.setCodigoTransaccion(rs.getString("codigo_transaccion"));
-
-            String estadoBoleto = rs.getString("estado_boleto");
-            if (estadoBoleto != null) {
-                boleto.setEstadoBoleto(EstadoBoleto.valueOf(estadoBoleto));
+            try {
+                String codigoTransaccion = rs.getString("codigo_transaccion");
+                boleto.setCodigoTransaccion(codigoTransaccion);
+            } catch (SQLException e) {
+                boleto.setCodigoTransaccion("ORD-" + boleto.getId_Boleto());
             }
 
-            Date fechaUso = rs.getDate("fecha_uso");
-            if (fechaUso != null) {
-                boleto.setFechaUso(fechaUso.toLocalDate());
+            try {
+                String estadoBoleto = rs.getString("estado_boleto");
+                if (estadoBoleto != null) {
+                    boleto.setEstadoBoleto(EstadoBoleto.valueOf(estadoBoleto));
+                }
+            } catch (SQLException e) {
+                boleto.setEstadoBoleto(EstadoBoleto.DISPONIBLE);
+            }
+
+            try {
+                Date fechaUso = rs.getDate("fecha_uso");
+                if (fechaUso != null) {
+                    boleto.setFechaUso(fechaUso.toLocalDate());
+                }
+            } catch (SQLException e) {
             }
 
             return boleto;
