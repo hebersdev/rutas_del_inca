@@ -107,6 +107,8 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
 
     private Boleto insert(Boleto boleto) {
+        Lugar lugar = lugarDAO.findById(boleto.getIdLugar())
+                .orElseThrow(() -> new RuntimeException("Lugar no encontrado para ID: " + boleto.getIdLugar()));
         String codigoTransaccion = "ORD-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE) +
                 "-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
