@@ -11,6 +11,7 @@ import rutasDelInca.lugares.model.*;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 
@@ -106,9 +107,12 @@ public class BoletoDAOImpl implements BoletoDAO {
     }
 
     private Boleto insert(Boleto boleto) {
+        String codigoTransaccion = "ORD-" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE) +
+                "-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+
         String sql = "INSERT INTO boletos (id_usuario, id_lugar, fecha_visita, num_adultos, num_ninos, " +
-                "idioma, precio_total, estado, fecha_compra) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                "idioma, precio_total, estado, fecha_compra, codigo_transaccion) " + // AGREGAR COLUMNA
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -121,16 +125,17 @@ public class BoletoDAOImpl implements BoletoDAO {
             ps.setInt(5, boleto.getCantidadNinos());
             ps.setString(6, boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPAÑOL");
             ps.setDouble(7, boleto.getTotal());
-            ps.setString(8, "PAGADO"); // Estado directo como PAGADO
-            ps.setTimestamp(9, Timestamp.valueOf(java.time.LocalDateTime.now())); // Fecha actual
+            ps.setString(8, "PAGADO");
+            ps.setTimestamp(9, Timestamp.valueOf(java.time.LocalDateTime.now()));
+            ps.setString(10, codigoTransaccion); // AGREGAR CÓDIGO
             return ps;
         }, keyHolder);
 
         boleto.setId_Boleto(keyHolder.getKey().longValue());
+        boleto.setCodigoTransaccion(codigoTransaccion); // SETEAR EN EL OBJETO
         cargarRelaciones(boleto);
         return boleto;
     }
-
     private Boleto update(Boleto boleto) {
         String sql = "UPDATE boletos SET id_usuario = ?, id_lugar = ?, fecha_visita = ?, " +
                 "num_adultos = ?, num_ninos = ?, idioma = ?, precio_total = ?, estado = ?, " +
