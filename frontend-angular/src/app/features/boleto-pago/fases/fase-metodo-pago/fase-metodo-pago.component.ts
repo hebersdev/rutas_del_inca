@@ -160,6 +160,7 @@ export class FaseMetodoPagoComponent {
       fechaBoleto: boleto.fechaBoleto,
       idiomaTour: boleto.idiomaTour.toUpperCase(),
     };
+    console.log(' PAYLOAD CORREGIDO:', payloadBoleto);
 
     this.boletoService.crearBoleto(payloadBoleto).subscribe({
       next: (BoletoCreada) => {
