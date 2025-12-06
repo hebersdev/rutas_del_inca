@@ -43,6 +43,11 @@ public class LugarRestController {
         return lugarService.obtenerLugarPorId(id);
     }
 
+    @GetMapping("/slug/{slug}")
+    public Optional<Lugar> obtenerLugarPorSlug(@PathVariable String slug) {
+        return lugarService.obtenerLugarPorSlug(slug);
+    }
+
     @PostMapping
     public Lugar crearLugar(@Valid @RequestBody Lugar lugar) {
         return lugarService.guardarLugar(lugar);

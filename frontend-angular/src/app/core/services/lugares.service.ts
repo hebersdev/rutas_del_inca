@@ -28,6 +28,10 @@ export class LugaresService {
     return this.http.get<Lugar>(`${this.apiLugaresUrl}/${id}`);
   }
 
+  obtenerLugarPorSlug(slug: string): Observable<Lugar> {
+    return this.http.get<Lugar>(`${this.apiLugaresUrl}/slug/${slug}`);
+  }
+
   actualizarLugar(id: number, lugar: Lugar): Observable<Lugar> {
     return this.http.put<Lugar>(`${this.apiLugaresUrl}/${id}`, lugar);
   }

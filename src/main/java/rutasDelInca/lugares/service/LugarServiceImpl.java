@@ -58,6 +58,11 @@ public class LugarServiceImpl implements LugarService {
         lugar.setId_lugar(id);
         return lugarDAO.save(lugar);
     }
+    
+    @Override
+    public Optional<Lugar> obtenerLugarPorSlug(String slug) {
+        return lugarDAO.findBySlug(slug);
+    }
 
     @Override
     public boolean existsByNombre(String nombre) {

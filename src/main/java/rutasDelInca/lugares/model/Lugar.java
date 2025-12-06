@@ -19,6 +19,9 @@ public class Lugar {
     @Size(min = 3, max = 100, message = "El nombre debe tener entre 3 y 100 caracteres")
     private String nombre;
 
+    @Size(max = 255, message = "El slug no puede exceder 255 caracteres")
+    private String slug;
+
     private String descripcion;
 
     @NotEmpty(message = "Debes seleccionar la categoria del lugar")
@@ -94,6 +97,15 @@ public class Lugar {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+
+    public String getSlug() {
+        return slug;
+    }
+
+    public void setSlug(String slug) {
+        this.slug = slug;
+    }
+
 
     public Set<ActividadesLugar> getActividadesLugar() {
         return actividadesLugar;

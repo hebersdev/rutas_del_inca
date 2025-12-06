@@ -36,6 +36,18 @@ public class LugarDAOImpl implements LugarDAO {
     }
 
     @Override
+    public Optional<Lugar> findBySlug(String slug) {
+        String sql = "SELECT * FROM lugares WHERE slug = ?";
+        try {
+            Lugar lugar = jdbcTemplate.queryForObject(sql, new LugarRowMapper(), slug);
+            cargarColecciones(lugar);
+            return Optional.of(lugar);
+        } catch (EmptyResultDataAccessException e) {
+            return Optional.empty();
+        }
+    }
+
+    @Override
     public List<Lugar> findAll() {
         String sql = "SELECT * FROM lugares";
         List<Lugar> lugares = jdbcTemplate.query(sql, new LugarRowMapper());
@@ -53,23 +65,29 @@ public class LugarDAOImpl implements LugarDAO {
     }
 
     private Lugar insert(Lugar lugar) {
-        String sql = "INSERT INTO lugares (nombre, descripcion, precio, duracion_tour, imagen_url, detalle, link_direccion, control_cupos, stock_adulto, stock_nino) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        // Generar slug automáticamente si no existe
+        if (lugar.getSlug() == null || lugar.getSlug().isEmpty()) {
+            lugar.setSlug(generateSlug(lugar.getNombre()));
+        }
+        
+        String sql = "INSERT INTO lugares (nombre, slug, descripcion, precio, duracion_tour, imagen_url, detalle, link_direccion, control_cupos, stock_adulto, stock_nino) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
         KeyHolder keyHolder = new GeneratedKeyHolder();
         
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_lugar"});
             ps.setString(1, lugar.getNombre());
-            ps.setString(2, lugar.getDescripcion());
-            ps.setDouble(3, lugar.getPrecio());
-            ps.setInt(4, lugar.getDuracionTour());
-            ps.setString(5, lugar.getImagenUrl());
-            ps.setString(6, lugar.getDetalle());
-            ps.setString(7, lugar.getLinkDireccion());
-            ps.setBoolean(8, lugar.isControlCupos());
-            ps.setInt(9, lugar.getStockAdulto());
-            ps.setInt(10, lugar.getStockNino());
+            ps.setString(2, lugar.getSlug());
+            ps.setString(3, lugar.getDescripcion());
+            ps.setDouble(4, lugar.getPrecio());
+            ps.setInt(5, lugar.getDuracionTour());
+            ps.setString(6, lugar.getImagenUrl());
+            ps.setString(7, lugar.getDetalle());
+            ps.setString(8, lugar.getLinkDireccion());
+            ps.setBoolean(9, lugar.isControlCupos());
+            ps.setInt(10, lugar.getStockAdulto());
+            ps.setInt(11, lugar.getStockNino());
             return ps;
         }, keyHolder);
         
@@ -81,12 +99,18 @@ public class LugarDAOImpl implements LugarDAO {
     }
 
     private Lugar update(Lugar lugar) {
-        String sql = "UPDATE lugares SET nombre = ?, descripcion = ?, precio = ?, duracion_tour = ?, " +
+        // Generar slug automáticamente si no existe
+        if (lugar.getSlug() == null || lugar.getSlug().isEmpty()) {
+            lugar.setSlug(generateSlug(lugar.getNombre()));
+        }
+        
+        String sql = "UPDATE lugares SET nombre = ?, slug = ?, descripcion = ?, precio = ?, duracion_tour = ?, " +
                      "imagen_url = ?, detalle = ?, link_direccion = ?, control_cupos = ?, " +
                      "stock_adulto = ?, stock_nino = ? WHERE id_lugar = ?";
         
         jdbcTemplate.update(sql,
                 lugar.getNombre(),
+                lugar.getSlug(),
                 lugar.getDescripcion(),
                 lugar.getPrecio(),
                 lugar.getDuracionTour(),
@@ -208,6 +232,28 @@ public class LugarDAOImpl implements LugarDAO {
         }
     }
 
+    /**
+     * Genera un slug único a partir del nombre del lugar
+     * Convierte a minúsculas, elimina tildes y caracteres especiales
+     */
+    private String generateSlug(String nombre) {
+        if (nombre == null || nombre.isEmpty()) {
+            return "";
+        }
+        
+        return nombre
+            .toLowerCase()
+            .replaceAll("[áàäâ]", "a")
+            .replaceAll("[éèëê]", "e")
+            .replaceAll("[íìïî]", "i")
+            .replaceAll("[óòöô]", "o")
+            .replaceAll("[úùüû]", "u")
+            .replaceAll("[ñ]", "n")
+            .replaceAll("[^a-z0-9]+", "-")
+            .replaceAll("^-|-$", "")
+            .replaceAll("-+", "-");
+    }
+    
     private void cargarColecciones(Lugar lugar) {
         Long lugarId = lugar.getId_lugar();
         
@@ -293,6 +339,14 @@ public class LugarDAOImpl implements LugarDAO {
             Lugar lugar = new Lugar();
             lugar.setId_lugar(rs.getLong("id_lugar"));
             lugar.setNombre(rs.getString("nombre"));
+            
+            // Mapear slug con manejo seguro
+            try {
+                lugar.setSlug(rs.getString("slug"));
+            } catch (SQLException e) {
+                // Si la columna slug no existe aún, ignorar
+            }
+            
             lugar.setDescripcion(rs.getString("descripcion"));
             lugar.setPrecio(rs.getDouble("precio"));
             lugar.setDuracionTour(rs.getInt("duracion_tour"));

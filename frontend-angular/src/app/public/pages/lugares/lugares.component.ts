@@ -105,7 +105,9 @@ export class LugaresComponent implements OnInit {
     this.cargarLugaresPorCategoria(categoria.nombre.toUpperCase());
   }
 
-  verDetalles(id: number): void {
-    this.router.navigate(['/lugares', id]);
+  verDetalles(lugar: Lugar): void {
+    // Usar slug si está disponible, sino usa ID para compatibilidad
+    const param = lugar.slug || lugar.id_lugar;
+    this.router.navigate(['/lugares', param]);
   }
 }

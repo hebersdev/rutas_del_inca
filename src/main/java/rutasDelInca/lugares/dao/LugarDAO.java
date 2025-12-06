@@ -9,6 +9,7 @@ import java.util.Optional;
 public interface LugarDAO {
     
     Optional<Lugar> findById(Long id);
+    Optional<Lugar> findBySlug(String slug);
     List<Lugar> findAll();
     Lugar save(Lugar lugar);
     void deleteById(Long id);

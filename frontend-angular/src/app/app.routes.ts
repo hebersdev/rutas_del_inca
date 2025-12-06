@@ -18,7 +18,7 @@ import { VerificarComprobanteComponent } from './features/comprobantes/verificar
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'lugares/:id', component: DetalleLugarComponent },
+  { path: 'lugares/:slug', component: DetalleLugarComponent },
   { path: 'boleto-pago', component: BoletoPagoComponent, canActivate: [authGuard] },
   { path: 'mis-boletos', component: MisBoletosComponent, canActivate: [authGuard] },
 

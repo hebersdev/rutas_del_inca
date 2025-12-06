@@ -4,6 +4,7 @@ import { IdiomaTour } from "./idiomaTour";
 
 export interface Lugar {
   id_lugar: number;
+  slug?: string;
   nombre: string;
   descripcion: string;
   categoriaLugar: CategoriaLugar[];
@@ -26,6 +27,7 @@ export interface Lugar {
 
 export interface CreateLugarRequest {
   nombre: string;
+  slug?: string;
   descripcion: string;
   categoriaLugar: CategoriaLugar[];
   precio: number;

@@ -39,9 +39,14 @@ export class DetalleLugarComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (id) {
-      this.cargarLugar(id);
+    const slugOrId = this.route.snapshot.paramMap.get('slug');
+    if (slugOrId) {
+      // Intentar como slug primero, si es número usar ID (compatibilidad)
+      if (isNaN(Number(slugOrId))) {
+        this.cargarLugarPorSlug(slugOrId);
+      } else {
+        this.cargarLugar(Number(slugOrId));
+      }
     }
   }
 
@@ -49,10 +54,19 @@ export class DetalleLugarComponent implements OnInit {
     this.lugaresService.obtenerLugarPorId(id).subscribe({
       next: (data) => {
         this.lugar = data;
-        console.log('Lugar cargado en detalle:', data);
-        console.log('ID del lugar:', data.id_lugar);
+        console.log('Lugar cargado por ID:', data);
       },
       error: (err) => console.error('Error al cargar detalle del lugar', err),
+    });
+  }
+
+  cargarLugarPorSlug(slug: string): void {
+    this.lugaresService.obtenerLugarPorSlug(slug).subscribe({
+      next: (data) => {
+        this.lugar = data;
+        console.log('Lugar cargado por slug:', data);
+      },
+      error: (err) => console.error('Error al cargar detalle del lugar por slug', err),
     });
   }
 
