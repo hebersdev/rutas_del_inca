@@ -144,8 +144,18 @@ export class FaseMetodoPagoComponent {
     const lugar = this.BoletoDataService.lugarSeleccionado;
     const boleto = this.BoletoDataService.BoletoTemporal;
 
-    if (!lugar || !boleto) {
-      this.mensaje = 'Faltan datos para procesar la boleto.';
+    if (!lugar) {
+      this.mensaje = 'Error: No se ha seleccionado un lugar. Por favor vuelve atrás.';
+      return;
+    }
+
+    if (!lugar.id_lugar) {
+      this.mensaje = 'Error: Datos del lugar incompletos. Por favor vuelve atrás.';
+      return;
+    }
+
+    if (!boleto) {
+      this.mensaje = 'Faltan datos del boleto.';
       return;
     }
 
@@ -161,7 +171,6 @@ export class FaseMetodoPagoComponent {
       idiomaTour: boleto.idiomaTour.toUpperCase(),
       total: this.calcularTotal(boleto)
     };
-  console.log('📍 1. Payload ANTES de enviar al servicio:', payloadBoleto);
 
     this.boletoService.crearBoleto(payloadBoleto).subscribe({
       next: (BoletoCreada) => {

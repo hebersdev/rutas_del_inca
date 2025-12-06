@@ -125,7 +125,7 @@ public class BoletoDAOImpl implements BoletoDAO {
             ps.setDate(3, Date.valueOf(boleto.getFechaBoleto()));
             ps.setInt(4, boleto.getCantidadAdultos());
             ps.setInt(5, boleto.getCantidadNinos());
-            ps.setString(6, boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPAÑOL");
+            ps.setString(6, boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPANOL");
             ps.setDouble(7, boleto.getTotal());
             ps.setString(8, "PAGADO");
             ps.setTimestamp(9, Timestamp.valueOf(java.time.LocalDateTime.now()));
@@ -152,7 +152,7 @@ public class BoletoDAOImpl implements BoletoDAO {
                 Date.valueOf(boleto.getFechaBoleto()),
                 boleto.getCantidadAdultos(),
                 boleto.getCantidadNinos(),
-                boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPAÑOL",
+                boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPANOL",
                 boleto.getTotal(),
                 boleto.getEstadoPago() != null ? boleto.getEstadoPago().name() : "PAGADO",
                 boleto.getEstadoBoleto() != null ? boleto.getEstadoBoleto().name() : "DISPONIBLE",

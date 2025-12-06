@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 
 @JsonFormat(shape = JsonFormat.Shape.STRING)
 public enum IdiomaTour {
-    ESPAÑOL,
+    ESPANOL,
     INGLES,
     FRANCES,
     JAPONES,

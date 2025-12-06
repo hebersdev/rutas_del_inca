@@ -71,7 +71,7 @@ export class BoletoFormComponent implements OnInit {
 
   formatearIdioma(idioma: string): string {
     const formatos: any = {
-      'ESPAÑOL': 'Español',
+      'ESPANOL': 'Español',
       'INGLES': 'Inglés',
       'FRANCES': 'Francés',
       'JAPONES': 'Japonés',

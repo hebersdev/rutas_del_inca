@@ -36,5 +36,5 @@ build/
 .env
 .env.local
 .env.railway
-
+.env.railway.example
 
