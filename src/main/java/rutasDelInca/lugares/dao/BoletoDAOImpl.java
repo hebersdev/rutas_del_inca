@@ -189,7 +189,19 @@ public class BoletoDAOImpl implements BoletoDAO {
 
             String idioma = rs.getString("idioma");
             if (idioma != null) {
-                boleto.setIdiomaTour(IdiomaTour.valueOf(idioma));
+                String idiomaNormalizado = idioma
+                    .toUpperCase()
+                    .replace("Á", "A")
+                    .replace("É", "E")
+                    .replace("Í", "I")
+                    .replace("Ó", "O")
+                    .replace("Ú", "U");
+                
+                try {
+                    boleto.setIdiomaTour(IdiomaTour.valueOf(idiomaNormalizado));
+                } catch (IllegalArgumentException e) {
+                    boleto.setIdiomaTour(IdiomaTour.ESPANOL);
+                }
             }
 
             boleto.setTotal(rs.getDouble("precio_total"));
