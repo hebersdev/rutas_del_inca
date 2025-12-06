@@ -1,12 +1,18 @@
 package rutasDelInca.lugares.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Boleto {
 
+    @JsonProperty("id_Boleto")
     private Long id_Boleto;
+    
+    @JsonProperty("id_usuario")
     private Long id_usuario;
+    
+    @JsonProperty("id_lugar")
     private Long id_lugar;
     private String nombreLugar;
     private IdiomaTour idiomaTour;

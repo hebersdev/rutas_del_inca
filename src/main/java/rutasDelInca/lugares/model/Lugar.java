@@ -1,6 +1,7 @@
 package rutasDelInca.lugares.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.Set;
 
 public class Lugar {
     
+    @JsonProperty("id_lugar")
     private Long id_lugar;
 
     @NotBlank(message = "El nombre es obligatorio")
