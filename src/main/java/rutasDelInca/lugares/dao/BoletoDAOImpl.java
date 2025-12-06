@@ -155,9 +155,11 @@ public class BoletoDAOImpl implements BoletoDAO {
                 boleto.getIdiomaTour() != null ? boleto.getIdiomaTour().name() : "ESPANOL",
                 boleto.getTotal(),
                 boleto.getEstadoPago() != null ? boleto.getEstadoPago().name() : "PAGADO",
+                boleto.getFechaPago() != null ? Timestamp.valueOf(boleto.getFechaPago()) : Timestamp.valueOf(java.time.LocalDateTime.now()),
+                boleto.getCodigoTransaccion(),
+                boleto.getNombreLugar(),
                 boleto.getEstadoBoleto() != null ? boleto.getEstadoBoleto().name() : "DISPONIBLE",
                 boleto.getFechaUso() != null ? Date.valueOf(boleto.getFechaUso()) : null,
-                boleto.getFechaPago() != null ? Timestamp.valueOf(boleto.getFechaPago()) : Timestamp.valueOf(java.time.LocalDateTime.now()),
                 boleto.getId_Boleto());
 
         cargarRelaciones(boleto);
