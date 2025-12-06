@@ -40,7 +40,11 @@ export class MisBoletosComponent implements OnInit {
           ...ticket,
           isExpired: new Date(ticket.fechaBoleto) < now
         }))
-        .sort((a, b) => new Date(b.fechaBoleto).getTime() - new Date(a.fechaBoleto).getTime());
+        .sort((a, b) => {
+          const purchaseDateA = a.fechaPago ? new Date(a.fechaPago).getTime() : 0;
+          const purchaseDateB = b.fechaPago ? new Date(b.fechaPago).getTime() : 0;
+          return purchaseDateB - purchaseDateA;
+        });
 
       this.filteredTickets = [...this.tickets];
     });
