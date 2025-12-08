@@ -106,7 +106,6 @@ export class LugaresComponent implements OnInit {
   }
 
   verDetalles(lugar: Lugar): void {
-    // Usar slug si está disponible, sino usa ID para compatibilidad
     const param = lugar.slug || lugar.id_lugar;
     this.router.navigate(['/lugares', param]);
   }

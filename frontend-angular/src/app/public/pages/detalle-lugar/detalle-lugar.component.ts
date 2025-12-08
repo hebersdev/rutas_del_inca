@@ -41,7 +41,6 @@ export class DetalleLugarComponent implements OnInit {
   ngOnInit(): void {
     const slugOrId = this.route.snapshot.paramMap.get('slug');
     if (slugOrId) {
-      // Intentar como slug primero, si es número usar ID (compatibilidad)
       if (isNaN(Number(slugOrId))) {
         this.cargarLugarPorSlug(slugOrId);
       } else {

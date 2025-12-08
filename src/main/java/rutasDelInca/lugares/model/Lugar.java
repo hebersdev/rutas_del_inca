@@ -44,11 +44,10 @@ public class Lugar {
     @URL(message = "Debe ser una URL válida")
     private String imagenUrl;
 
-    @NotEmpty(message = "Debe ingresar un detalle")
+    @NotBlank(message = "Debe ingresar un detalle")
     @Size(max = 5000, message = "El detalle no puede exceder los 5000 caracteres")
     private String detalle;
 
-    @Size(min = 1, message = "Debes agregar al menos una actividad programada")
     private List<String> actividadesProgramadas = new ArrayList<>();
 
     private List<String> permitido = new ArrayList<>();
