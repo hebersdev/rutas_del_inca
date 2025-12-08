@@ -130,7 +130,11 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void deleteById(Long id) {
+        jdbcTemplate.update("DELETE FROM resenas WHERE id_lugar = ?", id);
+        jdbcTemplate.update("DELETE FROM boletos WHERE id_lugar = ?", id);
+        
         eliminarTodasLasColecciones(id);
+        
         String sql = "DELETE FROM lugares WHERE id_lugar = ?";
         jdbcTemplate.update(sql, id);
     }
