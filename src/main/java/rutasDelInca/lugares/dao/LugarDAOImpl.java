@@ -128,6 +128,119 @@ public class LugarDAOImpl implements LugarDAO {
         return lugar;
     }
     
+    @Override
+    public void deleteById(Long id) {
+        try {
+            jdbcTemplate.update("DELETE FROM resenas WHERE id_lugar = ?", id);
+            jdbcTemplate.update("DELETE FROM boletos WHERE id_lugar = ?", id);
+            
+            eliminarTodasLasColecciones(id);
+            
+            String sql = "DELETE FROM lugares WHERE id_lugar = ?";
+            jdbcTemplate.update(sql, id);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("ERROR DE DEBUG V3: " + e.getMessage());
+        }
+    }
+
+    private void guardarTodasLasColecciones(Lugar lugar) {
+        Long lugarId = lugar.getId_lugar();
+        
+        if (lugar.getCategoriaLugar() != null) {
+            saveCategorias(lugarId, lugar.getCategoriaLugar().stream().map(Enum::name).toList());
+        }
+        
+        if (lugar.getActividadesLugar() != null) {
+            saveActividades(lugarId, lugar.getActividadesLugar().stream().map(Enum::name).toList());
+        }
+        
+        if (lugar.getIdiomasTour() != null) {
+            saveIdiomas(lugarId, lugar.getIdiomasTour().stream().map(Enum::name).toList());
+        }
+        
+        saveActividadesProgramadas(lugarId, lugar.getActividadesProgramadas());
+        savePermitido(lugarId, lugar.getPermitido());
+        saveNoPermitido(lugarId, lugar.getNoPermitido());
+        saveNoAptoPara(lugarId, lugar.getNoAptoPara());
+        saveIncluye(lugarId, lugar.getIncluye());
+    }
+
+    private void eliminarTodasLasColecciones(Long lugarId) {
+        jdbcTemplate.update("DELETE FROM lugar_categorias WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM lugar_actividades WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM lugar_idiomas WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM actividades_programadas WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM permitido WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM no_permitido WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM no_apto_para WHERE id_lugar = ?", lugarId);
+        jdbcTemplate.update("DELETE FROM incluye WHERE id_lugar = ?", lugarId);
+    }
+
+    @Override
+    public void saveCategorias(Long lugarId, List<String> categorias) {
+        String sql = "INSERT INTO lugar_categorias (id_lugar, categoria) VALUES (?, ?)";
+        for (String categoria : categorias) {
+            jdbcTemplate.update(sql, lugarId, categoria);
+        }
+    }
+
+    @Override
+    public void saveActividades(Long lugarId, List<String> actividades) {
+        String sql = "INSERT INTO lugar_actividades (id_lugar, actividad) VALUES (?, ?)";
+        for (String actividad : actividades) {
+            jdbcTemplate.update(sql, lugarId, actividad);
+        }
+    }
+
+    @Override
+    public void saveIdiomas(Long lugarId, List<String> idiomas) {
+        String sql = "INSERT INTO lugar_idiomas (id_lugar, idioma) VALUES (?, ?)";
+        for (String idioma : idiomas) {
+            jdbcTemplate.update(sql, lugarId, idioma);
+        }
+    }
+
+    @Override
+    public void saveActividadesProgramadas(Long lugarId, List<String> actividades) {
+        String sql = "INSERT INTO actividades_programadas (id_lugar, actividad) VALUES (?, ?)";
+        for (String actividad : actividades) {
+            jdbcTemplate.update(sql, lugarId, actividad);
+        }
+    }
+
+    @Override
+    public void savePermitido(Long lugarId, List<String> items) {
+        String sql = "INSERT INTO permitido (id_lugar, item) VALUES (?, ?)";
+        for (String item : items) {
+            jdbcTemplate.update(sql, lugarId, item);
+        }
+    }
+
+    @Override
+    public void saveNoPermitido(Long lugarId, List<String> items) {
+        String sql = "INSERT INTO no_permitido (id_lugar, item) VALUES (?, ?)";
+        for (String item : items) {
+            jdbcTemplate.update(sql, lugarId, item);
+        }
+    }
+
+    @Override
+    public void saveNoAptoPara(Long lugarId, List<String> items) {
+        String sql = "INSERT INTO no_apto_para (id_lugar, restriccion) VALUES (?, ?)";
+        for (String item : items) {
+            jdbcTemplate.update(sql, lugarId, item);
+        }
+    }
+
+    @Override
+    public void saveIncluye(Long lugarId, List<String> items) {
+        String sql = "INSERT INTO incluye (id_lugar, item) VALUES (?, ?)";
+        for (String item : items) {
+            jdbcTemplate.update(sql, lugarId, item);
+        }
+    }
+    
     private void cargarColecciones(Lugar lugar) {
         Long lugarId = lugar.getId_lugar();
         
