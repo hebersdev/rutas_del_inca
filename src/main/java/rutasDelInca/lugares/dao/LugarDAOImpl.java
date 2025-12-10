@@ -227,7 +227,7 @@ public class LugarDAOImpl implements LugarDAO {
 
     @Override
     public void saveNoAptoPara(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO no_apto_para (id_lugar, restriccion) VALUES (?, ?)";
+        String sql = "INSERT INTO no_apto_para (id_lugar, item) VALUES (?, ?)";
         for (String item : items) {
             jdbcTemplate.update(sql, lugarId, item);
         }
