@@ -10,9 +10,8 @@ Con el objetivo de mejorar la eficiencia operativa y la experiencia del usuario,
 🛠️ Tecnologías Utilizadas
 Frontend:
 Angular
-Font Awesome
 
 Backend:
 Spring Boot
-JPA / Hibernate
 MySQL
+
