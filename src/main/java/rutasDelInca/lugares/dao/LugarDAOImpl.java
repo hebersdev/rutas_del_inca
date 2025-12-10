@@ -65,31 +65,31 @@ public class LugarDAOImpl implements LugarDAO {
     }
 
     private Lugar insert(Lugar lugar) {
-        // Generar slug automáticamente si no existe
-        if (lugar.getSlug() == null || lugar.getSlug().isEmpty()) {
-            lugar.setSlug(generateSlug(lugar.getNombre()));
-        }
         
         String sql = "INSERT INTO lugares (nombre, slug, descripcion, precio, duracion_tour, imagen_url, detalle, link_direccion, control_cupos, stock_adulto, stock_nino) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
         KeyHolder keyHolder = new GeneratedKeyHolder();
         
-        jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_lugar"});
-            ps.setString(1, lugar.getNombre());
-            ps.setString(2, lugar.getSlug());
-            ps.setString(3, lugar.getDescripcion());
-            ps.setDouble(4, lugar.getPrecio());
-            ps.setInt(5, lugar.getDuracionTour());
-            ps.setString(6, lugar.getImagenUrl());
-            ps.setString(7, lugar.getDetalle());
-            ps.setString(8, lugar.getLinkDireccion());
-            ps.setBoolean(9, lugar.isControlCupos());
-            ps.setInt(10, lugar.getStockAdulto());
-            ps.setInt(11, lugar.getStockNino());
-            return ps;
-        }, keyHolder);
+        try {
+            jdbcTemplate.update(connection -> {
+                PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id_lugar"});
+                ps.setString(1, lugar.getNombre());
+                ps.setString(2, lugar.getSlug());
+                ps.setString(3, lugar.getDescripcion());
+                ps.setDouble(4, lugar.getPrecio());
+                ps.setInt(5, lugar.getDuracionTour());
+                ps.setString(6, lugar.getImagenUrl());
+                ps.setString(7, lugar.getDetalle());
+                ps.setString(8, lugar.getLinkDireccion());
+                ps.setBoolean(9, lugar.isControlCupos());
+                ps.setInt(10, lugar.getStockAdulto());
+                ps.setInt(11, lugar.getStockNino());
+                return ps;
+            }, keyHolder);
+        } catch (Exception e) {
+             throw new RuntimeException("Error al insertar lugar: " + e.getMessage());
+        }
         
         lugar.setId_lugar(keyHolder.getKey().longValue());
         
@@ -99,168 +99,33 @@ public class LugarDAOImpl implements LugarDAO {
     }
 
     private Lugar update(Lugar lugar) {
-        // Generar slug automáticamente si no existe
-        if (lugar.getSlug() == null || lugar.getSlug().isEmpty()) {
-            lugar.setSlug(generateSlug(lugar.getNombre()));
-        }
         
         String sql = "UPDATE lugares SET nombre = ?, slug = ?, descripcion = ?, precio = ?, duracion_tour = ?, " +
                      "imagen_url = ?, detalle = ?, link_direccion = ?, control_cupos = ?, " +
                      "stock_adulto = ?, stock_nino = ? WHERE id_lugar = ?";
         
-        jdbcTemplate.update(sql,
-                lugar.getNombre(),
-                lugar.getSlug(),
-                lugar.getDescripcion(),
-                lugar.getPrecio(),
-                lugar.getDuracionTour(),
-                lugar.getImagenUrl(),
-                lugar.getDetalle(),
-                lugar.getLinkDireccion(),
-                lugar.isControlCupos(),
-                lugar.getStockAdulto(),
-                lugar.getStockNino(),
-                lugar.getId_lugar());
+        try {
+            jdbcTemplate.update(sql,
+                    lugar.getNombre(),
+                    lugar.getSlug(),
+                    lugar.getDescripcion(),
+                    lugar.getPrecio(),
+                    lugar.getDuracionTour(),
+                    lugar.getImagenUrl(),
+                    lugar.getDetalle(),
+                    lugar.getLinkDireccion(),
+                    lugar.isControlCupos(),
+                    lugar.getStockAdulto(),
+                    lugar.getStockNino(),
+                    lugar.getId_lugar());
+        } catch (Exception e) {
+            throw new RuntimeException("Error al actualizar lugar: " + e.getMessage());
+        }
         
         eliminarTodasLasColecciones(lugar.getId_lugar());
         guardarTodasLasColecciones(lugar);
         
         return lugar;
-    }
-
-    @Override
-    public void deleteById(Long id) {
-        try {
-            jdbcTemplate.update("DELETE FROM resenas WHERE id_lugar = ?", id);
-            jdbcTemplate.update("DELETE FROM boletos WHERE id_lugar = ?", id);
-            
-            eliminarTodasLasColecciones(id);
-            
-            String sql = "DELETE FROM lugares WHERE id_lugar = ?";
-            jdbcTemplate.update(sql, id);
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("ERROR DE DEBUG V3: " + e.getMessage());
-        }
-    }
-
-    private void guardarTodasLasColecciones(Lugar lugar) {
-        Long lugarId = lugar.getId_lugar();
-        
-        if (lugar.getCategoriaLugar() != null) {
-            saveCategorias(lugarId, lugar.getCategoriaLugar().stream().map(Enum::name).toList());
-        }
-        
-        if (lugar.getActividadesLugar() != null) {
-            saveActividades(lugarId, lugar.getActividadesLugar().stream().map(Enum::name).toList());
-        }
-        
-        if (lugar.getIdiomasTour() != null) {
-            saveIdiomas(lugarId, lugar.getIdiomasTour().stream().map(Enum::name).toList());
-        }
-        
-        saveActividadesProgramadas(lugarId, lugar.getActividadesProgramadas());
-        savePermitido(lugarId, lugar.getPermitido());
-        saveNoPermitido(lugarId, lugar.getNoPermitido());
-        saveNoAptoPara(lugarId, lugar.getNoAptoPara());
-        saveIncluye(lugarId, lugar.getIncluye());
-    }
-
-    private void eliminarTodasLasColecciones(Long lugarId) {
-        jdbcTemplate.update("DELETE FROM lugar_categorias WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_actividades WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM lugar_idiomas WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM actividades_programadas WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM permitido WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM no_permitido WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM no_apto_para WHERE id_lugar = ?", lugarId);
-        jdbcTemplate.update("DELETE FROM incluye WHERE id_lugar = ?", lugarId);
-    }
-
-    @Override
-    public void saveCategorias(Long lugarId, List<String> categorias) {
-        String sql = "INSERT INTO lugar_categorias (id_lugar, categoria) VALUES (?, ?)";
-        for (String categoria : categorias) {
-            jdbcTemplate.update(sql, lugarId, categoria);
-        }
-    }
-
-    @Override
-    public void saveActividades(Long lugarId, List<String> actividades) {
-        String sql = "INSERT INTO lugar_actividades (id_lugar, actividad) VALUES (?, ?)";
-        for (String actividad : actividades) {
-            jdbcTemplate.update(sql, lugarId, actividad);
-        }
-    }
-
-    @Override
-    public void saveIdiomas(Long lugarId, List<String> idiomas) {
-        String sql = "INSERT INTO lugar_idiomas (id_lugar, idioma) VALUES (?, ?)";
-        for (String idioma : idiomas) {
-            jdbcTemplate.update(sql, lugarId, idioma);
-        }
-    }
-
-    @Override
-    public void saveActividadesProgramadas(Long lugarId, List<String> actividades) {
-        String sql = "INSERT INTO actividades_programadas (id_lugar, actividad) VALUES (?, ?)";
-        for (String actividad : actividades) {
-            jdbcTemplate.update(sql, lugarId, actividad);
-        }
-    }
-
-    @Override
-    public void savePermitido(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO permitido (id_lugar, item) VALUES (?, ?)";
-        for (String item : items) {
-            jdbcTemplate.update(sql, lugarId, item);
-        }
-    }
-
-    @Override
-    public void saveNoPermitido(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO no_permitido (id_lugar, item) VALUES (?, ?)";
-        for (String item : items) {
-            jdbcTemplate.update(sql, lugarId, item);
-        }
-    }
-
-    @Override
-    public void saveNoAptoPara(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO no_apto_para (id_lugar, restriccion) VALUES (?, ?)";
-        for (String item : items) {
-            jdbcTemplate.update(sql, lugarId, item);
-        }
-    }
-
-    @Override
-    public void saveIncluye(Long lugarId, List<String> items) {
-        String sql = "INSERT INTO incluye (id_lugar, item) VALUES (?, ?)";
-        for (String item : items) {
-            jdbcTemplate.update(sql, lugarId, item);
-        }
-    }
-
-    /**
-     * Genera un slug único a partir del nombre del lugar
-     * Convierte a minúsculas, elimina tildes y caracteres especiales
-     */
-    private String generateSlug(String nombre) {
-        if (nombre == null || nombre.isEmpty()) {
-            return "";
-        }
-        
-        return nombre
-            .toLowerCase()
-            .replaceAll("[áàäâ]", "a")
-            .replaceAll("[éèëê]", "e")
-            .replaceAll("[íìïî]", "i")
-            .replaceAll("[óòöô]", "o")
-            .replaceAll("[úùüû]", "u")
-            .replaceAll("[ñ]", "n")
-            .replaceAll("[^a-z0-9]+", "-")
-            .replaceAll("^-|-$", "")
-            .replaceAll("-+", "-");
     }
     
     private void cargarColecciones(Lugar lugar) {

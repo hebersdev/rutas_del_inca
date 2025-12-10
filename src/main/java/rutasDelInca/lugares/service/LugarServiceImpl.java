@@ -23,7 +23,13 @@ public class LugarServiceImpl implements LugarService {
 
     @Override
     public Lugar guardarLugar(Lugar lugar) {
-
+        String slug = generateSlug(lugar.getNombre());
+        
+        if (lugarDAO.findBySlug(slug).isPresent()) {
+           throw new RuntimeException("El nombre del lugar genera un link (slug) que ya existe. Por favor elige otro nombre.");
+        }
+        
+        lugar.setSlug(slug);
         return lugarDAO.save(lugar);
     }
 
@@ -55,6 +61,18 @@ public class LugarServiceImpl implements LugarService {
         Lugar existente = lugarDAO.findById(id)
                 .orElseThrow(() -> new RuntimeException("Lugar no encontrado con id: " + id));
 
+        if (!existente.getNombre().equalsIgnoreCase(lugar.getNombre())) {
+            String newSlug = generateSlug(lugar.getNombre());
+            Optional<Lugar> slugConflict = lugarDAO.findBySlug(newSlug);
+            
+            if (slugConflict.isPresent() && !slugConflict.get().getId_lugar().equals(id)) {
+                throw new RuntimeException("El nuevo nombre genera un link (slug) que ya está en uso por otro lugar.");
+            }
+            lugar.setSlug(newSlug);
+        } else {
+            lugar.setSlug(existente.getSlug());
+        }
+
         lugar.setId_lugar(id);
         return lugarDAO.save(lugar);
     }
@@ -69,5 +87,23 @@ public class LugarServiceImpl implements LugarService {
   
         return lugarDAO.findAll().stream()
                 .anyMatch(l -> l.getNombre().equalsIgnoreCase(nombre));
+    }
+
+    private String generateSlug(String nombre) {
+        if (nombre == null || nombre.isEmpty()) {
+            return "";
+        }
+        
+        return nombre
+            .toLowerCase()
+            .replaceAll("[áàäâ]", "a")
+            .replaceAll("[éèëê]", "e")
+            .replaceAll("[íìïî]", "i")
+            .replaceAll("[óòöô]", "o")
+            .replaceAll("[úùüû]", "u")
+            .replaceAll("[ñ]", "n")
+            .replaceAll("[^a-z0-9]+", "-")
+            .replaceAll("^-|-$", "")
+            .replaceAll("-+", "-");
     }
 }
