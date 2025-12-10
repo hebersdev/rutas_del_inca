@@ -63,7 +63,7 @@ public class BoletoDAOImpl implements BoletoDAO {
 
     @Override
     public List<Boleto> findByUsuarioId(Long usuarioId) {
-        String sql = "SELECT * FROM boletos WHERE id_usuario = ?";
+        String sql = "SELECT * FROM boletos WHERE id_usuario = ? ORDER BY id_boleto DESC";
         List<Boleto> boletos = jdbcTemplate.query(sql, new BoletoRowMapper(), usuarioId);
         boletos.forEach(this::cargarRelaciones);
         return boletos;
