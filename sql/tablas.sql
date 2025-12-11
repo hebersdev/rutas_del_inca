@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS usuario_roles (
 CREATE TABLE IF NOT EXISTS lugares (
     id_lugar BIGINT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) UNIQUE,
     descripcion TEXT,
     precio DECIMAL(10, 2),
     duracion_tour INT,
@@ -104,6 +105,10 @@ CREATE TABLE IF NOT EXISTS boletos (
     precio_total DECIMAL(10, 2) NOT NULL,
     estado VARCHAR(50) DEFAULT 'PENDIENTE',
     fecha_compra DATETIME DEFAULT CURRENT_TIMESTAMP,
+    codigo_transaccion VARCHAR(255),
+    nombre_lugar VARCHAR(255),
+    estado_boleto VARCHAR(50) DEFAULT 'DISPONIBLE',
+    fecha_uso DATE,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
     FOREIGN KEY (id_lugar) REFERENCES lugares(id_lugar) ON DELETE CASCADE
 );
