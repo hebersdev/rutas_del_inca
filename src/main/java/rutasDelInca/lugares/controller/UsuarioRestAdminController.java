@@ -3,11 +3,10 @@ package rutasDelInca.lugares.controller;
 import org.springframework.validation.annotation.Validated;
 import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.Usuario;
-import rutasDelInca.lugares.repository.ValidacionActualizacion;
-import rutasDelInca.lugares.repository.ValidacionCreacion;
+import rutasDelInca.lugares.validation.ValidacionActualizacion;
+import rutasDelInca.lugares.validation.ValidacionCreacion;
 import rutasDelInca.lugares.service.RoleService;
 import rutasDelInca.lugares.service.UsuarioService;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,8 +14,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @RestController
-@RequestMapping("/admin/usuarios")
-@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/api/usuarios")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class UsuarioRestAdminController {
 
     private final UsuarioService usuarioService;
@@ -46,12 +45,12 @@ public class UsuarioRestAdminController {
     public ResponseEntity<?> obtenerUsuario(@PathVariable Long id) {
         try {
             Usuario usuario = usuarioService.obtenerUsuarioPorId(id)
-                    .orElseThrow(() -> new EntityNotFoundException("No se encontró el usuario."));
+                    .orElseThrow(() -> new RuntimeException("No se encontró el usuario."));
             Map<String, Object> response = new HashMap<>();
             response.put("usuario", usuario);
             response.put("roles", roleService.listarRoles());
             return ResponseEntity.ok(response);
-        } catch (EntityNotFoundException e) {
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -105,7 +104,7 @@ public class UsuarioRestAdminController {
     public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @Validated(ValidacionActualizacion.class) @RequestBody Usuario usuarioRequest) {
         try {
             Usuario usuarioExistente = usuarioService.obtenerUsuarioPorId(id)
-                    .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
+                    .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
             Map<String, Object> errors = new HashMap<>();
 
             if (!usuarioExistente.getEmail().equals(usuarioRequest.getEmail()) &&
@@ -138,10 +137,10 @@ public class UsuarioRestAdminController {
 
             usuarioService.guardarUsuario(usuarioExistente);
             Usuario usuarioActualizado = usuarioService.obtenerUsuarioPorId(id)
-                    .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado después de actualizar"));
+                    .orElseThrow(() -> new RuntimeException("Usuario no encontrado después de actualizar"));
             return ResponseEntity.ok(usuarioActualizado);
 
-        } catch (EntityNotFoundException e) {
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -153,10 +152,10 @@ public class UsuarioRestAdminController {
     public ResponseEntity<?> eliminarUsuario(@PathVariable Long id) {
         try {
             Usuario usuario = usuarioService.obtenerUsuarioPorId(id)
-                    .orElseThrow(() -> new EntityNotFoundException("No se encontró el usuario."));
+                    .orElseThrow(() -> new RuntimeException("No se encontró el usuario."));
             usuarioService.eliminarUsuario(id);
             return ResponseEntity.ok().body("Usuario eliminado correctamente");
-        } catch (EntityNotFoundException e) {
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

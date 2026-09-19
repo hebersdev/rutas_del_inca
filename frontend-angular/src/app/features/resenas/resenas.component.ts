@@ -88,8 +88,7 @@ export class ResenasComponent implements OnInit {
     this.boletoService.ObtenerMisBoletos().subscribe({
       next: (boletos) => {
         this.boletosUsuario = boletos.filter(boleto => {
-          const lugarId = boleto.lugar?.idLugar || boleto.lugar?.id_lugar;
-          return lugarId === this.idLugar;
+          const lugarId = boleto.lugar?.id_lugar || boleto.id_lugar || boleto.lugar?.idLugar;          return lugarId === this.idLugar;
         });
         
         this.cargandoBoletos = false;

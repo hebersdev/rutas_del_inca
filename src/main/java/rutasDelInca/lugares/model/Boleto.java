@@ -1,61 +1,32 @@
 package rutasDelInca.lugares.model;
 
-import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "Boletos")
 public class Boleto {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_Boleto")
+    @JsonProperty("id_Boleto")
     private Long id_Boleto;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_usuario")
-    private Usuario usuario;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_lugar")
-    private Lugar lugar;
-
-    @Column(name = "nombre_lugar", nullable = true, length = 255)
+    
+    @JsonProperty("id_usuario")
+    private Long id_usuario;
+    
+    @JsonProperty("id_lugar")
+    private Long id_lugar;
     private String nombreLugar;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "idioma_tour", nullable = false, length = 50)
     private IdiomaTour idiomaTour;
-
-    @Column(name = "cantidad_adultos", nullable = false)
     private int cantidadAdultos;
-
-    @Column(name = "cantidad_ninos", nullable = false)
     private int cantidadNinos;
-
-    @Column(name = "fecha_Boleto", nullable = false)
     private LocalDate fechaBoleto;
-
-    @Column(nullable = false)
     private double total;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "estado_pago", nullable = false, length = 20)
     private EstadoPago estadoPago;
-
-    @Column(name = "fecha_pago")
     private LocalDateTime fechaPago;
-
-    @Column(name = "codigo_transaccion", length = 500)
     private String codigoTransaccion;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "estado_boleto", nullable = false)
     private EstadoBoleto estadoBoleto = EstadoBoleto.DISPONIBLE;
-
-    @Column(name = "fecha_uso")
     private LocalDate fechaUso;
+    private Usuario usuario;
+    private Lugar lugar;
 
     public Boleto() {
     }
@@ -68,12 +39,31 @@ public class Boleto {
         this.id_Boleto = id_Boleto;
     }
 
+    public Long getIdUsuario() {
+        return id_usuario;
+    }
+
+    public void setIdUsuario(Long id_usuario) {
+        this.id_usuario = id_usuario;
+    }
+
+    public Long getIdLugar() {
+        return id_lugar;
+    }
+
+    public void setIdLugar(Long id_lugar) {
+        this.id_lugar = id_lugar;
+    }
+
     public Usuario getUsuario() {
         return usuario;
     }
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+        if (usuario != null) {
+            this.id_usuario = usuario.getIdUsuario();
+        }
     }
 
     public Lugar getLugar() {
@@ -82,6 +72,9 @@ public class Boleto {
 
     public void setLugar(Lugar lugar) {
         this.lugar = lugar;
+        if (lugar != null) {
+            this.id_lugar = lugar.getId_lugar();
+        }
     }
 
     public String getNombreLugar() {
@@ -170,5 +163,25 @@ public class Boleto {
 
     public void setFechaUso(LocalDate fechaUso) {
         this.fechaUso = fechaUso;
+    }
+
+    @Override
+    public String toString() {
+        return "Boleto{" +
+                "id_Boleto=" + id_Boleto +
+                ", id_usuario=" + id_usuario +
+                ", id_lugar=" + id_lugar +
+                ", nombreLugar='" + nombreLugar + '\'' +
+                ", idiomaTour=" + idiomaTour +
+                ", cantidadAdultos=" + cantidadAdultos +
+                ", cantidadNinos=" + cantidadNinos +
+                ", fechaBoleto=" + fechaBoleto +
+                ", total=" + total +
+                ", estadoPago=" + estadoPago +
+                ", fechaPago=" + fechaPago +
+                ", codigoTransaccion='" + codigoTransaccion + '\'' +
+                ", estadoBoleto=" + estadoBoleto +
+                ", fechaUso=" + fechaUso +
+                '}';
     }
 }

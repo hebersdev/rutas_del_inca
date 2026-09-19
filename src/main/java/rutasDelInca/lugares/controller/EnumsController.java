@@ -10,7 +10,7 @@ import rutasDelInca.lugares.model.IdiomaTour;
 import java.util.HashMap;
 import java.util.Map;
 
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 
 @RestController
 public class EnumsController {

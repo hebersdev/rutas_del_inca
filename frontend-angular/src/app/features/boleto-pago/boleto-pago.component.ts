@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, registerLocaleData } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { FaseDatosComponent } from './fases/fase-datos/fase-datos.component';
 import { FaseConfirmacionComponent } from './fases/fase-confirmacion/fase-confirmacion.component';
 import { FaseMetodoPagoComponent } from './fases/fase-metodo-pago/fase-metodo-pago.component';
 import { Boleto } from '../../models/boleto';
 import { BoletoDataService } from '../../core/services/boleto-data.service';
 import { BoletoService } from '../../core/services/boleto.service';
-import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 
 registerLocaleData(localeEs);
@@ -39,10 +39,16 @@ export class BoletoPagoComponent implements OnInit {
 
   constructor(
     public ticketDataService: BoletoDataService,
-    private ticketService: BoletoService
+    private ticketService: BoletoService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
+    if (!this.ticketDataService.lugarSeleccionado || !this.ticketDataService.BoletoTemporal) {
+      this.router.navigate(['/lugares']);
+      return;
+    }
+
     this.ticketData = this.ticketDataService.BoletoTemporal;
   }
 
@@ -103,10 +109,16 @@ export class BoletoPagoComponent implements OnInit {
     if (!idioma) return '';
     
     const idiomas: { [key: string]: string } = {
-      'es': 'Español',
-      'en': 'Inglés',
-      'fr': 'Francés',
-      'de': 'Alemán'
+      'ESPANOL': 'Español',
+      'espanol': 'Español',
+      'INGLES': 'Inglés',
+      'ingles': 'Inglés',
+      'FRANCES': 'Francés',
+      'frances': 'Francés',
+      'JAPONES': 'Japonés',
+      'japones': 'Japonés',
+      'PORTUGUES': 'Portugués',
+      'portugues': 'Portugués'
     };
     
     return idiomas[idioma] || idioma;

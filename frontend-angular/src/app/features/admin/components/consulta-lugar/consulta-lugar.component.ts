@@ -92,18 +92,18 @@ export class ConsultaLugarComponent {
     this.enrutador.navigate(['/administracion/registroLugar', lugar.id_lugar]);
   }
 
-  eliminarLugar(id: number): void {
-    if (confirm('¿Estás seguro de que quieres eliminar este lugar?')) {
-      this.servicioLugares.eliminarLugar(id).subscribe({
-        next: () => {
-          this.lugares = this.lugares.filter(l => l.id_lugar !== id);
-        },
-        error: (error) => {
-          this.mensajeError = 'Error al eliminar el lugar: ' + error.message;
-          console.error('Error:', error);
-        }
-      });
-    }
+  eliminarLugar(param: any): void {
+    const id = typeof param === 'number' ? param : param.id_lugar; 
+
+    this.servicioLugares.eliminarLugar(id).subscribe({
+      next: () => {
+        this.lugares = this.lugares.filter(l => l.id_lugar !== id);
+      },
+      error: (error) => {
+        this.mensajeError = 'Error al eliminar el lugar: ' + error.message;
+        console.error('Error:', error);
+      }
+    });
   }
 
   obtenerCadenaCategorias(categorias: any[]): string {

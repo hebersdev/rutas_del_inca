@@ -2,7 +2,6 @@ package rutasDelInca.lugares.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -14,8 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.cors.CorsConfiguration;
-import rutasDelInca.lugares.service.CustomOAuth2UserService;
-import rutasDelInca.lugares.service.CustomOidcUserService;
+import org.springframework.beans.factory.annotation.Value;
 import java.util.List;
 
 @Configuration
@@ -24,17 +22,8 @@ public class SecurityConfig {
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    @Lazy
-    @Autowired
-    private CustomOAuth2UserService customOAuth2UserService;
-
-    @Lazy
-    @Autowired
-    private CustomOidcUserService customOidcUserService;
-
-    @Lazy
-    @Autowired
-    private OAuth2AuthenticationSuccessHandler oauth2SuccessHandler;
+    @Value("${spring.web.cors.allowed-origins:${FRONTEND_URL:https://rutasdelinca.vercel.app}}")
+    private String allowedOrigins;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -42,7 +31,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
-                    config.setAllowedOrigins(List.of("http://localhost:4200"));
+                    config.setAllowedOrigins(List.of(allowedOrigins.split("\\s*,\\s*")));
                     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     config.setAllowedHeaders(List.of("*"));
                     config.setAllowCredentials(true);
@@ -51,23 +40,14 @@ public class SecurityConfig {
                 }))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**", "/oauth2/**", "/login/**", "/error").permitAll()
+                        .requestMatchers("/auth/**", "/error").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/lugares/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/lugares/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/lugares/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/lugares/**").hasRole("ADMIN")
-                        .requestMatchers("/resenas/lugar/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/lugares/**", "/api/enums/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/lugares/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/lugares/**").hasRole("ADMIN")
+                        .requestMatchers("/api/resenas/lugar/**").permitAll()
                         .anyRequest().authenticated()
-                )
-                .oauth2Login(oauth2 -> oauth2
-                        .loginPage("http://localhost:4200/login")
-                        .userInfoEndpoint(userInfo -> userInfo
-                                .userService(customOAuth2UserService)
-                                .oidcUserService(customOidcUserService)
-                        )
-                        .successHandler(oauth2SuccessHandler)
-                        .failureUrl("http://localhost:4200/login?error=true")
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

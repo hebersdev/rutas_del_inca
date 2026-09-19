@@ -144,8 +144,18 @@ export class FaseMetodoPagoComponent {
     const lugar = this.BoletoDataService.lugarSeleccionado;
     const boleto = this.BoletoDataService.BoletoTemporal;
 
-    if (!lugar || !boleto) {
-      this.mensaje = 'Faltan datos para procesar la boleto.';
+    if (!lugar) {
+      this.mensaje = 'Error: No se ha seleccionado un lugar. Por favor vuelve atrás.';
+      return;
+    }
+
+    if (!lugar.id_lugar) {
+      this.mensaje = 'Error: Datos del lugar incompletos. Por favor vuelve atrás.';
+      return;
+    }
+
+    if (!boleto) {
+      this.mensaje = 'Faltan datos del boleto.';
       return;
     }
 
@@ -153,33 +163,26 @@ export class FaseMetodoPagoComponent {
     this.mensaje = 'Procesando pago';
 
     const payloadBoleto = {
-      lugar: { id_lugar: lugar.id_lugar },
+      id_lugar: lugar.id_lugar,
       nombreLugar: lugar.nombre,
       cantidadAdultos: boleto.cantidadAdultos,
       cantidadNinos: boleto.cantidadNinos,
       fechaBoleto: boleto.fechaBoleto,
-      idiomaTour: boleto.idiomaTour,
-      total: this.calcularTotal(boleto),
-      estadoPago: 'PAGADO',
-      metodoPago: metodoPagoId,
-      ...(metodoPagoId === 'tarjeta-credito-debito' && {
-        datosPago: {
-          ultimosDigitos: this.datosTarjeta.numero.slice(-4),
-          tipoTarjeta: this.tipoTarjeta
-        }
-      })
+      idiomaTour: boleto.idiomaTour.toUpperCase(),
+      total: this.calcularTotal(boleto)
     };
 
     this.boletoService.crearBoleto(payloadBoleto).subscribe({
       next: (BoletoCreada) => {
         this.cargando = false;
+        console.log('📍 2. Respuesta DEL BACKEND:', BoletoCreada);
+
         this.mensaje = 'Boleto adquirido exitosamente.';
-        this.BoletoDataService.BoletoTemporal = BoletoCreada;
 
         if (BoletoCreada && BoletoCreada.id_Boleto) {
           this.pagoExitoso.emit(BoletoCreada.id_Boleto);
         } else {
-          this.mensaje = 'Error: No se pudo obtener el ID del boleto.';
+          this.mensaje = 'Error: No se pudo obtener el Id del boleto.';
         }
       },
       error: (err) => {

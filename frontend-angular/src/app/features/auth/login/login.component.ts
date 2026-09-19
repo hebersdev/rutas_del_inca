@@ -1,28 +1,23 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { OAuth2Service } from '../oAuth2.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { InputOtpModule } from 'primeng/inputotp';
 
 @Component({
   selector: 'app-auth',
-  imports: [CommonModule, FormsModule, InputOtpModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent implements OnInit {
 
-  modo: 'login' | 'registro' | 'verificacion' = 'login';
+  modo: 'login' | 'registro' = 'login';
   email: string = '';
   password: string = '';
   nombre: string = '';
-  codigo: string = '';
   mensaje: string = '';
   cargando: boolean = false;
-  countdown: number = 0;
-  intervaloCountdown: any;
   returnUrl: string = '/';
   
   passwordRequirements = {
@@ -34,8 +29,7 @@ export class LoginComponent implements OnInit {
   };
 
   constructor(
-    private authService: AuthService, 
-    private oauthService: OAuth2Service,
+    private authService: AuthService,
     private router: Router,
     private route: ActivatedRoute
   ) {}
@@ -70,36 +64,12 @@ export class LoginComponent implements OnInit {
     };
 
     this.authService.registrarUsuario(datosRegistro).subscribe({
-      next: (respuesta: any) => {
-        this.mensaje = respuesta.mensaje || 'Registro exitoso. Verifica tu email.'; 
-        this.cargando = false;
-        this.modo = 'verificacion';
-        this.iniciarCountdown();
-      },
-      error: (error) => {
-        this.mensaje = error.error?.error || 'Error en el registro';
-        this.cargando = false;
-      }
-    });
-  }
-
-  verificarEmail() {
-    if (!this.codigo || this.codigo.length !== 4) {
-      this.mensaje = 'Ingresa el código de 4 dígitos';
-      return;
-    }
-
-    this.cargando = true;
-    this.mensaje = '';
-
-    this.authService.verificarEmail(this.email, this.codigo).subscribe({
       next: () => {
-        this.mensaje = '¡Email verificado! Acceso concedido.';
         this.cargando = false;
         this.redirigirSegunRol();
       },
       error: (error) => {
-        this.mensaje = error.error?.error || 'Código inválido';
+        this.mensaje = error.error?.error || 'Error en el registro';
         this.cargando = false;
       }
     });
@@ -120,7 +90,6 @@ export class LoginComponent implements OnInit {
 
     this.authService.login(credenciales).subscribe({
       next: () => {
-        this.mensaje = 'Login exitoso';
         this.cargando = false;
         this.redirigirSegunRol();
       },
@@ -129,46 +98,6 @@ export class LoginComponent implements OnInit {
         this.cargando = false;
       }
     });
-  }
-
-  reenviarCodigo() {
-    if (this.countdown > 0) {
-      this.mensaje = `Espera ${this.countdown} segundos para reenviar`;
-      return;
-    }
-
-    this.cargando = true;
-    this.mensaje = '';
-
-    this.authService.reenviarCodigo(this.email).subscribe({
-      next: (respuesta: any) => {
-        this.mensaje = respuesta.mensaje || 'Código reenviado';
-        this.cargando = false;
-        this.iniciarCountdown();
-      },
-      error: (error) => {
-        this.mensaje = error.error?.error || 'Error al reenviar código';
-        this.cargando = false;
-      }
-    });
-  }
-
-  private iniciarCountdown() {
-    this.countdown = 60;
-    this.intervaloCountdown = setInterval(() => {
-      this.countdown--;
-      if (this.countdown <= 0) {
-        clearInterval(this.intervaloCountdown);
-      }
-    }, 1000);
-  }
-
-  filtrarSoloNumeros() {
-    this.codigo = this.codigo.replace(/[^0-9]/g, '');
-  }
-
-  iniciarConGoogle() {
-    this.oauthService.iniciarConGoogle();
   }
 
   private redirigirSegunRol() {
@@ -226,25 +155,11 @@ export class LoginComponent implements OnInit {
     return !!this.email && !!this.password;
   }
 
-  get codigoValido(): boolean {
-    return this.codigo.length === 4 && /^\d+$/.test(this.codigo);
-  }
-
   private limpiarFormularios() {
     this.email = '';
     this.password = '';
     this.nombre = '';
-    this.codigo = '';
     this.mensaje = '';
     this.cargando = false;
-    if (this.intervaloCountdown) {
-      clearInterval(this.intervaloCountdown);
-    }
-  }
-
-  ngOnDestroy() {
-    if (this.intervaloCountdown) {
-      clearInterval(this.intervaloCountdown);
-    }
   }
 }

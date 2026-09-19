@@ -1,26 +1,31 @@
 package rutasDelInca.lugares.service;
 
 import rutasDelInca.lugares.model.RoleName;
+import rutasDelInca.lugares.model.UserRole;
 import rutasDelInca.lugares.model.Usuario;
-import jakarta.transaction.Transactional;
+import rutasDelInca.lugares.dao.UsuarioDAO;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import rutasDelInca.lugares.repository.UsuarioRepository;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class UsuarioService {
-    private final UsuarioRepository usuarioRepository;
+    private final UsuarioDAO usuarioDAO;
     private final PasswordEncoder passwordEncoder;
+    private final RoleService roleService;
 
     @Autowired
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
-        this.usuarioRepository = usuarioRepository;
+    public UsuarioService(UsuarioDAO usuarioDAO, PasswordEncoder passwordEncoder, RoleService roleService) {
+        this.usuarioDAO = usuarioDAO;
         this.passwordEncoder = passwordEncoder;
+        this.roleService = roleService;
     }
 
     @Transactional
@@ -31,7 +36,7 @@ public class UsuarioService {
                 usuario.setPassword(encodedPassword);
             }
 
-            return usuarioRepository.save(usuario); 
+            return usuarioDAO.save(usuario); 
 
         } catch (Exception e) {
             throw new RuntimeException("Error al guardar usuario: " + e.getMessage(), e);
@@ -40,32 +45,39 @@ public class UsuarioService {
 
     @Transactional
     public Usuario registrarUsuario(Usuario usuario) {
-        if (usuarioRepository.existsByEmail(usuario.getEmail())) { 
+        if (usuarioDAO.existsByEmail(usuario.getEmail())) {
             throw new RuntimeException("El email ya está registrado");
         }
+
+        UserRole rolUsuario = roleService.obtenerRolPorNombre(RoleName.ROLE_USUARIO)
+                .orElseThrow(() -> new RuntimeException("Rol ROLE_USUARIO no encontrado"));
+
+        Set<UserRole> roles = new HashSet<>();
+        roles.add(rolUsuario);
+        usuario.setRoles(roles);
 
         return guardarUsuario(usuario);
     }
 
     public List<Usuario> listarUsuarios() {
-        return usuarioRepository.findAll();
+        return usuarioDAO.findAll();
     }
 
     public Usuario buscarPorEmail(String email) {
-        return usuarioRepository.findByEmail(email)
+        return usuarioDAO.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Correo electrónico no registrado"));
     }
 
     public boolean existeEmail(String email) {
-        return usuarioRepository.existsByEmail(email);
+        return usuarioDAO.existsByEmail(email);
     }
 
     public void eliminarUsuario(Long id) {
-        usuarioRepository.deleteById(id);
+        usuarioDAO.deleteById(id);
     }
 
     public Optional<Usuario> obtenerUsuarioPorId(Long id) {
-        return usuarioRepository.findById(id);
+        return usuarioDAO.findById(id);
     }
 
     public boolean esAdmin(String email) {

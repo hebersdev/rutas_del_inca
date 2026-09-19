@@ -30,8 +30,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final List<String> excludedPaths = List.of(
             "/auth/**",
-            "/oauth2/**",
-            "/login/**",
             "/error",
             "/api/public/**"
     );
@@ -57,55 +55,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
             String token = authHeader.substring(7);
-
-            if (isOAuth2Token(token)) {
-                handleOAuth2Token(token, request);
-            } else {
-                handleNormalToken(token, request);
-            }
+            handleNormalToken(token, request);
 
         } catch (Exception e) {
             logger.error("Error en JWT Authentication Filter: " + e.getMessage());
         }
 
         filterChain.doFilter(request, response);
-    }
-
-    private boolean isOAuth2Token(String token) {
-        try {
-            List<String> roles = jwtUtil.getRolesFromToken(token);
-            String authProvider = jwtUtil.getClaims(token).get("auth_provider", String.class);
-
-            return "oauth2".equals(authProvider) ||
-                    (roles != null && roles.contains("ROLE_OAUTH_USER"));
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    private void handleOAuth2Token(String token, HttpServletRequest request) {
-        try {
-            String email = jwtUtil.getUsernameFromToken(token);
-            List<String> roles = jwtUtil.getRolesFromToken(token);
-
-            System.out.println("Procesando token OAuth2 para: " + email);
-            System.out.println("Roles en token: " + roles);
-
-            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-
-                UsernamePasswordAuthenticationToken authToken =
-                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
-
-                System.out.println("Usuario OAuth2 autenticado: " + email);
-                System.out.println("Autoridades reales: " + userDetails.getAuthorities());
-            }
-        } catch (Exception e) {
-            logger.warn("Error procesando token OAuth2: " + e.getMessage());
-        }
     }
 
     private void handleNormalToken(String token, HttpServletRequest request) {

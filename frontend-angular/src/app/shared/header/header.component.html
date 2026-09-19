@@ -6,7 +6,7 @@
 
     <nav class="header__nav">
       <ul class="nav-list">
-        <li class="nav-list__item">
+        <li class="nav-list__item" *ngIf="isLoggedIn()">
           <a routerLink="/mis-boletos" class="nav-list__link">
             <i class="fa-solid fa-ticket"></i>
             <span>Mis boletos</span>
@@ -113,9 +113,9 @@
               <span>Descarga la app</span>
             </button>
             
-            <div class="dropdown-divider"></div>
+            <div class="dropdown-divider" *ngIf="isLoggedIn()"></div>
 
-            <button class="dropdown-item dropdown-item--logout" (click)="logout()">
+            <button class="dropdown-item dropdown-item--logout" *ngIf="isLoggedIn()" (click)="logout()">
               <i class="fa-solid fa-arrow-right-from-bracket"></i>
               <span>Cerrar sesión</span>
             </button>

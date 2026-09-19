@@ -1,16 +1,17 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Boleto } from '../../models/boleto';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from '../../features/auth/auth.service';
+import { environment } from '../../../environments/environment';
+import { Boleto } from '../../models/boleto';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BoletoService {
 
-  private apiBoletoUrl = 'http://localhost:8080/boletos';
-  private apiComprobanteUrl = 'http://localhost:8080/comprobantes/boleto';
+  private apiBoletoUrl = `${environment.apiUrl}/api/boletos`;
+  private apiComprobanteUrl = `${environment.apiUrl}/api/comprobantes/boleto`;
 
   constructor(
     private http: HttpClient,
@@ -26,6 +27,8 @@ export class BoletoService {
   }
 
   crearBoleto(boleto: any): Observable<Boleto> {
+    console.log('🔍 PAYLOAD QUE LLEGA AL SERVICIO:', JSON.stringify(boleto, null, 2));
+  console.trace('🔍 STACK TRACE - QUIÉN LLAMA:');
     return this.http.post<Boleto>(this.apiBoletoUrl, boleto, {
       headers: this.getHeaders()
     });
@@ -36,12 +39,12 @@ export class BoletoService {
       headers: this.getHeaders()
     });
   }
+  
   ObtenerMisBoletos(): Observable<Boleto[]> {
-  return this.http.get<Boleto[]>(`${this.apiBoletoUrl}/mis-boletos`, {
-    headers: this.getHeaders()
+    return this.http.get<Boleto[]>(`${this.apiBoletoUrl}/mis-boletos`, {
+      headers: this.getHeaders()
     });
   }
-
 
   listarPorUsuario(id_usuario: number): Observable<Boleto[]> {
     return this.http.get<Boleto[]>(`${this.apiBoletoUrl}/usuario/${id_usuario}`, {
@@ -62,9 +65,8 @@ export class BoletoService {
   }
   
   eliminarBoleto(id: number): Observable<void> {
-  return this.http.delete<void>(`${this.apiBoletoUrl}/${id}`, {
-    headers: this.getHeaders()
-  });
-}
-
+    return this.http.delete<void>(`${this.apiBoletoUrl}/${id}`, {
+      headers: this.getHeaders()
+    });
+  }
 }

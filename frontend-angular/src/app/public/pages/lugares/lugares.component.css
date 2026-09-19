@@ -293,7 +293,7 @@
 
   .categoria-buttons button.active {
     color: var(--primary-color);
-    font-weight: 700;
+    font-weight: 650;
     background: none;
     border: none;
   }

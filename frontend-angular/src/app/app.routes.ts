@@ -9,16 +9,16 @@ import { ConsultaUsuarioComponent } from './features/admin/components/consulta-u
 import { DetalleLugarComponent } from './public/pages/detalle-lugar/detalle-lugar.component';
 import { AdminGuard } from './features/auth/admin.guard';
 import { LoginComponent } from './features/auth/login/login.component';
-import { VerificarComprobanteComponent } from './features/comprobantes/verificar-comprobante/verificar-comprobante.component';
 import { TrabajadorGuard } from './features/auth/trabajador.guard';
 import { BoletoPagoComponent } from './features/boleto-pago/boleto-pago.component';
 import { MisBoletosComponent } from './features/boletos/mis-boletos/mis-boletos.component';
 import { authGuard } from './core/guards/auth.guard';
+import { VerificarComprobanteComponent } from './features/comprobantes/verificar-comprobante/verificar-comprobante.component';
 
 export const routes: Routes = [
   { path: '', component: LugaresComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'lugares/:id', component: DetalleLugarComponent },
+  { path: 'lugares/:slug', component: DetalleLugarComponent },
   { path: 'boleto-pago', component: BoletoPagoComponent, canActivate: [authGuard] },
   { path: 'mis-boletos', component: MisBoletosComponent, canActivate: [authGuard] },
 

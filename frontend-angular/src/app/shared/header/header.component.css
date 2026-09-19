@@ -295,6 +295,11 @@
     gap: 1.5rem;
   }
 
+  .nav-list__link::after,
+  .profile-button::after {
+    display: none;
+  }
+
   .profile-dropdown {
     position: fixed;
     top: 0;

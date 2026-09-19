@@ -1,7 +1,7 @@
 export enum IdiomaTour {
-  ESPAÑOL = 'ESPAÑOL',
-  INGLES = 'INGLES',
-  FRANCES = 'FRANCES',
-  JAPONES = 'JAPONES',
-  PORTUGUES = 'PORTUGUES'
+  ESPANOL = 'Español',
+  INGLES = 'Inglés',
+  FRANCES = 'Francés',
+  JAPONES = 'Japonés',
+  PORTUGUES = 'Portugués'
 }

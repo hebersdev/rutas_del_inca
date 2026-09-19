@@ -36,12 +36,12 @@ body {
     width: 100%;
     height: 100%;
     border-radius: inherit;
-    object-fit: cover;
+    object-fit: fill;
 }
 
 .contenedor-formulario {
     width: 30%;
-    padding: 40px 50px;
+    padding: 20px 45px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -77,8 +77,7 @@ h2 {
 }
 
 .formulario-login,
-.formulario-registro,
-.verificar-email {
+.formulario-registro {
     width: 100%;
 }
 
@@ -93,36 +92,6 @@ h2 {
     font-weight: 650;
     color: #63687A;
     font-size: 14px;
-}
-
-#codigo-verificacion-container {
-    text-align: center;
-}
-
-::ng-deep .p-inputotp-input {
-    width: 40px;
-    height: 40px;
-    text-align: center;
-    color: var(--text-color) !important;
-    font-size: 18px;
-    background-color: #FAFAFA !important;
-    margin: 0 4px;
-    border: 2px solid #ccc;
-}
-
-::ng-deep .p-inputotp-input:focus {
-    outline: none !important;
-    border: 2px solid #fA7E31 !important;
-    box-shadow: none !important;
-}
-
-::ng-deep .p-inputotp-input:hover {
-    border: 2px solid #fA7E31 !important;
-}
-
-::ng-deep .p-inputotp {
-    display: flex;
-    justify-content: center;
 }
 
 .grupo-formulario input {
@@ -147,6 +116,16 @@ h2 {
     background-color: #f5f5f5;
     cursor: not-allowed;
     opacity: 0.7;
+}
+
+.grupo-formulario input:-webkit-autofill,
+.grupo-formulario input:-webkit-autofill:hover,
+.grupo-formulario input:-webkit-autofill:focus,
+.grupo-formulario input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #fafbfc inset !important;
+    -webkit-text-fill-color: #1A2B49 !important;
+    caret-color: #1A2B49;
+    transition: background-color 9999s ease-out 0s;
 }
 
 .hint-contraseña {
@@ -179,6 +158,15 @@ h2 {
     animation: deslizarBrillo 0.8s forwards;
 }
 
+@keyframes deslizarBrillo {
+    from {
+        left: -75%;
+    }
+    to {
+        left: 125%;
+    }
+}
+
 .btn-primario:disabled {
     background: #BFC7CF;
     cursor: not-allowed;
@@ -194,85 +182,6 @@ h2 {
 .btn-secundario:disabled {
     opacity: 0.6;
     cursor: not-allowed;
-}
-
-.separador {
-    display: flex;
-    align-items: center;
-    margin: 25px 0;
-    color: #777;
-    font-size: 14px;
-}
-
-.separador::before,
-.separador::after {
-    content: "";
-    flex: 1;
-    border-bottom: 1px solid #e1e5e9;
-}
-
-.separador span {
-    padding: 0 15px;
-}
-
-.botones-metodo-auth {
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.btn-metodo-auth {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    color: #555;
-    border: 2px solid #e1e5e9;
-    padding: 12px 16px;
-    width: 100%;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    gap: 10px;
-}
-
-.btn-metodo-auth::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -75%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.6) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    transform: skewX(-25deg);
-}
-
-.btn-metodo-auth:hover::before {
-    animation: deslizarBrillo 0.8s forwards;
-}
-
-@keyframes deslizarBrillo {
-    from {
-        left: -75%;
-    }
-    to {
-        left: 125%;
-    }
-}
-
-.btn-metodo-auth:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
 }
 
 .opcion-registro {
@@ -313,36 +222,6 @@ h2 {
     transform: translateX(-2px);
 }
 
-.instrucciones {
-    text-align: center;
-    color: #63687A;
-    margin-bottom: 25px;
-    font-size: 14px;
-}
-
-.instrucciones strong {
-    color: #1BB03E;
-}
-
-.acciones-verificacion {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 15px;
-}
-
-.acciones-verificacion .btn {
-    margin-top: 0;
-    flex: 1;
-}
-
-.info-verificacion {
-    text-align: center;
-    font-size: 12px;
-    color: #63687A;
-    margin-top: 10px;
-    font-weight: 600;
-}
-
 @media (max-width: 1024px) {
     .contenedor-auth {
         flex-direction: column;
@@ -372,10 +251,6 @@ h2 {
     h2 {
         font-size: 20px;
     }
-    
-    .acciones-verificacion {
-        flex-direction: column;
-    }
 }
 
 .cargando {
@@ -395,8 +270,7 @@ h2 {
 }
 
 .flujo-login,
-.flujo-registro,
-.flujo-verificacion {
+.flujo-registro {
     animation: fadeIn 0.3s ease;
     width: 100%;
 }

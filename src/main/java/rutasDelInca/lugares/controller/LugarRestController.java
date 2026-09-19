@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 @RestController
-@RequestMapping("/lugares")
+@RequestMapping("/api/lugares")
 public class LugarRestController {
 
     private final LugarService lugarService;
@@ -41,6 +41,11 @@ public class LugarRestController {
     @GetMapping("/{id}")
     public Optional<Lugar> obtenerLugar(@PathVariable Long id) {
         return lugarService.obtenerLugarPorId(id);
+    }
+
+    @GetMapping("/slug/{slug}")
+    public Optional<Lugar> obtenerLugarPorSlug(@PathVariable String slug) {
+        return lugarService.obtenerLugarPorSlug(slug);
     }
 
     @PostMapping

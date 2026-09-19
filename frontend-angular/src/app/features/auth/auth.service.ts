@@ -1,51 +1,33 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/auth';
+  private apiAuthUrl = `${environment.apiUrl}/auth`;
 
   constructor(private http: HttpClient) {}
 
   registrarUsuario(usuario: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/registrar`, usuario);
-  }
-
-  verificarEmail(email: string, codigo: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/verificar-email`, { email, codigo }).pipe(
-      tap((res: any) => {
-        if (res.token) {
-          this.guardarToken(res.token);
-          localStorage.setItem('usuario', JSON.stringify(res));
-        }
-      })
+    return this.http.post(`${this.apiAuthUrl}/registrar`, usuario).pipe(
+      tap((res: any) => this.guardarSesion(res))
     );
   }
 
   login(credenciales: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, credenciales).pipe(
-      tap((res: any) => {
-        if (res.token) {
-          this.guardarToken(res.token);
-          localStorage.setItem('usuario', JSON.stringify(res));
-        }
-      })
+    return this.http.post(`${this.apiAuthUrl}/login`, credenciales).pipe(
+      tap((res: any) => this.guardarSesion(res))
     );
   }
 
-  reenviarCodigo(email: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/reenviar-codigo`, { email });
-  }
-
-  solicitarCodigo(email: string): Observable<any> {
-    return this.reenviarCodigo(email);
-  }
-
-  verificarCodigo(email: string, codigo: string): Observable<any> {
-    return this.verificarEmail(email, codigo);
+  private guardarSesion(res: any): void {
+    if (res.token) {
+      this.guardarToken(res.token);
+      localStorage.setItem('usuario', JSON.stringify(res));
+    }
   }
 
   guardarToken(token: string): void {

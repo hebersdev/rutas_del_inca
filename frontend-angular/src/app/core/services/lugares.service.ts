@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CreateLugarRequest, Lugar } from '../../models/lugar';
+import { environment } from '../../../environments/environment';
+import { Lugar } from '../../models/lugar';
 import { CategoriaLugar } from '../../models/categoriaLugar';
 import { IdiomaTour } from '../../models/idiomaTour';
 import { actividadesLugar } from '../../models/actividadLugar';
@@ -10,12 +11,12 @@ import { actividadesLugar } from '../../models/actividadLugar';
   providedIn: 'root'
 })
 export class LugaresService {
-  private apiLugaresUrl = 'http://localhost:8080/lugares';
-  private apiEnumsUrl = 'http://localhost:8080/api/enums';
+  private apiLugaresUrl = `${environment.apiUrl}/api/lugares`;
+  private apiEnumsUrl = `${environment.apiUrl}/api/enums`;
 
   constructor(private http: HttpClient) { }
 
-  guardarLugar(lugar: CreateLugarRequest): Observable<Lugar> {
+  guardarLugar(lugar: any): Observable<Lugar> {
     return this.http.post<Lugar>(this.apiLugaresUrl, lugar);
   }
 
@@ -25,6 +26,10 @@ export class LugaresService {
 
   obtenerLugarPorId(id: number): Observable<Lugar> {
     return this.http.get<Lugar>(`${this.apiLugaresUrl}/${id}`);
+  }
+
+  obtenerLugarPorSlug(slug: string): Observable<Lugar> {
+    return this.http.get<Lugar>(`${this.apiLugaresUrl}/slug/${slug}`);
   }
 
   actualizarLugar(id: number, lugar: Lugar): Observable<Lugar> {
@@ -50,13 +55,12 @@ export class LugaresService {
   getIdiomas(): IdiomaTour[] {
     return Object.values(IdiomaTour);
   }
-  getActividades(): actividadesLugar[]{
+
+  getActividades(): actividadesLugar[] {
     return Object.values(actividadesLugar)
   }
+
   listarLugaresPorCategoria(categoriaLugar: string): Observable<Lugar[]> {
-  return this.http.get<Lugar[]>(`${this.apiLugaresUrl}/categoria/${categoriaLugar}`);
-}
-
-
-
+    return this.http.get<Lugar[]>(`${this.apiLugaresUrl}/categoria/${categoriaLugar}`);
+  }
 }

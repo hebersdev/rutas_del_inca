@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/resenas")
-@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/api/resenas")
+@CrossOrigin(origins = "${spring.web.cors.allowed-origins}")
 public class ResenaController {
 
     private final ResenaService resenaService;

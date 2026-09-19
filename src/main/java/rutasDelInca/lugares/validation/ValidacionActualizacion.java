@@ -1,4 +1,4 @@
-package rutasDelInca.lugares.repository;
+package rutasDelInca.lugares.validation;
 
 public interface ValidacionActualizacion {
 }

@@ -1,53 +1,26 @@
 package rutasDelInca.lugares.model;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "resenas")
 public class Resena {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_resena")
     private Long idResena;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_usuario")
+    
+    private Long id_usuario;
+    private Long id_lugar;
+    private Long id_boleto;
+    
+    private Integer calificacionGeneral;
+    private Integer atencion;
+    private Integer experiencia;
+    private Integer recomendacion;
+    private String comentario;
+    private LocalDateTime fechaCreacion;
     private Usuario usuario;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_lugar")
     private Lugar lugar;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_boleto")
     private Boleto boleto;
 
-    @Column(name = "calificacion_general", nullable = false)
-    private Integer calificacionGeneral;
-
-    @Column(name = "atencion", nullable = false)
-    private Integer atencion;
-
-    @Column(name = "experiencia", nullable = false)
-    private Integer experiencia;
-
-    @Column(name = "recomendacion", nullable = false)
-    private Integer recomendacion;
-
-    @Column(length = 2000)
-    private String comentario;
-
-    @Column(name = "fecha_creacion", nullable = false)
-    private LocalDateTime fechaCreacion;
-
     public Resena() {}
-
-    @PrePersist
-    protected void onCreate() {
-        this.fechaCreacion = LocalDateTime.now();
-    }
 
 
     public Long getIdResena() {
@@ -58,12 +31,39 @@ public class Resena {
         this.idResena = idResena;
     }
 
+    public Long getIdUsuario() {
+        return id_usuario;
+    }
+
+    public void setIdUsuario(Long id_usuario) {
+        this.id_usuario = id_usuario;
+    }
+
+    public Long getIdLugar() {
+        return id_lugar;
+    }
+
+    public void setIdLugar(Long id_lugar) {
+        this.id_lugar = id_lugar;
+    }
+
+    public Long getIdBoleto() {
+        return id_boleto;
+    }
+
+    public void setIdBoleto(Long id_boleto) {
+        this.id_boleto = id_boleto;
+    }
+
     public Usuario getUsuario() {
         return usuario;
     }
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+        if (usuario != null) {
+            this.id_usuario = usuario.getIdUsuario();
+        }
     }
 
     public Lugar getLugar() {
@@ -72,6 +72,9 @@ public class Resena {
 
     public void setLugar(Lugar lugar) {
         this.lugar = lugar;
+        if (lugar != null) {
+            this.id_lugar = lugar.getId_lugar();
+        }
     }
 
     public Boleto getBoleto() {
@@ -80,7 +83,12 @@ public class Resena {
 
     public void setBoleto(Boleto boleto) {
         this.boleto = boleto;
-    }
+        if (boleto != null) {
+            this.id_boleto = boleto.getId_Boleto();
+        }
+   
+
+}
 
     public Integer getCalificacionGeneral() {
         return calificacionGeneral;

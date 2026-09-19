@@ -27,7 +27,8 @@ public class JwtUtil {
     private long jwtExpirationMs;
 
     private SecretKey getSigningKey() {
-        return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        byte[] keyBytes = jwtSecret.trim().getBytes(StandardCharsets.UTF_8);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
     public String generateJwtToken(Authentication authentication) {
@@ -47,45 +48,8 @@ public class JwtUtil {
                 .compact();
     }
 
-    public String generarToken(String email) {
-        List<String> defaultRoles = List.of("ROLE_USER", "ROLE_OAUTH_USER");
-
-        return Jwts.builder()
-                .setSubject(email)
-                .claim("email", email)
-                .claim("roles", defaultRoles)
-                .claim("auth_provider", "oauth2")
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
-                .compact();
-    }
-
-    public String generarToken(String email, List<String> roles) {
-        return Jwts.builder()
-                .setSubject(email)
-                .claim("email", email)
-                .claim("roles", roles != null ? roles : List.of("ROLE_USER", "ROLE_OAUTH_USER"))
-                .claim("auth_provider", "oauth2")
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
-                .compact();
-    }
-
     public String getUsernameFromToken(String token) {
         return getClaims(token).getSubject();
-    }
-
-    @SuppressWarnings("unchecked")
-    public List<String> getRolesFromToken(String token) {
-        Claims claims = getClaims(token);
-        return claims.get("roles", List.class);
-    }
-
-    public String getAuthProviderFromToken(String token) {
-        Claims claims = getClaims(token);
-        return claims.get("auth_provider", String.class);
     }
 
     public String generarTokenDesdeUsuario(Usuario usuario) {

@@ -10,7 +10,6 @@ export const authGuard: CanActivateFn = (route, state) => {
     return true;
   }
 
-  // Redirigir al login con returnUrl
   router.navigate(['/login'], { 
     queryParams: { returnUrl: state.url } 
   });

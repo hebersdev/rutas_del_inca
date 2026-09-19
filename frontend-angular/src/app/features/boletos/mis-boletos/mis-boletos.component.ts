@@ -40,7 +40,9 @@ export class MisBoletosComponent implements OnInit {
           ...ticket,
           isExpired: new Date(ticket.fechaBoleto) < now
         }))
-        .sort((a, b) => new Date(b.fechaBoleto).getTime() - new Date(a.fechaBoleto).getTime());
+        .sort((a, b) => {
+          return (b.id_Boleto || 0) - (a.id_Boleto || 0);
+        });
 
       this.filteredTickets = [...this.tickets];
     });
@@ -48,7 +50,16 @@ export class MisBoletosComponent implements OnInit {
 
   formatLanguage(language: string): string {
     if (!language) return 'No especificado';
-    return language.charAt(0).toUpperCase() + language.slice(1).toLowerCase();
+    
+    const languageMap: { [key: string]: string } = {
+      'ESPANOL': 'Español',
+      'INGLES': 'Inglés',
+      'FRANCES': 'Francés',
+      'JAPONES': 'Japonés',
+      'PORTUGUES': 'Portugués'
+    };
+    
+    return languageMap[language.toUpperCase()] || language.charAt(0).toUpperCase() + language.slice(1).toLowerCase();
   }
 
   formatCategory(category: string): string {

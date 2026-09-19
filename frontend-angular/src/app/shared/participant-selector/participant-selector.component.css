@@ -155,7 +155,7 @@
   .participants-selector__title {
     display: block;
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 650;
     color: var(--text-color);
     margin: 0;
   }
@@ -199,7 +199,7 @@
 
   .participants-selector__label {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 650;
   }
 
   .participants-selector__sublabel {

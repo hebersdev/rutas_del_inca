@@ -91,7 +91,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .filter-dropdown {
@@ -235,7 +235,7 @@
   margin: 0;
   font-size: 1.1rem;
   color: var(--text-color);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .ticket-date {
@@ -367,7 +367,7 @@
   .dropdown-header-mobile h3 {
     margin: 0;
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 650;
   }
 
   .close-icon {
