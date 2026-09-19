@@ -5,7 +5,6 @@ import jakarta.validation.constraints.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -27,10 +26,6 @@ public class Usuario implements UserDetails {
     @NotBlank(message = "El email es obligatorio")
     @Email(message = "Formato de email inválido")
     private String email;
-
-    private Boolean emailVerificado = false;
-    private String codigoVerificacion;
-    private LocalDateTime expiracionCodigo;
 
     private Set<UserRole> roles = new HashSet<>();
     
@@ -129,29 +124,5 @@ public class Usuario implements UserDetails {
 
     public String getEmail() {
         return email;
-    }
-
-    public Boolean getEmailVerificado() {
-        return emailVerificado;
-    }
-
-    public void setEmailVerificado(Boolean emailVerificado) {
-        this.emailVerificado = emailVerificado;
-    }
-
-    public String getCodigoVerificacion() {
-        return codigoVerificacion;
-    }
-
-    public void setCodigoVerificacion(String codigoVerificacion) {
-        this.codigoVerificacion = codigoVerificacion;
-    }
-
-    public LocalDateTime getExpiracionCodigo() {
-        return expiracionCodigo;
-    }
-
-    public void setExpiracionCodigo(LocalDateTime expiracionCodigo) {
-        this.expiracionCodigo = expiracionCodigo;
     }
 }

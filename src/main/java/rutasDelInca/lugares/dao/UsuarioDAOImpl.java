@@ -14,7 +14,6 @@ import rutasDelInca.lugares.model.Usuario;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.util.*;
 
 @Repository
@@ -69,8 +68,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
     }
 
     private Usuario insert(Usuario usuario) {
-        String sql = "INSERT INTO usuarios (nombre, email, password, email_verificado, codigo_verificacion, expiracion_codigo) " +
-                     "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO usuarios (nombre, email, password) VALUES (?, ?, ?)";
         
         KeyHolder keyHolder = new GeneratedKeyHolder();
         
@@ -79,10 +77,6 @@ public class UsuarioDAOImpl implements UsuarioDAO {
             ps.setString(1, usuario.getNombre());
             ps.setString(2, usuario.getEmail());
             ps.setString(3, usuario.getPassword());
-            ps.setBoolean(4, usuario.getEmailVerificado() != null ? usuario.getEmailVerificado() : false);
-            ps.setString(5, usuario.getCodigoVerificacion());
-            ps.setTimestamp(6, usuario.getExpiracionCodigo() != null ? 
-                            Timestamp.valueOf(usuario.getExpiracionCodigo()) : null);
             return ps;
         }, keyHolder);
         
@@ -99,17 +93,12 @@ public class UsuarioDAOImpl implements UsuarioDAO {
     }
 
     private Usuario update(Usuario usuario) {
-        String sql = "UPDATE usuarios SET nombre = ?, email = ?, password = ?, " +
-                     "email_verificado = ?, codigo_verificacion = ?, expiracion_codigo = ? " +
-                     "WHERE id_usuario = ?";
+        String sql = "UPDATE usuarios SET nombre = ?, email = ?, password = ? WHERE id_usuario = ?";
         
         jdbcTemplate.update(sql,
                 usuario.getNombre(),
                 usuario.getEmail(),
                 usuario.getPassword(),
-                usuario.getEmailVerificado(),
-                usuario.getCodigoVerificacion(),
-                usuario.getExpiracionCodigo() != null ? Timestamp.valueOf(usuario.getExpiracionCodigo()) : null,
                 usuario.getIdUsuario());
         
         deleteRolesForUser(usuario.getIdUsuario());
@@ -168,13 +157,6 @@ public class UsuarioDAOImpl implements UsuarioDAO {
             usuario.setNombre(rs.getString("nombre"));
             usuario.setEmail(rs.getString("email"));
             usuario.setPassword(rs.getString("password"));
-            usuario.setEmailVerificado(rs.getBoolean("email_verificado"));
-            usuario.setCodigoVerificacion(rs.getString("codigo_verificacion"));
-            
-            Timestamp expiracion = rs.getTimestamp("expiracion_codigo");
-            if (expiracion != null) {
-                usuario.setExpiracionCodigo(expiracion.toLocalDateTime());
-            }
             return usuario;
         }
     }

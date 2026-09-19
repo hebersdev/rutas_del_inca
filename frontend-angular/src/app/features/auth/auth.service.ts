@@ -12,41 +12,22 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   registrarUsuario(usuario: any): Observable<any> {
-    return this.http.post(`${this.apiAuthUrl}/registrar`, usuario);
-  }
-
-  verificarEmail(email: string, codigo: string): Observable<any> {
-    return this.http.post(`${this.apiAuthUrl}/verificar-email`, { email, codigo }).pipe(
-      tap((res: any) => {
-        if (res.token) {
-          this.guardarToken(res.token);
-          localStorage.setItem('usuario', JSON.stringify(res));
-        }
-      })
+    return this.http.post(`${this.apiAuthUrl}/registrar`, usuario).pipe(
+      tap((res: any) => this.guardarSesion(res))
     );
   }
 
   login(credenciales: any): Observable<any> {
     return this.http.post(`${this.apiAuthUrl}/login`, credenciales).pipe(
-      tap((res: any) => {
-        if (res.token) {
-          this.guardarToken(res.token);
-          localStorage.setItem('usuario', JSON.stringify(res));
-        }
-      })
+      tap((res: any) => this.guardarSesion(res))
     );
   }
 
-  reenviarCodigo(email: string): Observable<any> {
-    return this.http.post(`${this.apiAuthUrl}/reenviar-codigo`, { email });
-  }
-
-  solicitarCodigo(email: string): Observable<any> {
-    return this.reenviarCodigo(email);
-  }
-
-  verificarCodigo(email: string, codigo: string): Observable<any> {
-    return this.verificarEmail(email, codigo);
+  private guardarSesion(res: any): void {
+    if (res.token) {
+      this.guardarToken(res.token);
+      localStorage.setItem('usuario', JSON.stringify(res));
+    }
   }
 
   guardarToken(token: string): void {

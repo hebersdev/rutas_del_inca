@@ -10,7 +10,7 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = this.authService.obtenerToken();
 
-    if (req.url.includes('/auth/login') || req.url.includes('/auth/register')) {
+    if (req.url.includes('/auth/login') || req.url.includes('/auth/registrar')) {
       return next.handle(req);
     }
 

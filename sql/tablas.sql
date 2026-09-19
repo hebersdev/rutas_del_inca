@@ -1,8 +1,5 @@
 /*SCRIPT PARA LA CREACION DE LA BASE DE DATOS*/
 
-CREATE DATABASE IF NOT EXISTS railway;
-USE railway;
-
 CREATE TABLE IF NOT EXISTS roles (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(50) NOT NULL UNIQUE
@@ -12,10 +9,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     id_usuario BIGINT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(50) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    email_verificado BOOLEAN DEFAULT FALSE,
-    codigo_verificacion VARCHAR(10),
-    expiracion_codigo DATETIME
+    password VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS usuario_roles (
@@ -122,16 +116,6 @@ CREATE TABLE IF NOT EXISTS resenas (
     fecha_resena DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
     FOREIGN KEY (id_lugar) REFERENCES lugares(id_lugar) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS codigos_temporales (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    email VARCHAR(255) NOT NULL,
-    codigo VARCHAR(10) NOT NULL,
-    fecha_expiracion DATETIME NOT NULL,
-    usado BOOLEAN DEFAULT FALSE,
-    INDEX idx_email (email),
-    INDEX idx_codigo (codigo)
 );
 
 INSERT IGNORE INTO roles (id, name) VALUES 

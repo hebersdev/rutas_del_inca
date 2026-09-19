@@ -35,6 +35,25 @@ build/
 ### Environment Variables ###
 .env
 .env.local
+
 .env.railway
 .env.railway.example
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

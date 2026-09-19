@@ -113,9 +113,9 @@
               <span>Descarga la app</span>
             </button>
             
-            <div class="dropdown-divider"></div>
+            <div class="dropdown-divider" *ngIf="isLoggedIn()"></div>
 
-            <button class="dropdown-item dropdown-item--logout" (click)="logout()">
+            <button class="dropdown-item dropdown-item--logout" *ngIf="isLoggedIn()" (click)="logout()">
               <i class="fa-solid fa-arrow-right-from-bracket"></i>
               <span>Cerrar sesión</span>
             </button>
